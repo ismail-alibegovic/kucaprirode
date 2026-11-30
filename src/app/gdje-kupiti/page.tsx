@@ -10,63 +10,83 @@ export const metadata: Metadata = {
   description: "Sokovi Kuće prirode dostupni su u velikom broju tržnih lanaca i apoteka širom Bosne i Hercegovine, te u ugostiteljskim objektima.",
 };
 
-/* Channels exactly as published on kucaprirode.ba */
-const channels = [
-  ["Tržni lanci", "U velikom broju tržnih lanaca širom Bosne i Hercegovine.", "/proizvodi"],
-  ["Apoteke", "Car prirode sokovi dostupni su u apotekama širom BiH.", "/proizvodi/car-prirode"],
-  ["Ugostiteljstvo", "HoReCa Premium — sokovi od 200 ml za hotele, restorane i kafiće.", "/proizvodi/horeca"],
-] as const;
-
+/* Everything below is taken from kucaprirode.ba — no individual stores or partners are named. */
 export default function WherePage() {
   return (
     <RevealScope>
-      <section className="bg-[#F2C766]">
-        <div className="kp-container grid min-h-[80svh] items-end gap-10 pb-16 pt-36 md:grid-cols-12">
-          <div data-reveal className="md:col-span-7">
-            <h1 className="kp-section-title kp-section-title--xl">
-              <span className="block">Gdje</span>
-              <span className="block">kupiti?</span>
-            </h1>
-            <p className="kp-body mt-8 max-w-[40ch]">U velikom broju tržnih lanaca i apoteka širom Bosne i Hercegovine.</p>
+      <section className="bg-[#F6E3B4]">
+        <div className="kp-container grid items-end gap-10 pb-0 pt-32 md:grid-cols-12 md:pt-44">
+          <div data-reveal className="pb-12 md:col-span-7 md:pb-20">
+            <h1 className="kp-page-title">Gdje kupiti</h1>
+            <p className="kp-body mt-5 max-w-[48ch]">
+              U velikom broju tržnih lanaca i apoteka širom Bosne i Hercegovine, te u hotelima, restoranima i kafićima.
+            </p>
           </div>
-          <div data-par="60" className="relative h-[46svh] md:col-span-5 md:h-[64svh]">
-            <Image src="/kp/hero-set-mobile.webp" alt="Kuća prirode Premium 200 ml: Aronija, Ananas, Višnja" fill sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-[50%_80%]" />
-          </div>
-        </div>
-      </section>
-      <ul className="kp-container border-t border-black/25 py-6">
-        {channels.map(([k, v, href], i) => (
-          <li key={k} className="border-b border-black/25">
-            <Link href={href} className="group grid grid-cols-12 items-baseline gap-4 py-8 md:py-10">
-              <span className="kp-ml col-span-2 !text-[22px] text-ink/50 md:col-span-1">0{i + 1}</span>
-              <span className="kp-line-title col-span-10 transition-transform duration-500 ease-[ease] group-hover:translate-x-3 md:col-span-6">{k}</span>
-              <span className="kp-body col-span-12 md:col-span-5">{v}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <section className="kp-container grid gap-10 py-20 md:grid-cols-12">
-        <div data-reveal className="md:col-span-5">
-          <p className="kp-ml">Prisutni i na tržištima</p>
-          <ul className="kp-specs mt-4 max-w-[360px]">
-            {company.markets.map((m) => (
-              <li key={m}>{m}</li>
+          <ul aria-hidden className="relative flex h-[min(34svh,calc((100vw-40px)*0.8),300px)] items-end justify-center gap-1 md:col-span-5 md:h-[min(46svh,calc((100vw-80px)*0.32),460px)]">
+            {["aronija", "ananas", "jagoda"].map((k, i) => (
+              <li key={k} className={`relative ${i === 1 ? "h-full" : "h-[86%]"}`} style={{ aspectRatio: "420 / 1040" }}>
+                <Image src={`/kp/glass-${k}.webp`} alt="" fill sizes="180px" className="kp-bottle-shadow object-contain" />
+              </li>
             ))}
           </ul>
         </div>
-        <div data-reveal className="md:col-span-6 md:col-start-7">
-          <p className="kp-section-title">
-            <span className="block">Za Vaš objekat</span>
-          </p>
-          <p className="kp-body mt-6 max-w-[44ch]">
-            Ukoliko ste zainteresovani da naše sokove imate u ponudi svog prodajnog ili ugostiteljskog objekta, pošaljite nam mail i naš komercijalista će Vas posjetiti.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/kontakt">Pošaljite upit</Button>
-            <a href={company.phoneHref} className="inline-flex h-14 items-center border border-ink px-8 text-[17px] transition-colors duration-300 hover:bg-ink hover:text-white">
-              {company.phone}
-            </a>
-          </div>
+      </section>
+
+      <section className="kp-container kp-section">
+        <div className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <article data-lift className="flex flex-col bg-white p-7 ring-1 ring-black/10 md:p-10" style={{ borderTop: "5px solid #B3262B" }}>
+            <h2 className="kp-line-title">Za potrošače</h2>
+            <ul className="kp-specs mt-6">
+              <li>
+                <strong>Tržni lanci.</strong> U velikom broju tržnih lanaca širom Bosne i Hercegovine.
+              </li>
+              <li>
+                <strong>Apoteke.</strong> Car prirode sokovi dostupni su u apotekama širom BiH.{" "}
+                <Link href="/proizvodi/car-prirode" className="font-semibold underline underline-offset-4">
+                  Pogledaj liniju
+                </Link>
+              </li>
+            </ul>
+            <p className="kp-body mt-6">Tražite konkretno prodajno mjesto u vašem gradu? Pošaljite nam upit i javit ćemo vam gdje je najbliže.</p>
+            <div className="mt-6 pt-2">
+              <Button href="/kontakt?upit=prodajno-mjesto">Upit za prodajno mjesto</Button>
+            </div>
+          </article>
+
+          <article data-lift className="flex flex-col bg-white p-7 ring-1 ring-black/10 md:p-10" style={{ borderTop: "5px solid #1E2A22" }}>
+            <h2 className="kp-line-title">Za hotele, restorane, kafiće i distributere</h2>
+            <ul className="kp-specs mt-6">
+              <li>
+                <strong>HoReCa Premium.</strong> Sokovi od 200 ml u staklenim flašicama za hotele, restorane i kafiće.{" "}
+                <Link href="/proizvodi/horeca" className="font-semibold underline underline-offset-4">
+                  Pogledaj liniju
+                </Link>
+              </li>
+              <li>
+                <strong>Direktna distribucija.</strong> Naš komercijalista će Vas posjetiti.
+              </li>
+            </ul>
+            <p className="kp-body mt-6">Ukoliko ste zainteresovani da naše sokove imate u ponudi svog prodajnog ili ugostiteljskog objekta, pošaljite nam poruku.</p>
+            <div className="mt-6 flex flex-wrap gap-3 pt-2">
+              <Button href="/kontakt?upit=ugostiteljstvo">Poslovni upit</Button>
+              <a href={company.phoneHref} className="kp-btn-outline">
+                {company.phone}
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section className="kp-container border-t border-black/20 pb-24 pt-14 md:pb-32 md:pt-20">
+        <div data-reveal className="grid gap-8 md:grid-cols-12">
+          <h2 className="kp-section-title md:col-span-5">Prisutni i na tržištima</h2>
+          <ul className="grid gap-x-8 sm:grid-cols-2 md:col-span-7">
+            {company.markets.map((m) => (
+              <li key={m} className="border-t border-black/20 py-3 text-[17px]">
+                {m}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </RevealScope>

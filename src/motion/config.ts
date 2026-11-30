@@ -1,74 +1,42 @@
 /**
- * Centralised motion parameters.
- * Scroll positions use the reference's IX2 progress scale "p" (0–100 %) where
- * 1 % = P_VH viewport heights of scrolling (measured on kmbch.webflow.io:
- * 1 % ≈ 150 px at 1440×900). See docs/reference-motion-specification.md.
+ * Motion parameters for the flavour story.
+ *
+ * The story is ONE scrubbed GSAP timeline measured in abstract units. The
+ * section is `100svh + STORY.units × --u` tall (see Story.tsx) and a sticky
+ * stage inside it plays the timeline from the first to the last pixel of that
+ * extra height — no pinning, no scroll hijacking.
  */
-export const P_VH = 100 / 6; // 16.67 vh of scroll per 1 % of progress
-
-/** p at which the storytelling stage starts (stage top sits 0.25 vh below the viewport top). */
-export const STAGE_START_OFFSET_VH = 25;
-
-/** Full storytelling stage = reference a-7 range (p 0–100 ≈ 1667 vh of scroll). */
-export const STAGE_P_TOTAL = 100;
+export const STORY = {
+  /** Total timeline length. */
+  units: 5.2,
+  /** Scroll length of one unit, in svh. Shorter on narrow screens. */
+  vhPerUnit: { wide: 68, narrow: 50 },
+  /** Start of each hand-over (scene 1→2, 2→3, 3→final) and its length. */
+  swaps: [0.4, 1.9, 3.4] as const,
+  swapLength: 1.1,
+  /** Resting lean of the bottle in each scene (deg); it leans towards its copy. */
+  tilt: [-4, 4, -4] as const,
+  /** Horizontal travel of the bottle on wide screens, % of the stage width from centre. */
+  dx: 22,
+  bg: ["#F1E3F5", "#FFD9D4", "#FFF4C2", "#F0E6D9"] as const,
+};
 
 export const EASE = {
-  ixEase: "power1.inOut", // CSS `ease`-like for time tweens
-  ixEaseOut: "power1.out", // IX2 easeOut between keyframe pairs
+  inOut: "power2.inOut",
+  out: "power2.out",
   css: "cubic-bezier(.25,.1,.25,1)",
 };
 
-/** Hero load sequence (ms) — reference `a-18`. */
 export const HERO_INTRO = {
-  lineOffsetX: 40,
-  lineDuration: 700,
-  lineStagger: 100,
-  ctaDelay: 600,
-  ctaDuration: 700,
-  maxPhotoWait: 1200,
-};
-
-/**
- * Storytelling keyframes in p (reference `a-7 Scroll First NEW`).
- * Each flavour group: in (opacity 0→1, y +40→0), hold, out (opacity →0, y →−40).
- * Fruit art: scale .95↔1 with opacity. Bottle: one anchored glass bottle.
- */
-export const STAGE = {
-  groupY: { enter: 60, in: 40, out: -40 },
-  artScale: 0.95,
-  flavours: [
-    { in: [0, 3], art: [0, 3], out: [6, 12] },
-    { in: [12, 20], art: [16, 20], out: [24, 28] },
-    { in: [28, 36], art: [34, 36], out: [40, 43] },
-  ],
-  bg: [
-    { at: [12, 20], to: 1 },
-    { at: [28, 36], to: 2 },
-    { at: [50, 68], to: "#FFFFFF" },
-    { at: [77, 92], to: "#F0E6D9" },
-  ],
-  /** tilt keyframes [p, deg] — desktop; mobile uses ×0.7 */
-  tilt: [
-    [2, 24],
-    [12, 0],
-    [24, -22],
-    [30, 0],
-  ] as [number, number][],
-  /** refills at the near-upright moments while copy is invisible */
-  refills: [
-    [11, 15],
-    [27, 31],
-  ] as [number, number][],
-  refillEdge: 3,
-  bottleShift: { at: [26, 36], xPercent: 45, xPercentMobile: 12 },
-  bottleOut: [40, 43] as [number, number],
-  letters: { in: [30, 68], stagger: 0.5, end: [92, 100], spread: 45 },
-  set: { rise: [66, 74], copy: [92, 100] },
+  bottleRise: 28,
+  duration: 0.9,
+  stagger: 0.12,
 };
 
 export const MEDIA = {
-  desktop: "(min-width: 992px)",
-  tablet: "(min-width: 768px) and (max-width: 991px)",
-  mobile: "(max-width: 767px)",
+  /** Side-by-side compositions (copy beside the bottle). */
+  wide: "(min-width: 1024px)",
+  /** Stacked compositions for tablets and phones. */
+  narrow: "(max-width: 1023px)",
   motion: "(prefers-reduced-motion: no-preference)",
 };

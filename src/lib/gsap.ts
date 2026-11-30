@@ -8,6 +8,8 @@ import { useGSAP } from "@gsap/react";
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
   gsap.defaults({ ease: "power3.out", duration: 1 });
+  // Exposed for automated checks (route-change cleanup).
+  (window as unknown as { __ScrollTrigger?: typeof ScrollTrigger }).__ScrollTrigger = ScrollTrigger;
 }
 
 export const EASE = {

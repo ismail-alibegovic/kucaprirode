@@ -34,7 +34,7 @@ export function scrollToTarget(lenis: Lenis | null, target: string | HTMLElement
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
   const pathname = usePathname();
-  const first = useRef(true);
+  const lastPath = useRef(pathname);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -62,14 +62,18 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
 
   // Route change: reset scroll + recalc triggers once new DOM is laid out.
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-    else window.scrollTo(0, 0);
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
+    if (lastPath.current === pathname) return; // only real route changes (not Lenis becoming ready)
+    lastPath.current = pathname;
+    // New route: kill leftovers of the previous page's triggers, reset scroll (or honour #hash),
+    // then recalculate once the new DOM has been laid out.
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+      const hash = window.location.hash;
+      const el = hash ? document.querySelector(hash) : null;
+      const y = el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+      else window.scrollTo(0, y);
+    });
   }, [pathname, lenis]);
 
   // Refresh after fonts settle (avoids wrong pin positions).

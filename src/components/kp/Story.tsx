@@ -1,18 +1,32 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import Link from "next/link";
+import { useRef, type ComponentType } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { MEDIA, P_VH, STAGE, STAGE_P_TOTAL } from "@/motion/config";
+import { EASE, MEDIA, STORY } from "@/motion/config";
+import { Button } from "./Button";
 import { AnanasArt, AronijaArt, JagodaArt } from "./FruitArt";
 
 /* Verified copy — kucaprirode.ba/horeca (Premium 200 ml glass). */
-const FLAVOURS = [
+type Flavour = {
+  key: string;
+  name: string;
+  img: string;
+  href: string;
+  bg: string;
+  desc: string;
+  specs: readonly string[];
+  Art: ComponentType<{ className?: string }>;
+};
+
+const FLAVOURS: readonly Flavour[] = [
   {
     key: "aronija",
     name: "Aronija",
     img: "/kp/glass-aronija.webp",
-    bg: "#F1E3F5",
+    href: "/proizvodi/horeca/aronija-borovnica-ribizla",
+    bg: STORY.bg[0],
     desc: "Svježe bobice aronije, borovnice i crne ribizle, cijeđene uz sok grožđa i jabuke.",
     specs: ["aronija, borovnica, crna ribizla 52 %", "jabuka i grožđe 48 %", "pasterizovan, nefiltriran"],
     Art: AronijaArt,
@@ -21,56 +35,77 @@ const FLAVOURS = [
     key: "jagoda",
     name: "Jagoda",
     img: "/kp/glass-jagoda.webp",
-    bg: "#FFD9D4",
+    href: "/proizvodi/horeca/jagoda",
+    bg: STORY.bg[1],
     desc: "Mljevene svježe jagode uz cijeđeni sok grožđa i jabuke — žitko, slatko i kiselkasto.",
-    specs: ["mljevena jagoda 55 %", "cijeđeni sok grožđa i jabuke 45 %", "bez dodatka vode i šećera"],
+    specs: ["mljevena jagoda 55 %", "cijeđeni sok grožđa i jabuke 45 %", "pasterizovan, nefiltriran"],
     Art: JagodaArt,
   },
   {
     key: "ananas",
     name: "Ananas",
     img: "/kp/glass-ananas.webp",
-    bg: "#FFF4C2",
-    desc: "Kaša i sok ananasa, bez dodatka šećera, zaslađivača i konzervansa. Pasterizovan i nefiltriran.",
-    specs: ["100 % ananas", "kaša i sok iz koncentrata", "bez dodatka šećera"],
+    href: "/proizvodi/horeca/ananas",
+    bg: STORY.bg[2],
+    desc: "Kaša i sok ananasa, bez dodatka šećera, zaslađivača i konzervansa.",
+    specs: ["ananas 100 %", "kaša i sok iz koncentrata", "pasterizovan, nefiltriran"],
     Art: AnanasArt,
   },
+];
+
+/** Closing composition: the four HoReCa Premium glass bottles, all the same size. */
+const SET = [
+  { key: "aronija", name: "Aronija", href: "/proizvodi/horeca/aronija-borovnica-ribizla" },
+  { key: "ananas", name: "Ananas", href: "/proizvodi/horeca/ananas" },
+  { key: "jagoda", name: "Jagoda", href: "/proizvodi/horeca/jagoda" },
+  { key: "visnja", name: "Višnja", href: "/proizvodi/horeca/visnja" },
 ] as const;
 
-const SET = ["aronija", "ananas", "jagoda", "visnja"] as const;
-const WORD = ["K", "U", "Ć", "A"];
-const CELLS = 9; // per column, centre cell (4) is the letter that forms the word
-const MID = (CELLS - 1) / 2;
+const HORECA_COPY = "Cijeđeni sokovi u elegantnim staklenim flašicama od 200 ml, za hotele, restorane i kafiće.";
+const BOTTLE_RATIO = "420 / 1040";
 
-function Specs({ items, align = "left", className = "" }: { items: readonly string[]; align?: "left" | "right"; className?: string }) {
+function SpecList({ items }: { items: readonly string[] }) {
   return (
-    <div className={`w-[220px] ${align === "right" ? "ml-auto" : ""} ${className}`}>
-      <p className="kp-ml pb-4">200 ml</p>
-      <ul className="kp-specs">
-        {items.map((s) => (
-          <li key={s}>{s}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function MobileSpecs({ items, className = "" }: { items: readonly string[]; className?: string }) {
-  return (
-    <ul className={`kp-specs max-w-[15ch] md:hidden ${className}`}>
-      {items.map((x) => (
-        <li key={x}>{x}</li>
+    <ul className="kp-specs">
+      {items.map((s) => (
+        <li key={s}>{s}</li>
       ))}
     </ul>
   );
 }
 
+/** Copy block of one flavour — identical structure in every scene, so the hierarchy never changes. */
+function SceneCopy({ f, link = true }: { f: Flavour; link?: boolean }) {
+  return (
+    <div className="w-full">
+      <div className="flex items-baseline justify-between gap-4 lg:block">
+        <h2 className="kp-stage-name">{f.name}</h2>
+        <p className="kp-ml lg:hidden">200 ml</p>
+      </div>
+      <p className="kp-body mt-4 max-w-[34ch] lg:mt-6">{f.desc}</p>
+      <div className="mt-5 lg:mt-8 lg:flex lg:items-start lg:gap-8">
+        <p className="kp-ml hidden shrink-0 pt-2 lg:block">200 ml</p>
+        <div className="lg:w-[270px]">
+          <SpecList items={f.specs} />
+        </div>
+      </div>
+      {link && (
+        <Link href={f.href} className="mt-6 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
+          Pogledaj proizvod
+        </Link>
+      )}
+    </div>
+  );
+}
+
 /**
- * Storytelling stage — reference `a-7` rebuilt on one scrubbed GSAP master
- * timeline (positions in reference progress p, 0–100). Glass Premium 200 ml
- * bottle stays anchored: tilts, refills to the next flavour at near-upright
- * moments, shifts right for flavour 3, leaves at p 43. Letter columns then
- * scroll into the word "KUĆA", the four bottles rise and the HoReCa copy lands.
+ * Flavour story. ONE scrubbed GSAP timeline (units in `STORY`):
+ *   scene 1 (Aronija) → hand-over → scene 2 (Jagoda) → hand-over → scene 3 (Ananas)
+ *   → hand-over → closing composition of four bottles with the HoReCa Premium copy.
+ * A single glass bottle travels between scenes; at each hand-over the copy fades,
+ * the bottle glides across, is refilled with the next flavour (mask wipe on the very
+ * same silhouette) and the next copy appears. Wide screens alternate sides, narrow
+ * screens keep the bottle centred. The first scene is fully visible at 0 %.
  */
 export function Story() {
   const root = useRef<HTMLElement>(null);
@@ -78,239 +113,255 @@ export function Story() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add({ motion: MEDIA.motion, mobile: MEDIA.mobile }, (ctx) => {
-        const { motion, mobile } = ctx.conditions as { motion: boolean; mobile: boolean };
+      mm.add({ motion: MEDIA.motion, wide: MEDIA.wide }, (ctx) => {
+        const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
         if (!motion) return;
         const q = gsap.utils.selector(root);
         const groups = q("[data-group]");
         const arts = q("[data-art]");
         const bottles = q("[data-bottle]");
         const tilt = q("[data-tilt]")[0];
-        const shift = q("[data-bshift]")[0];
-        const cols = q("[data-col]");
-        const setRow = q("[data-set]")[0];
-        const setCopy = q("[data-setcopy]")[0];
-        const k = mobile ? 0.7 : 1;
-        const G = STAGE.groupY;
+        const slot = q("[data-slot]")[0];
+        const finalCopy = q("[data-final]")[0];
+        const tiles = q("[data-tile]");
+        const [s1, s2, s3] = STORY.swaps;
+        const L = STORY.swapLength;
+        const rest = STORY.tilt;
+        const dx = STORY.dx;
 
-        // p = 0 state
-        groups.forEach((g, i) => gsap.set(g, i === 0 ? { y: G.enter, opacity: 1 } : { y: G.in, opacity: 0 }));
-        arts.forEach((a, i) => gsap.set(a, { scale: STAGE.artScale, opacity: i === 0 ? 1 : 0 }));
-        gsap.set(tilt, { rotation: STAGE.tilt[0][1] * k });
-        bottles.forEach((b, i) => i && gsap.set(b, { "--fill": `${-STAGE.refillEdge}%` }));
-        // columns start fully outside the viewport (above / below), sized in px so it holds at every width
-        const off = (i: number, el: Element) => (i % 2 ? -1 : 1) * (window.innerHeight / 2 + (el as HTMLElement).offsetHeight / 2 + 40);
-        gsap.set(cols, { y: off });
-        gsap.set(setRow, { yPercent: 120 });
-        gsap.set(setCopy, { y: 40, opacity: 0 });
-        gsap.set(root.current, { backgroundColor: FLAVOURS[0].bg });
+        // 0 % state — scene 1 complete and visible, everything else parked.
+        gsap.set(groups, { autoAlpha: 0, y: 24 });
+        gsap.set(groups[0], { autoAlpha: 1, y: 0 });
+        gsap.set(finalCopy, { autoAlpha: 0, y: 24 });
+        gsap.set(arts, { autoAlpha: 0, scale: 0.94 });
+        gsap.set(arts[0], { autoAlpha: 1, scale: 1 });
+        gsap.set(bottles.slice(1), { "--fill": "-3%" });
+        gsap.set(bottles[0], { opacity: 1 });
+        gsap.set(tilt, { rotation: rest[0] });
+        gsap.set(slot, { "--dx": wide ? `${dx}%` : "0%", autoAlpha: 1 });
+        gsap.set(tiles, { autoAlpha: 0, y: 36 });
+        gsap.set(root.current, { backgroundColor: STORY.bg[0] });
         root.current!.dataset.ready = "1";
 
         const tl = gsap.timeline({
-          defaults: { ease: "power1.out" },
+          defaults: { ease: EASE.out },
           scrollTrigger: {
             trigger: root.current,
-            start: "top 25%",
-            end: () => `+=${(window.innerHeight * STAGE_P_TOTAL * P_VH) / 100}`,
-            scrub: 0.6,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: 0.5,
             invalidateOnRefresh: true,
           },
         });
-        const at = (a: number, b: number) => ({ position: a, duration: b - a });
 
-        // flavour groups + art
-        STAGE.flavours.forEach((f, i) => {
-          tl.addLabel(`flavour${i + 1}`, f.in[0]);
-          if (i === 0) {
-            const e = at(f.in[0], f.in[1]);
-            tl.to(groups[0], { y: 0, duration: e.duration }, e.position);
-            tl.to(arts[0], { scale: 1, duration: e.duration }, e.position);
-          } else {
-            const e = at(f.in[0], f.in[1]);
-            tl.to(groups[i], { y: 0, opacity: 1, duration: e.duration }, e.position);
-            const a = at(f.art[0], f.art[1]);
-            tl.to(arts[i], { scale: 1, opacity: 1, duration: a.duration }, a.position);
-          }
-          const o = at(f.out[0], f.out[1]);
-          tl.to(groups[i], { y: G.out, opacity: 0, duration: o.duration }, o.position);
-          tl.to(arts[i], { scale: STAGE.artScale, opacity: 0, duration: o.duration }, o.position);
-        });
+        /** Hand-over from flavour i to flavour i+1 beginning at unit s. */
+        const handOver = (i: number, s: number, side: 1 | -1) => {
+          const n = i + 1;
+          tl.to(groups[i], { autoAlpha: 0, y: -24, duration: 0.22 }, s);
+          tl.to(arts[i], { autoAlpha: 0, scale: 0.94, duration: 0.3 }, s);
+          tl.to(root.current, { backgroundColor: STORY.bg[n], duration: L - 0.1, ease: "none" }, s);
+          if (wide) tl.to(slot, { "--dx": `${side * dx}%`, duration: 0.8, ease: EASE.inOut }, s + 0.05);
+          tl.to(tilt, { rotation: rest[n], duration: 0.8, ease: EASE.inOut }, s + 0.05);
+          tl.to(bottles[n], { "--fill": "100%", duration: 0.4, ease: EASE.inOut }, s + 0.3);
+          tl.set(bottles[i], { opacity: 0 }, s + 0.7);
+          tl.to(arts[n], { autoAlpha: 1, scale: 1, duration: 0.35 }, s + 0.55);
+          tl.to(groups[n], { autoAlpha: 1, y: 0, duration: 0.35 }, s + 0.6);
+        };
+        handOver(0, s1, -1);
+        handOver(1, s2, 1);
 
-        // background colour sequence
-        STAGE.bg.forEach(({ at: [a, b], to }) => {
-          const color = typeof to === "number" ? FLAVOURS[to].bg : to;
-          tl.to(root.current, { backgroundColor: color, duration: b - a, ease: "none" }, a);
-        });
+        // Scene 3 → closing composition of four bottles.
+        tl.to(groups[2], { autoAlpha: 0, y: -24, duration: 0.22 }, s3);
+        tl.to(arts[2], { autoAlpha: 0, scale: 0.94, duration: 0.3 }, s3);
+        tl.to(root.current, { backgroundColor: STORY.bg[3], duration: L - 0.1, ease: "none" }, s3);
+        tl.to(slot, { autoAlpha: 0, duration: 0.3 }, s3 + 0.05);
+        tl.to(tiles, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.08 }, s3 + 0.35);
+        tl.to(finalCopy, { autoAlpha: 1, y: 0, duration: 0.35 }, s3 + 0.65);
 
-        // bottle: tilt keyframes, refills, shift, exit
-        STAGE.tilt.slice(1).forEach(([p, deg], i) => {
-          const prev = STAGE.tilt[i][0];
-          tl.to(tilt, { rotation: deg * k, duration: p - prev, ease: "power1.inOut" }, prev);
-        });
-        STAGE.refills.forEach(([a, b], i) => {
-          tl.addLabel(`refill${i + 1}`, a);
-          tl.to(bottles[i + 1], { "--fill": "100%", duration: b - a, ease: "power1.inOut" }, a);
-          tl.set(bottles[i], { opacity: 0 }, b);
-        });
-        const s = STAGE.bottleShift;
-        tl.to(shift, { xPercent: mobile ? s.xPercentMobile : s.xPercent, duration: s.at[1] - s.at[0] }, s.at[0]);
-        tl.to(shift, { opacity: 0, duration: STAGE.bottleOut[1] - STAGE.bottleOut[0] }, STAGE.bottleOut[0]);
-
-        // letter columns run in opposite directions and settle into the word
-        const L = STAGE.letters;
-        tl.addLabel("letters", L.in[0]);
-        cols.forEach((c) => tl.to(c, { y: 0, duration: L.in[1] - L.in[0], ease: "power1.in" }, L.in[0]));
-        cols.forEach((c, i) =>
-          tl.to(c, { y: () => ((i % 2 ? 1 : -1) * (c as HTMLElement).offsetHeight * 1.5) / CELLS, duration: L.end[1] - L.end[0], ease: "power1.out" }, L.end[0]),
-        );
-
-        // set: bottles rise, then the HoReCa copy lands
-        tl.addLabel("set", STAGE.set.rise[0]);
-        tl.to(setRow, { yPercent: 0, duration: STAGE.set.rise[1] - STAGE.set.rise[0] }, STAGE.set.rise[0]);
-        tl.to(setCopy, { y: 0, opacity: 1, duration: STAGE.set.copy[1] - STAGE.set.copy[0] }, STAGE.set.copy[0]);
-        tl.to({}, { duration: Math.max(0, STAGE_P_TOTAL - tl.duration()) });
+        // Pad to the full length so the scrub maps 1:1 to the section.
+        tl.to({}, { duration: Math.max(0, STORY.units - tl.duration()) });
       });
     },
     { scope: root },
   );
 
-  const [f1, f2, f3] = FLAVOURS;
+  const first = FLAVOURS[0];
 
   return (
     <section
       ref={root}
       id="okusi"
       aria-label="Okusi Premium 200 ml"
-      className="relative z-10 motion-reduce:!h-auto"
-      style={{ backgroundColor: f1.bg, height: `calc(${STAGE_P_TOTAL * P_VH + 100}svh)` }}
+      className="relative z-10 [--u:50svh] lg:[--u:68svh] motion-reduce:!h-auto"
+      style={{ backgroundColor: first.bg, height: `calc(100svh + ${STORY.units} * var(--u))` }}
     >
+      {/* ——— animated stage ——— */}
       <div className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:hidden">
-        {/* ——— letter columns (behind everything) ——— */}
-        <div aria-hidden data-prehide className="kp-stage-container kp-letters-wrap pointer-events-none absolute inset-0 mx-auto grid grid-cols-4">
-          {WORD.map((letter, ci) => (
-            <div key={ci} className="relative">
-              <div data-col className="kp-letters absolute left-0 right-0 top-1/2 will-change-transform" style={{ marginTop: `calc(var(--cell) * -${CELLS / 2})` }}>
-                {Array.from({ length: CELLS }).map((_, i) => {
-                  const isLetter = i === MID || (i + ci) % 2 === 1;
-                  const b = SET[(i + ci) % SET.length];
-                  return (
-                    <div key={i} className="flex h-[var(--cell)] items-center justify-center">
-                      {isLetter ? (
-                        <span className="kp-letter">{letter}</span>
-                      ) : (
-                        <span className="relative block h-[96%] aspect-[420/1040]">
-                          <Image src={`/kp/glass-${b}.webp`} alt="" fill sizes="12vw" className="object-contain" />
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="kp-stage-container relative flex h-full items-center">
-          <div className="relative h-[min(640px,78svh)] w-full md:h-[min(600px,72svh)]">
-            {/* fruit art */}
-            <div className="pointer-events-none absolute left-[58%] top-[60%] w-[140%] -translate-x-1/2 -translate-y-1/2 md:left-1/2 md:top-1/2 md:w-[min(946px,100%)]">
+        <div className="kp-stage-container relative h-full [--info-h:236px] [--name-h:76px] lg:[--info-h:0px] lg:[--name-h:0px]">
+          {/* the one travelling bottle (+ its fruit drawing) */}
+          <div
+            data-slot
+            className="pointer-events-none absolute bottom-[calc(var(--info-h)+8px)] top-[calc(var(--name-h)+28px)] z-10 flex w-0 items-center justify-center [--dx:22%] left-[calc(50%+var(--dx))] max-lg:[--dx:0%] lg:inset-y-[96px]"
+          >
+            <div className="relative h-full max-h-[min(400px,52svh)] min-h-[200px] md:max-h-[460px] lg:max-h-[680px]" style={{ aspectRatio: BOTTLE_RATIO }}>
               {FLAVOURS.map(({ key, Art }, i) => (
-                <div key={key} data-art data-prehide={i ? "" : undefined} className={`will-change-transform ${i ? "absolute inset-0" : ""}`}>
+                <div
+                  key={key}
+                  data-art
+                  className="absolute left-1/2 top-1/2 w-[290%] -translate-x-1/2 -translate-y-1/2"
+                  style={i ? { opacity: 0, visibility: "hidden" } : undefined}
+                >
                   <Art className="w-full" />
                 </div>
               ))}
-            </div>
-
-            {/* the anchored glass bottle */}
-            <div className="pointer-events-none absolute left-[60%] top-[60%] z-[15] h-[min(600px,56svh)] -translate-x-1/2 -translate-y-1/2 md:left-1/2 md:top-1/2 md:h-[min(700px,78svh)]">
-              <div data-bshift className="h-full will-change-transform">
-                <div data-tilt className="relative h-full will-change-transform" style={{ aspectRatio: "420 / 1040" }}>
-                  {FLAVOURS.map((f, i) => (
-                    <Image
-                      key={f.key}
-                      data-bottle
-                      src={f.img}
-                      alt={`Kuća prirode Premium 200 ml — ${f.name}`}
-                      fill
-                      priority={i === 0}
-                      sizes="(max-width: 767px) 40vw, 300px"
-                      className={`object-contain ${i ? "kp-refill" : ""}`}
-                    />
-                  ))}
-                </div>
+              <div data-tilt className="kp-bottle-shadow relative h-full will-change-transform" style={{ transform: `rotate(${STORY.tilt[0]}deg)` }}>
+                {FLAVOURS.map((f, i) => (
+                  <Image
+                    key={f.key}
+                    data-bottle
+                    src={f.img}
+                    alt={`Kuća prirode Premium 200 ml — ${f.name}`}
+                    fill
+                    priority={i === 0}
+                    sizes="(max-width: 1023px) 220px, 320px"
+                    className={`object-contain ${i ? "kp-refill" : ""}`}
+                    style={i ? ({ "--fill": "-3%" } as React.CSSProperties) : undefined}
+                  />
+                ))}
               </div>
             </div>
+          </div>
 
-            {/* flavour 1 — name top-left, copy under it, specs bottom-right */}
-            <div data-group className="absolute inset-0 z-10 flex flex-col justify-between">
-              <div>
-                <h2 className="kp-name">{f1.name}</h2>
-                <p className="kp-body mt-[60px] hidden max-w-[22ch] md:block">{f1.desc}</p>
-                <MobileSpecs items={f1.specs} className="mt-5" />
-              </div>
-              <Specs items={f1.specs} align="right" className="hidden md:block" />
-              <p className="kp-ml self-end md:hidden">200 ml</p>
-            </div>
-
-            {/* flavour 2 — copy top-right, name crossing the bottle, specs bottom-left */}
-            <div data-group data-prehide className="absolute inset-0 z-10 flex flex-col justify-between">
-              <div className="flex flex-col items-end text-right lg:items-stretch lg:text-left">
-                <p className="kp-body hidden max-w-[22ch] self-end md:block">{f2.desc}</p>
-                <h2 className="kp-name md:mt-[60px] lg:pl-[29%]">{f2.name}</h2>
-              </div>
-              <Specs items={f2.specs} className="hidden md:block" />
-              <div className="flex items-end justify-between md:hidden">
-                <MobileSpecs items={f2.specs} />
-                <p className="kp-ml">200 ml</p>
+          {/* copy of each flavour: left / right / left on wide screens */}
+          {FLAVOURS.map((f, i) => (
+            <div
+              key={f.key}
+              data-group
+              className={`absolute inset-x-5 bottom-6 top-7 z-20 flex flex-col justify-between md:inset-x-10 lg:inset-y-[96px] lg:flex-row lg:items-center ${i ? "invisible" : ""}`}
+            >
+              <div className={`contents lg:block lg:w-[min(46%,520px)] ${i === 1 ? "lg:ml-auto" : ""}`}>
+                <SceneCopyStacked f={f} />
               </div>
             </div>
+          ))}
 
-            {/* flavour 3 — copy top-left, name bottom-left, specs right (bottle moved right) */}
-            <div data-group data-prehide className="absolute inset-0 z-10 flex flex-col justify-between">
-              <p className="kp-body hidden max-w-[22ch] md:block">{f3.desc}</p>
-              <MobileSpecs items={f3.specs} />
-              <div className="flex items-end justify-between gap-6">
-                <h2 className="kp-name">{f3.name}</h2>
-                <Specs items={f3.specs} align="right" className="hidden md:block lg:mr-[2%]" />
-                <p className="kp-ml md:hidden">200 ml</p>
-              </div>
-            </div>
-
-            {/* set — four glass bottles rise in front of the word, then the HoReCa copy */}
-            <div data-set data-prehide className="pointer-events-none absolute bottom-[-8%] right-[-4%] z-20 flex h-[52%] items-end justify-end will-change-transform md:right-[2%] md:h-[66%]">
-              {SET.map((b, i) => (
-                <span key={b} className={`relative block aspect-[420/1040] ${i === 1 || i === 2 ? "h-full" : "h-[90%]"} ${i ? "-ml-[3%]" : ""}`}>
-                  <Image src={`/kp/glass-${b}.webp`} alt={`Kuća prirode Premium 200 ml — ${b}`} fill sizes="12vw" className="object-contain drop-shadow-[0_24px_24px_rgba(60,30,20,.18)]" />
-                </span>
+          {/* closing composition: copy + four equal glass bottles */}
+          <div
+            data-final
+            className="invisible absolute inset-x-5 bottom-6 top-7 z-20 flex flex-col justify-between md:inset-x-10 lg:inset-y-[96px] lg:flex-row lg:items-center lg:justify-start"
+          >
+            <FinalCopy />
+          </div>
+          <div className="pointer-events-none absolute bottom-[calc(var(--info-h)+8px)] top-[calc(var(--name-h)+28px)] z-20 flex items-end justify-center inset-x-5 md:inset-x-10 lg:inset-y-[96px] lg:left-auto lg:right-10 lg:w-[56%] lg:justify-end">
+            <ul className="flex h-full max-h-[min(420px,56svh)] w-full items-end justify-center md:max-h-[480px] lg:max-h-[500px]">
+              {SET.map((b) => (
+                <li key={b.key} data-tile className="pointer-events-auto invisible h-full min-w-0 flex-1">
+                  <Link href={b.href} className="group flex h-full flex-col items-center">
+                    <span className="kp-bottle-shadow relative block min-h-0 w-full flex-1">
+                      <Image src={`/kp/glass-${b.key}.webp`} alt={`Kuća prirode Premium 200 ml — ${b.name}`} fill sizes="(max-width: 1023px) 25vw, 220px" className="object-contain object-bottom transition-transform duration-500 group-hover:-translate-y-1.5" />
+                    </span>
+                    <span className="mt-2 text-[13px] font-semibold leading-none md:text-[15px]">{b.name}</span>
+                  </Link>
+                </li>
               ))}
-            </div>
-            <div data-setcopy data-prehide className="absolute bottom-0 left-0 z-30 max-w-[34ch] bg-[#F0E6D9] py-5 pr-6">
-              <p className="kp-ml">HoReCa Premium</p>
-              <p className="kp-body mt-3">Cijeđeni sokovi u elegantnim pakovanjima od 200 ml, za hotele, restorane i kafiće. 15 flašica u transportnom pakovanju.</p>
-            </div>
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* ——— reduced motion: static compositions ——— */}
+      {/* ——— reduced motion: fully readable static compositions ——— */}
       <div className="hidden motion-reduce:block">
         {FLAVOURS.map((f, i) => (
-          <article key={f.key} className="kp-stage-container grid min-h-[90svh] grid-cols-1 items-center gap-8 py-20 md:grid-cols-3" style={{ backgroundColor: f.bg }}>
-            <div>
-              <h2 className="kp-name">{f.name}</h2>
-              <p className="kp-body mt-6 max-w-[22ch]">{f.desc}</p>
+          <article key={f.key} className="py-16 md:py-24" style={{ backgroundColor: f.bg }}>
+            <div className="kp-container grid items-center gap-10 lg:grid-cols-2">
+              <div className={i === 1 ? "lg:order-2" : ""}>
+                <SceneCopy f={f} />
+              </div>
+              <div className="relative mx-auto h-[360px] md:h-[460px]" style={{ aspectRatio: BOTTLE_RATIO }}>
+                <div className="absolute left-1/2 top-1/2 w-[290%] -translate-x-1/2 -translate-y-1/2">
+                  <f.Art className="w-full" />
+                </div>
+                <div className="kp-bottle-shadow relative h-full">
+                  <Image src={f.img} alt={`Kuća prirode Premium 200 ml — ${f.name}`} fill sizes="260px" className="object-contain" />
+                </div>
+              </div>
             </div>
-            <div className="relative mx-auto aspect-[420/1040] h-[60svh]">
-              <Image src={f.img} alt={`Kuća prirode Premium 200 ml — ${f.name}`} fill sizes="30vw" className={`object-contain ${i === 1 ? "-rotate-[12deg]" : i === 0 ? "rotate-[12deg]" : ""}`} />
-            </div>
-            <Specs items={f.specs} />
           </article>
         ))}
-        <div className="kp-stage-container py-20">
-          <p className="kp-ml">HoReCa Premium</p>
-          <p className="kp-body mt-3 max-w-[40ch]">Cijeđeni sokovi u elegantnim pakovanjima od 200 ml, za hotele, restorane i kafiće.</p>
-        </div>
+        <article className="py-16 md:py-24" style={{ backgroundColor: STORY.bg[3] }}>
+          <div className="kp-container grid items-center gap-10 lg:grid-cols-2">
+            <FinalCopy />
+            <ul className="flex items-end justify-center gap-1">
+              {SET.map((b) => (
+                <li key={b.key} className="w-1/4 max-w-[190px]">
+                  <Link href={b.href} className="flex flex-col items-center">
+                    <span className="kp-bottle-shadow relative block w-full" style={{ aspectRatio: BOTTLE_RATIO }}>
+                      <Image src={`/kp/glass-${b.key}.webp`} alt={`Kuća prirode Premium 200 ml — ${b.name}`} fill sizes="190px" className="object-contain" />
+                    </span>
+                    <span className="mt-2 text-sm font-semibold">{b.name}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
       </div>
     </section>
+  );
+}
+
+/**
+ * Narrow screens: name row on top, the bottle in the free middle band (it is
+ * positioned by the slot) and description + composition pinned to the bottom.
+ * Wide screens: one block, vertically centred beside the bottle.
+ */
+function SceneCopyStacked({ f }: { f: Flavour }) {
+  return (
+    <>
+      <div className="lg:hidden">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="kp-stage-name">{f.name}</h2>
+          <p className="kp-ml">200 ml</p>
+        </div>
+      </div>
+      <div className="lg:hidden">
+        <p className="kp-body max-w-[46ch]">{f.desc}</p>
+        <div className="mt-3">
+          <SpecList items={f.specs} />
+        </div>
+      </div>
+      <div className="hidden lg:block">
+        <SceneCopy f={f} />
+      </div>
+    </>
+  );
+}
+
+function FinalCopy() {
+  return (
+    <>
+      <div className="lg:hidden">
+        <h2 className="kp-section-title kp-section-title--mixed">HoReCa Premium</h2>
+      </div>
+      <div className="lg:hidden">
+        <p className="kp-body max-w-[46ch]">{HORECA_COPY}</p>
+        <div className="mt-4">
+          <Button href="/proizvodi/horeca" className="w-full md:w-auto">
+            Pogledaj liniju
+          </Button>
+        </div>
+      </div>
+      <div className="hidden w-[min(40%,480px)] lg:block">
+        <h2 className="kp-section-title kp-section-title--stage">
+          HoReCa
+          <br />
+          Premium
+        </h2>
+        <p className="kp-body mt-6 max-w-[34ch]">{HORECA_COPY}</p>
+        <div className="mt-8">
+          <Button href="/proizvodi/horeca">Pogledaj liniju</Button>
+        </div>
+      </div>
+    </>
   );
 }

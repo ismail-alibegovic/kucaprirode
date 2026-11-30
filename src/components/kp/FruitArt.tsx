@@ -3,6 +3,11 @@
    detail), new drawings. ViewBox matches the reference art box (948×720) so the
    composition scale is identical. */
 
+/** Soft highlight shared by every drawing, so the three fruits read as one family. */
+function Shine({ x, y, rx, ry, rot = -35 }: { x: number; y: number; rx: number; ry: number; rot?: number }) {
+  return <ellipse cx={x} cy={y} rx={rx} ry={ry} transform={`rotate(${rot} ${x} ${y})`} fill="#fff" opacity={0.3} />;
+}
+
 const LINE = { stroke: "#141010", strokeWidth: 2.2, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
 
 /** Star-shaped calyx that sits on top of an aronia berry. */
@@ -30,6 +35,10 @@ export function AronijaArt({ color = "#8C55A3", className }: { color?: string; c
       <path d="M434 352c0-66 52-118 116-118s118 52 118 116-54 118-118 118-116-52-116-116Z" fill={color} />
       <path d="M428 566c0-52 42-94 94-94s94 42 94 94-42 92-94 92-94-40-94-92Z" fill={color} />
       <path d="M602 520c0-36 28-62 62-62s62 26 62 62-28 62-62 62-62-28-62-62Z" fill={color} />
+      <Shine x={326} y={374} rx={30} ry={15} />
+      <Shine x={500} y={290} rx={27} ry={14} />
+      <Shine x={480} y={520} rx={21} ry={11} />
+      <Shine x={645} y={500} rx={14} ry={8} />
       <path {...LINE} d="M552 236c4-52 26-96 66-132" />
       <path {...LINE} d="M616 106c34-50 98-74 158-58-26 52-88 78-158 58Z" />
       <path {...LINE} d="M618 104c48 4 98-8 154-54" />
@@ -60,6 +69,7 @@ export function JagodaArt({ color = "#EE5A4E", className }: { color?: string; cl
         d="M146 268c64-70 196-92 300-46 80 36 104 108 96 196-10 104-52 192-118 236-44 28-90 20-138-14C204 588 120 474 104 388c-10-52 10-88 42-120Z"
         fill={color}
       />
+      <Shine x={222} y={344} rx={40} ry={20} rot={-40} />
       {/* sepals + stem (line) */}
       <path {...LINE} d="M300 236c-34-32-90-42-146-26 38 32 92 42 146 26Z" />
       <path {...LINE} d="M308 232c-4-46 18-88 62-114 6 50-18 90-62 114Z" />
@@ -86,6 +96,8 @@ export function AnanasArt({ color = "#F4C531", className }: { color?: string; cl
       <path d="M560 300c90-30 196-14 262 44 34 30 20 76-14 96L612 560c-40 22-86 6-98-38l-30-120c-12-46 22-90 76-102Z" fill={color} />
       {/* small chunk below-left */}
       <path d="M300 520c30-30 84-34 112-6 26 26 18 70-14 92-34 22-82 18-102-10-18-24-16-56 4-76Z" fill={color} />
+      <Shine x={700} y={345} rx={52} ry={15} rot={-14} />
+      <Shine x={338} y={548} rx={26} ry={11} rot={-30} />
       {/* wedge core & eyes (line) */}
       <path {...LINE} d="M600 330c-10 70 10 150 40 206" />
       {[

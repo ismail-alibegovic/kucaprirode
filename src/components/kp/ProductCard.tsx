@@ -15,13 +15,13 @@ export function ProductCard({ line, product }: { line: Line; product: Product })
           width={w}
           height={h}
           sizes="(max-width: 767px) 45vw, 22vw"
-          className="h-full w-auto object-contain transition-transform duration-500 ease-[ease] group-hover:-translate-y-2"
+          className="kp-bottle-shadow h-full w-auto object-contain transition-transform duration-500 ease-[ease] group-hover:-translate-y-2"
         />
       </div>
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="mt-3 flex items-start justify-between gap-3">
         <div>
           <p className="font-bold leading-tight">{product.name}</p>
-          <p className="mt-1 text-sm text-ink/60">{product.kind}</p>
+          <p className="kp-meta mt-1">{product.kind}</p>
         </div>
         <p className="kp-ml shrink-0 !text-[22px]">{product.volume}</p>
       </div>

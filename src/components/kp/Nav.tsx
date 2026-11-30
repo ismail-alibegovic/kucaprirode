@@ -26,6 +26,18 @@ export function Nav() {
     setPrev(pathname);
     setOpen(false);
   }
+  /** Same-page jump to #okusi: land on the very start of the story, not mid-way. */
+  const goTo = (href: string) => (e: React.MouseEvent) => {
+    if (!href.includes("#") || pathname !== "/") return;
+    const el = document.querySelector(href.slice(href.indexOf("#")));
+    if (!el) return;
+    e.preventDefault();
+    setOpen(false);
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    if (lenis) lenis.scrollTo(top, { duration: 1.2, force: true });
+    else window.scrollTo({ top, behavior: "smooth" });
+    history.replaceState(null, "", href);
+  };
   useEffect(() => {
     if (open) lenis?.stop();
     else lenis?.start();
@@ -37,11 +49,11 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50">
-      <div className="kp-container flex items-center justify-between bg-white py-3 md:bg-transparent md:py-6">
+    <header className="absolute inset-x-0 top-0 z-50 bg-white md:bg-transparent">
+      <div className="kp-container flex items-center justify-between py-3 md:py-6">
         <nav aria-label="Glavna navigacija" className="hidden items-center gap-[88px] md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="text-[16px] leading-6 text-ink transition-colors duration-[400ms] hover:text-ink/60">
+            <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="text-[16px] leading-6 text-ink transition-colors duration-[400ms] hover:text-ink/60">
               {l.label}
             </Link>
           ))}
@@ -72,7 +84,7 @@ export function Nav() {
         }`}
       >
         {links.map((l) => (
-          <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="text-[32px] font-bold leading-[1.35]">
+          <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} onClick={(e) => { goTo(l.href)(e); setOpen(false); }} className="text-[32px] font-bold leading-[1.35]">
             {l.label}
           </Link>
         ))}

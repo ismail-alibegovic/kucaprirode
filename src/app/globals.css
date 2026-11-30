@@ -8,6 +8,9 @@
   --brand-deep: #6e0f14;
   --gold: #d9a441;
   --leaf: #4f7b2a;
+  --lilac: #f1e3f5;
+  --sand: #f0e6d9;
+  --ink-soft: rgba(10, 10, 10, 0.72);
   --gutter: clamp(16px, 4vw, 64px);
   --header-h: 76px;
 }
@@ -171,10 +174,12 @@ html.lenis body {
   }
 }
 
-/* ================= KMBCH-faithful rebuild (Phase 2) ================= */
+/* ================= Kuća prirode — type & layout system ================= */
+/* Headings keep the brand's expanded Archivo; reading text uses the normal
+   width so that small copy stays legible. */
 body {
-  font-stretch: 125%;
-  font-variation-settings: "wdth" 125;
+  font-stretch: 100%;
+  font-variation-settings: "wdth" 100;
   font-size: 16px;
   line-height: 24px;
   color: #0a0a0a;
@@ -198,76 +203,109 @@ body {
     padding-inline: 40px;
   }
 }
-/* Hero headline — Archivo Condensed 700, uppercase (reference .heading-h1) */
+/* Vertical rhythm shared by every content section */
+.kp-section {
+  padding-block: 80px;
+}
+@media (min-width: 768px) {
+  .kp-section {
+    padding-block: 120px;
+  }
+}
+
+/* Hero headline — Archivo Condensed 700, uppercase */
 .kp-hero-title {
   font-stretch: 75%;
   font-variation-settings: "wdth" 75;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: -3.5px;
-  font-size: 54px;
-  line-height: 46px;
-  max-width: 10ch;
+  letter-spacing: -0.035em;
+  font-size: clamp(56px, 15vw, 76px);
+  line-height: 0.92;
 }
 @media (min-width: 768px) {
   .kp-hero-title {
-    letter-spacing: -4px;
-    font-size: 68px;
-    line-height: 55px;
+    font-size: clamp(76px, 9vw, 96px);
   }
 }
-@media (min-width: 1440px) {
+@media (min-width: 1024px) {
   .kp-hero-title {
-    font-size: 80px;
-    line-height: 70px;
+    font-size: clamp(88px, 8.2vw, 124px);
   }
 }
-/* Product name — Archivo Expanded 700 (reference .heading-3) */
+/* Flavour name inside the story stage */
+.kp-stage-name {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-size: clamp(44px, 12vw, 64px);
+}
+@media (min-width: 768px) {
+  .kp-stage-name {
+    font-size: clamp(64px, 9vw, 88px);
+  }
+}
+@media (min-width: 1024px) {
+  .kp-stage-name {
+    font-size: clamp(60px, min(7.2vw, 12.5svh), 112px);
+  }
+}
+/* Page title (Proizvodi, Kontakt, line names) */
+.kp-page-title {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  font-size: clamp(38px, 6vw, 80px);
+}
 .kp-name {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
   font-weight: 700;
-  letter-spacing: -2.5px;
+  letter-spacing: -0.04em;
   line-height: 1;
-  font-size: 58px;
-}
-@media (min-width: 768px) {
-  .kp-name {
-    letter-spacing: -4px;
-    font-size: 99px;
-  }
-}
-@media (min-width: 992px) {
-  .kp-name {
-    font-size: 146px;
-  }
+  font-size: clamp(44px, 12vw, 64px);
 }
 .kp-body {
   font-size: 16px;
-  line-height: 24px;
+  line-height: 25px;
+}
+@media (min-width: 768px) {
+  .kp-body {
+    font-size: 17px;
+    line-height: 27px;
+  }
+}
+.kp-meta {
+  font-size: 14px;
+  line-height: 20px;
+  color: rgba(10, 10, 10, 0.72);
 }
 .kp-ml {
   font-stretch: 75%;
   font-variation-settings: "wdth" 75;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 32px;
-  line-height: 1.35;
+  line-height: 1.2;
 }
 .kp-specs {
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 15px;
+  line-height: 21px;
 }
 .kp-specs > li {
-  border-top: 1px solid rgba(0, 0, 0, 0.24);
-  padding: 8px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.26);
+  padding: 9px 0;
 }
 @media (min-width: 768px) {
   .kp-specs {
     font-size: 16px;
-    line-height: 24px;
+    line-height: 23px;
   }
   .kp-specs > li {
-    padding: 16px 0;
+    padding: 12px 0;
   }
 }
 /* Bottle refill: next flavour revealed bottom→top with a soft liquid line */
@@ -281,42 +319,33 @@ body {
   inherits: false;
   initial-value: -3%;
 }
-/* Story: hide later layers until GSAP has applied the p = 0 state */
-#okusi:not([data-ready]) [data-prehide] {
-  visibility: hidden;
+/* One shadow for every glass bottle on the site */
+.kp-bottle-shadow {
+  filter: drop-shadow(0 22px 22px rgba(70, 30, 40, 0.2));
 }
-@media (prefers-reduced-motion: reduce) {
-  #okusi [data-prehide] {
-    visibility: visible;
-  }
+.kp-ground {
+  background: radial-gradient(closest-side, rgba(70, 30, 40, 0.24), rgba(70, 30, 40, 0));
 }
-/* Letter columns (reference KMBCH letter scene) */
-.kp-letters-wrap {
-  --lf: min(calc((min(100vw, 1280px) - 40px) / 4 / 0.62), 62svh);
-  --cell: calc(var(--lf) * 0.98);
-}
-.kp-letter {
-  font-stretch: 75%;
-  font-variation-settings: "wdth" 75;
-  font-weight: 800;
-  font-size: var(--lf);
-  line-height: 0.8;
-  text-transform: uppercase;
-  color: #0a0a0a;
-}
-/* Section headings — Archivo Expanded 700 uppercase (reference "LIVE HAPPY…", "WHY NOT…") */
+/* Section headings */
 .kp-section-title {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: -0.02em;
-  line-height: 1;
-  font-size: clamp(36px, 4.6vw, 66px);
+  line-height: 1.04;
+  font-size: clamp(32px, 4.6vw, 64px);
 }
 .kp-section-title--xl {
-  font-size: clamp(44px, 8vw, 116px);
-  line-height: 1.04;
+  font-size: clamp(44px, 7.4vw, 104px);
+}
+.kp-section-title--mixed {
+  text-transform: none;
+}
+.kp-section-title--stage {
+  text-transform: none;
+  font-size: clamp(40px, 4.8vw, 68px);
+  letter-spacing: -0.035em;
 }
 .kp-statement {
   font-stretch: 75%;
@@ -331,14 +360,30 @@ body {
   font-variation-settings: "wdth" 125;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1;
-  font-size: clamp(32px, 4.4vw, 64px);
+  line-height: 1.05;
+  font-size: clamp(26px, 2.8vw, 40px);
 }
 .kp-product-title {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
   font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1;
-  font-size: clamp(40px, 5vw, 80px);
+  line-height: 1.04;
+  font-size: clamp(36px, 4.4vw, 64px);
+}
+/* Outline button that pairs with <Button> */
+.kp-btn-outline {
+  display: inline-flex;
+  height: 56px;
+  min-width: 150px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink);
+  padding-inline: 32px;
+  font-size: 17px;
+  transition: background-color 0.3s, color 0.3s;
+}
+.kp-btn-outline:hover {
+  background: var(--ink);
+  color: #fff;
 }
