@@ -1,0 +1,79 @@
+/* Original flat fruit silhouettes + fine line drawings, drawn for Kuća prirode.
+   Same visual language as the reference (flat colour shape + 2 px black line
+   detail), new drawings. ViewBox matches the reference art box (948×720) so the
+   composition scale is identical. */
+
+const LINE = { stroke: "#141010", strokeWidth: 2.2, fill: "none", strokeLinecap: "round", strokeLinejoin: "round" } as const;
+
+/** Star-shaped calyx that sits on top of an aronia berry. */
+function Calyx({ x, y, r = 16, rot = 0 }: { x: number; y: number; r?: number; rot?: number }) {
+  const pts = Array.from({ length: 5 }, (_, i) => {
+    const a = ((i * 72 + rot) * Math.PI) / 180;
+    const b = (((i * 72 + 36 + rot) * Math.PI) / 180);
+    return `M${x} ${y} Q${x + Math.cos(b) * r * 0.55} ${y + Math.sin(b) * r * 0.55} ${x + Math.cos(a) * r} ${y + Math.sin(a) * r}`;
+  });
+  return (
+    <g {...LINE} strokeWidth={1.8}>
+      {pts.map((d, i) => (
+        <path key={i} d={d} />
+      ))}
+      <circle cx={x} cy={y} r={2.6} fill="#141010" stroke="none" />
+    </g>
+  );
+}
+
+export function AronijaArt({ color = "#8C55A3", className }: { color?: string; className?: string }) {
+  // Tight cluster of four berries centred behind the bottle (box centre 474,360).
+  return (
+    <svg viewBox="0 0 948 720" className={className} aria-hidden>
+      <path d="M252 438c0-74 58-130 130-130s132 56 132 128-60 132-132 132-130-56-130-130Z" fill={color} />
+      <path d="M434 352c0-66 52-118 116-118s118 52 118 116-54 118-118 118-116-52-116-116Z" fill={color} />
+      <path d="M428 566c0-52 42-94 94-94s94 42 94 94-42 92-94 92-94-40-94-92Z" fill={color} />
+      <path d="M602 520c0-36 28-62 62-62s62 26 62 62-28 62-62 62-62-28-62-62Z" fill={color} />
+      <path {...LINE} d="M552 236c4-52 26-96 66-132" />
+      <path {...LINE} d="M616 106c34-50 98-74 158-58-26 52-88 78-158 58Z" />
+      <path {...LINE} d="M618 104c48 4 98-8 154-54" />
+      <Calyx x={392} y={346} r={17} rot={8} />
+      <Calyx x={560} y={268} r={16} rot={-12} />
+      <Calyx x={540} y={500} r={14} rot={24} />
+      <Calyx x={672} y={482} r={11} rot={-30} />
+    </svg>
+  );
+}
+
+export function JagodaArt({ color = "#EE5A4E", className }: { color?: string; className?: string }) {
+  // Berry body sits left of the bottle; sepals above it, seeds falling below.
+  const seeds: [number, number, number][] = [
+    [312, 360, -16],
+    [392, 420, -6],
+    [262, 452, -22],
+    [350, 508, -12],
+    [430, 520, 0],
+    [304, 588, -18],
+    [392, 618, -4],
+    [470, 642, 10],
+    [512, 690, 16],
+  ];
+  return (
+    <svg viewBox="0 0 948 720" className={className} aria-hidden>
+      <path
+        d="M146 268c64-70 196-92 300-46 80 36 104 108 96 196-10 104-52 192-118 236-44 28-90 20-138-14C204 588 120 474 104 388c-10-52 10-88 42-120Z"
+        fill={color}
+      />
+      {/* sepals + stem (line) */}
+      <path {...LINE} d="M300 236c-34-32-90-42-146-26 38 32 92 42 146 26Z" />
+      <path {...LINE} d="M308 232c-4-46 18-88 62-114 6 50-18 90-62 114Z" />
+      <path {...LINE} d="M316 238c40-26 98-28 144 2-46 24-100 24-144-2Z" />
+      <path {...LINE} d="M352 122c16-24 26-48 30-76" />
+      {seeds.map(([x, y, r], i) => (
+        <path
+          key={i}
+          {...LINE}
+          strokeWidth={1.9}
+          transform={`rotate(${r} ${x} ${y})`}
+          d={`M${x} ${y - 15}c6 9 11 15 11 22a11 11 0 0 1-22 0c0-7 5-13 11-22Z`}
+        />
+      ))}
+    </svg>
+  );
+}

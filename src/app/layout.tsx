@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { Nav } from "@/components/kp/Nav";
 
 const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
@@ -44,9 +43,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Preskoči na sadržaj
         </a>
         <SmoothScroll>
-          <Header />
+          <Nav />
           <main id="sadrzaj">{children}</main>
-          <Footer />
         </SmoothScroll>
       </body>
     </html>

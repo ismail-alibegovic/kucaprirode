@@ -1,0 +1,85 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useLenis } from "@/components/providers/SmoothScroll";
+
+const links = [
+  { href: "/#okusi", label: "Okusi" },
+  { href: "/proizvodi", label: "Proizvodi" },
+  { href: "/gdje-kupiti", label: "Gdje kupiti" },
+];
+
+/**
+ * Reference navbar: absolutely positioned and transparent over the hero,
+ * three text links left, logo right (desktop). Below 768 px a white bar with
+ * logo + burger opening a full-screen white list (600 ms, ease).
+ */
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const lenis = useLenis();
+  const [prev, setPrev] = useState(pathname);
+  if (prev !== pathname) {
+    setPrev(pathname);
+    setOpen(false);
+  }
+  useEffect(() => {
+    if (open) lenis?.stop();
+    else lenis?.start();
+  }, [open, lenis]);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, []);
+
+  return (
+    <header className="absolute inset-x-0 top-0 z-50">
+      <div className="kp-container flex items-center justify-between bg-white py-3 md:bg-transparent md:py-6">
+        <nav aria-label="Glavna navigacija" className="hidden items-center gap-[88px] md:flex">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="text-[16px] leading-6 text-ink transition-colors duration-[400ms] hover:text-ink/60">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <Link href="/" aria-label="Kuća prirode — početna" className="relative block h-12 w-[53px] transition-transform duration-300 hover:scale-110 md:h-[62px] md:w-[68px]">
+          <Image src="/brand/logo.png" alt="Kuća prirode" fill sizes="68px" priority className="object-contain" />
+        </Link>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="kp-menu"
+          className="flex h-10 items-center gap-3 text-[15px] md:hidden"
+        >
+          <span className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>Zatvori</span>
+          <span className="relative block h-3 w-6" aria-hidden>
+            <span className={`absolute left-0 top-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "translate-y-[5px] rotate-45" : ""}`} />
+            <span className={`absolute bottom-0 left-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
+          </span>
+          <span className="sr-only">Meni</span>
+        </button>
+      </div>
+      <div
+        id="kp-menu"
+        aria-hidden={!open}
+        className={`fixed inset-x-0 top-[72px] bottom-0 flex flex-col items-center gap-6 bg-white pt-16 transition-[opacity,transform] duration-[600ms] ease-[ease] md:hidden ${
+          open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
+        }`}
+      >
+        {links.map((l) => (
+          <Link key={l.href} href={l.href} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="text-[32px] font-bold leading-[1.35]">
+            {l.label}
+          </Link>
+        ))}
+        <Link href="/kontakt" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="text-[32px] font-bold leading-[1.35]">
+          Kontakt
+        </Link>
+      </div>
+    </header>
+  );
+}

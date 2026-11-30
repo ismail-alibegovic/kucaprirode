@@ -1,0 +1,12 @@
+0.0s navigate
+3.2s entrance done
+4.3s hover CTA
+4.4s slow scroll → p12 (mid transition)
+10.3s STOP halfway
+12.8s slow scroll → p24
+19.2s reverse scroll → top
+25.4s fast scroll → p20
+27.7s fast scroll → top
+29.7s open nav
+31.3s close nav
+32.6s end
