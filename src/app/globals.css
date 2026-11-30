@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f6efe3;
+  --paper: #fbf7f0;
+  --ink: #1b1410;
+  --brand: #a3191f;
+  --brand-deep: #6e0f14;
+  --gold: #d9a441;
+  --leaf: #4f7b2a;
+  --gutter: clamp(16px, 4vw, 64px);
+  --header-h: 76px;
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-gold: var(--gold);
+  --color-leaf: var(--leaf);
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-variation-settings: "wdth" 100;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--paper);
+}
+
+/* ——— Typography system ——— */
+.font-wide {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+}
+.font-narrow {
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+}
+.display {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.86;
+  text-transform: uppercase;
+}
+.display-lc {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+.condensed {
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 0.9;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.px-gutter {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Masked line wrapper used by text reveals */
+.line-mask {
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  display: block;
+}
+
+/* Spec list with hairlines (KMBCH-style data column) */
+.spec-list > * {
+  border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  padding: 0.85em 0;
+}
+
+/* Images of products should never be dragged */
+.no-drag {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Horizontal scroller (mobile collection) */
+.snap-row {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.snap-row::-webkit-scrollbar {
+  display: none;
+}
+.snap-row > * {
+  scroll-snap-align: center;
+}
+
+/* Grain overlay for photographic warmth */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 14px;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
