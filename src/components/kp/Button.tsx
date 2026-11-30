@@ -6,7 +6,13 @@ import type { ReactNode } from "react";
  * slides up out of the box (500 ms ease) revealing the white base while the
  * label turns black (200 ms) — reference `a-16`/`a-17`.
  */
-export function Button({ href, children, className = "", block = false }: { href: string; children: ReactNode; className?: string; block?: boolean }) {
+export function Button({ href, children, className = "", block = false, light = false }: { href: string; children: ReactNode; className?: string; block?: boolean; light?: boolean }) {
+  if (light)
+    return (
+      <Link href={href} className={`inline-flex h-14 min-w-[150px] items-center justify-center bg-white px-8 text-[17px] leading-[26px] text-ink transition-colors duration-300 hover:bg-white/85 ${className}`}>
+        {children}
+      </Link>
+    );
   return (
     <Link
       href={href}

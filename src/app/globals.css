@@ -281,3 +281,64 @@ body {
   inherits: false;
   initial-value: -3%;
 }
+/* Story: hide later layers until GSAP has applied the p = 0 state */
+#okusi:not([data-ready]) [data-prehide] {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  #okusi [data-prehide] {
+    visibility: visible;
+  }
+}
+/* Letter columns (reference KMBCH letter scene) */
+.kp-letters-wrap {
+  --lf: min(calc((min(100vw, 1280px) - 40px) / 4 / 0.62), 62svh);
+  --cell: calc(var(--lf) * 0.98);
+}
+.kp-letter {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 800;
+  font-size: var(--lf);
+  line-height: 0.8;
+  text-transform: uppercase;
+  color: #0a0a0a;
+}
+/* Section headings — Archivo Expanded 700 uppercase (reference "LIVE HAPPY…", "WHY NOT…") */
+.kp-section-title {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-size: clamp(36px, 4.6vw, 66px);
+}
+.kp-section-title--xl {
+  font-size: clamp(44px, 8vw, 116px);
+  line-height: 1.04;
+}
+.kp-statement {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: clamp(24px, 2.3vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.kp-line-title {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-size: clamp(32px, 4.4vw, 64px);
+}
+.kp-product-title {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-size: clamp(40px, 5vw, 80px);
+}

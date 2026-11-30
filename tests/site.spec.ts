@@ -14,8 +14,8 @@ async function toP(page: Page, p: number) {
 }
 const groupOpacity = (page: Page, i: number) =>
   page.locator("#okusi [data-group]").nth(i).evaluate((el) => Number(getComputedStyle(el).opacity));
-const fill = (page: Page) =>
-  page.locator("#okusi [data-bottle]").nth(1).evaluate((el) => getComputedStyle(el).getPropertyValue("--fill").trim());
+const fill = (page: Page, i = 1) =>
+  page.locator("#okusi [data-bottle]").nth(i).evaluate((el) => getComputedStyle(el).getPropertyValue("--fill").trim());
 
 test.describe("homepage prototype", () => {
   test("renders without console errors or horizontal overflow", async ({ page }) => {
@@ -65,6 +65,15 @@ test.describe("homepage prototype", () => {
     expect(await groupOpacity(page, 1)).toBeGreaterThan(0.95);
     expect(await fill(page)).toBe("100%");
 
+    await toP(page, 37); // flavour 3 settled, second refill complete
+    expect(await groupOpacity(page, 2)).toBeGreaterThan(0.95);
+    expect(await groupOpacity(page, 1)).toBeLessThan(0.05);
+    expect(await fill(page, 2)).toBe("100%");
+
+    await toP(page, 70); // letters settled into the word
+    const colY = await page.locator("#okusi [data-col]").evaluateAll((els) => els.map((e) => Math.abs(new DOMMatrix(getComputedStyle(e).transform).m42)));
+    colY.forEach((y) => expect(y).toBeLessThan(4));
+
     // reverse back to flavour 1
     await toP(page, 3);
     expect(await groupOpacity(page, 0)).toBeGreaterThan(0.95);
@@ -86,6 +95,7 @@ test.describe("homepage prototype", () => {
       for (const el of await page.locator("[data-line]").all()) expect(Number(await el.evaluate((e) => getComputedStyle(e).opacity))).toBe(1);
       await expect(page.getByRole("heading", { name: "Aronija" }).last()).toBeVisible();
       await expect(page.getByRole("heading", { name: "Jagoda" }).last()).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Ananas" }).last()).toBeVisible();
     });
   });
 

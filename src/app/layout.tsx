@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Nav } from "@/components/kp/Nav";
+import { SiteFooter } from "@/components/kp/SiteFooter";
 
 const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScroll>
           <Nav />
           <main id="sadrzaj">{children}</main>
+          <SiteFooter />
         </SmoothScroll>
       </body>
     </html>

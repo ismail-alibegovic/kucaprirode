@@ -77,3 +77,31 @@ export function JagodaArt({ color = "#EE5A4E", className }: { color?: string; cl
     </svg>
   );
 }
+
+export function AnanasArt({ color = "#F4C531", className }: { color?: string; className?: string }) {
+  // Pineapple wedge to the right of the bottle, crown drawn in line, a few chunks.
+  return (
+    <svg viewBox="0 0 948 720" className={className} aria-hidden>
+      {/* wedge */}
+      <path d="M560 300c90-30 196-14 262 44 34 30 20 76-14 96L612 560c-40 22-86 6-98-38l-30-120c-12-46 22-90 76-102Z" fill={color} />
+      {/* small chunk below-left */}
+      <path d="M300 520c30-30 84-34 112-6 26 26 18 70-14 92-34 22-82 18-102-10-18-24-16-56 4-76Z" fill={color} />
+      {/* wedge core & eyes (line) */}
+      <path {...LINE} d="M600 330c-10 70 10 150 40 206" />
+      {[
+        [690, 360],
+        [742, 402],
+        [664, 432],
+        [716, 474],
+        [636, 498],
+      ].map(([x, y], i) => (
+        <path key={i} {...LINE} strokeWidth={1.8} d={`M${x - 12} ${y}l12-10 12 10-12 10Z`} />
+      ))}
+      {/* crown leaves (line) rising from top-left of the wedge */}
+      <path {...LINE} d="M560 300c-30-60-34-128-8-196 26 62 30 128 8 196Z" />
+      <path {...LINE} d="M566 300c4-70 34-130 92-170-4 70-36 128-92 170Z" />
+      <path {...LINE} d="M552 302c-50-42-74-100-72-166 46 46 70 104 72 166Z" />
+      <path {...LINE} d="M574 296c34-34 82-50 132-44-30 36-76 52-132 44Z" />
+    </svg>
+  );
+}

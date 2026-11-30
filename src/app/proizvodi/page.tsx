@@ -1,67 +1,58 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { lines } from "@/data/products";
-import { Reveal } from "@/components/ui/Reveal";
-import { Packshot } from "@/components/ui/Packshot";
+import { sizeOf } from "@/data/imageSizes";
+import { RevealScope } from "@/components/kp/Reveal";
 
 export const metadata: Metadata = {
   title: "Proizvodi",
-  description: "Kompletan asortiman Kuće prirode: Premium, Car prirode, Domaće, HoReCa Premium, PET Premium, voćni sirupi ADDA, Detox i ledeni čajevi.",
+  description: "Asortiman Kuće prirode: Premium, Car prirode, Domaće, HoReCa Premium, PET Premium, ADDA voćni sirupi, Detox i ledeni čajevi.",
 };
 
 export default function ProductsPage() {
   return (
-    <Reveal>
-      <section className="px-gutter pb-16 pt-36 md:pt-44">
-        <p data-r className="eyebrow mb-6">Asortiman</p>
-        <h1 data-split className="display text-[clamp(40px,11.4vw,220px)]">
-          Proizvodi
-        </h1>
-        <p data-r className="mt-8 max-w-[44ch] text-xl leading-snug text-ink/80">
-          Osam linija prirodnih sokova, sirupa i ledenih čajeva iz Tarčina — u staklu, PET ambalaži i pakovanjima za ugostiteljstvo.
-        </p>
+    <RevealScope>
+      <section className="kp-container pb-16 pt-36 md:pt-44">
+        <div data-reveal>
+          <h1 className="kp-name">Proizvodi</h1>
+          <p className="kp-body mt-8 max-w-[44ch]">Osam linija prirodnih sokova, sirupa i ledenih čajeva iz Tarčina — u staklu, PET ambalaži i pakovanjima za ugostiteljstvo.</p>
+        </div>
       </section>
-      <ul className="border-t border-ink/15">
-        {lines.map((l, i) => (
-          <li key={l.slug} data-rs className="border-b border-ink/15">
-            <Link
-              href={`/proizvodi/${l.slug}`}
-              className="group relative grid grid-cols-12 items-center gap-4 overflow-hidden px-gutter py-8 transition-colors duration-500 hover:text-[var(--line-ink)] md:py-10"
-              style={{ ["--line-ink" as string]: l.ink }}
-            >
-              <span
-                aria-hidden
-                className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-y-100"
-                style={{ backgroundColor: l.bg }}
-              />
-              <span className="condensed relative col-span-2 text-3xl opacity-60 md:col-span-1">0{i + 1}</span>
-              <span className="relative col-span-10 md:col-span-6">
-                <span className="display block text-[clamp(36px,6vw,104px)] transition-colors duration-500">
-                  {l.name}
-                </span>
+      <ul className="kp-container border-t border-black/25 pb-24">
+        {lines.map((l) => (
+          <li key={l.slug} className="border-b border-black/25">
+            <Link href={`/proizvodi/${l.slug}`} className="group grid grid-cols-12 items-center gap-4 py-8 md:py-10">
+              <span data-reveal className="col-span-12 md:col-span-6">
+                <span className="kp-line-title block transition-transform duration-500 ease-[ease] group-hover:translate-x-3">{l.name}</span>
               </span>
-              <span className="relative col-span-8 text-[15px] leading-snug md:col-span-3">
-                {l.short}
-                <span className="mt-1 block opacity-60">
+              <span className="col-span-7 md:col-span-3">
+                <span className="block font-bold">{l.short}</span>
+                <span className="mt-1 block text-sm text-ink/60">
                   {l.volume} · {l.products.length} proizvoda
                 </span>
               </span>
-              <span className="relative col-span-4 flex h-24 justify-end md:col-span-2 md:h-36">
-                {l.products.slice(0, 3).map((p, k) => (
-                  <span
-                    key={p.slug}
-                    className="-ml-6 h-full transition-transform duration-700 ease-[cubic-bezier(.2,.8,.2,1)] first:ml-0 group-hover:-translate-y-2"
-                    style={{ transitionDelay: `${k * 60}ms` }}
-                  >
-                    <Packshot src={p.image} alt="" sizes="80px" />
-                  </span>
-                ))}
+              <span className="col-span-5 flex h-24 justify-end md:col-span-3 md:h-32">
+                {l.products.slice(0, 3).map((p, k) => {
+                  const [w, h] = sizeOf(p.image);
+                  return (
+                    <Image
+                      key={p.slug}
+                      src={p.image}
+                      alt=""
+                      width={w}
+                      height={h}
+                      sizes="80px"
+                      className="-ml-5 h-full w-auto object-contain transition-transform duration-500 ease-[ease] first:ml-0 group-hover:-translate-y-2"
+                      style={{ transitionDelay: `${k * 60}ms` }}
+                    />
+                  );
+                })}
               </span>
             </Link>
           </li>
         ))}
       </ul>
-      <div className="h-24" />
-    </Reveal>
+    </RevealScope>
   );
 }
