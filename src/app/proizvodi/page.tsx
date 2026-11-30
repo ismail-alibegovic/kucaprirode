@@ -14,7 +14,7 @@ export default function ProductsPage() {
     <Reveal>
       <section className="px-gutter pb-16 pt-36 md:pt-44">
         <p data-r className="eyebrow mb-6">Asortiman</p>
-        <h1 data-split className="display text-[clamp(56px,12vw,220px)]">
+        <h1 data-split className="display text-[clamp(40px,11.4vw,220px)]">
           Proizvodi
         </h1>
         <p data-r className="mt-8 max-w-[44ch] text-xl leading-snug text-ink/80">

@@ -11,6 +11,12 @@ import { Blob, Doodle, FruitShape, doodleFor } from "@/components/ui/FruitArt";
 const t = getDictionary("bs");
 const F = featuredFlavors;
 const REST = [-9, 8, -7, 10, -8];
+/* Desktop composition rhythm (mirrors the reference's alternating layouts). */
+const LAYOUT = [
+  { word: "lg:top-[14%] lg:justify-center lg:text-[15.5vw]", desc: "lg:top-[56%] lg:left-[var(--gutter)]", specs: "lg:right-[var(--gutter)] lg:bottom-[12%]" },
+  { word: "lg:top-[46%] lg:justify-end lg:pr-[5vw] lg:text-[12.5vw]", desc: "lg:top-[20%] lg:left-auto lg:right-[var(--gutter)]", specs: "lg:left-[var(--gutter)] lg:right-auto lg:bottom-[14%]" },
+  { word: "lg:top-[13%] lg:justify-start lg:pl-[var(--gutter)] lg:text-[13vw]", desc: "lg:top-[58%] lg:left-[var(--gutter)]", specs: "lg:right-[var(--gutter)] lg:bottom-[12%]" },
+];
 
 /**
  * Pinned scroll sequence. One master timeline, scrubbed by ScrollTrigger.
@@ -42,7 +48,7 @@ export function FlavorScene() {
         // Initial state: only flavour 0 is visible
         F.forEach((_, i) => {
           if (i === 0) return;
-          gsap.set(chars(i), { yPercent: 112 });
+          gsap.set(chars(i), { yPercent: 135 });
           gsap.set(bottles[i], { autoAlpha: 0, rotationY: -90, rotation: 28, yPercent: 18, scale: 0.85 });
           gsap.set(blobs[i], { scale: 0, rotation: -60 });
           gsap.set(fruits[i], { scale: 0, rotation: -120 });
@@ -51,20 +57,25 @@ export function FlavorScene() {
         });
         gsap.set(bottles, { transformPerspective: 1200 });
         gsap.set(bottles[0], { rotation: REST[0] });
+        gsap.set(drawn(0), { strokeDasharray: 1, strokeDashoffset: 0 });
         gsap.set(stage, { backgroundColor: F[0].tint });
 
-        // Entrance of flavour 0 while the section scrolls into place
+        // Entrance of flavour 0 while the section scrolls into place.
+        // It animates dedicated wrapper layers ([data-ce], [data-be], child
+        // svgs, [data-de]) so it never fights the master timeline, which owns
+        // the inner elements — large scroll jumps stay consistent.
+        const inner = (el: Element) => el.firstElementChild!;
         gsap
           .timeline({
             scrollTrigger: { trigger: root.current, start: "top 85%", end: "top top", scrub: 0.6 },
             defaults: { ease: "none" },
           })
-          .from(chars(0), { yPercent: 112, stagger: 0.04 }, 0)
-          .from(bottles[0], { yPercent: 40, rotation: 30, scale: 0.8 }, 0)
-          .from(blobs[0], { scale: 0.2, rotation: -50 }, 0)
-          .from(fruits[0], { scale: 0, rotation: -90 }, 0.2)
-          .fromTo(drawn(0), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.05 }, 0.3)
-          .from([descs[0], specs[0]], { autoAlpha: 0, y: 40 }, 0.4);
+          .from(words[0].querySelectorAll("[data-ce]"), { yPercent: 135, stagger: 0.04 }, 0)
+          .from(q("[data-be]")[0], { yPercent: 40, rotation: 30, scale: 0.8 }, 0)
+          .from(inner(blobs[0]), { scale: 0.2, rotation: -50 }, 0)
+          .from(inner(fruits[0]), { scale: 0, rotation: -90 }, 0.2)
+          .from(inner(doodles[0]), { scale: 0.4, autoAlpha: 0 }, 0.3)
+          .from([descs[0].querySelector("[data-de]"), specs[0].querySelector("[data-de]")], { autoAlpha: 0, y: 40 }, 0.4);
 
         const tl = gsap.timeline({
           defaults: { ease: "power2.inOut" },
@@ -93,7 +104,7 @@ export function FlavorScene() {
           const at = tl.duration();
           tl.to(stage, { backgroundColor: F[n].tint, duration: 1, ease: "none" }, at)
             // outgoing
-            .to(chars(k), { yPercent: -112, stagger: 0.025, duration: 0.5, ease: "power3.in" }, at)
+            .to(chars(k), { yPercent: -135, stagger: 0.025, duration: 0.5, ease: "power3.in" }, at)
             .to(bottles[k], { rotationY: 90, rotation: REST[k] - 26, yPercent: -16, scale: 0.86, duration: 0.6, ease: "power2.in" }, at)
             .set(bottles[k], { autoAlpha: 0 }, at + 0.6)
             .to(blobs[k], { scale: 0, rotation: 70, duration: 0.55, ease: "power2.in" }, at)
@@ -140,20 +151,24 @@ export function FlavorScene() {
             {/* oversized name */}
             <h2
               data-word
-              className="display-lc absolute inset-x-0 top-[18%] z-10 flex justify-center whitespace-nowrap text-[clamp(64px,19vw,300px)] text-ink md:top-[16%] lg:text-[15.5vw]"
+              className={`display-lc absolute inset-x-0 top-[18%] z-10 flex justify-center whitespace-nowrap text-[clamp(60px,17vw,300px)] text-ink md:top-[16%] ${LAYOUT[i % 3].word}`}
             >
               {f.word.split("").map((c, k) => (
                 <span key={k} className="line-mask inline-block pb-[0.08em]">
-                  <span data-c className="inline-block">
-                    {c}
+                  <span data-ce className="inline-block">
+                    <span data-c className="inline-block">
+                      {c}
+                    </span>
                   </span>
                 </span>
               ))}
             </h2>
             {/* bottle */}
             <div className="absolute left-1/2 top-[54%] z-20 h-[50svh] -translate-x-1/2 -translate-y-1/2 md:top-[56%] md:h-[70svh]">
+              <div data-be className="h-full">
               <div data-bottle className="h-full will-change-transform">
                 <Packshot src={f.image} alt={`Kuća prirode Premium ${f.name}`} sizes="(max-width:768px) 60vw, 34vw" className="drop-shadow-[0_40px_50px_rgba(0,0,0,.22)]" />
+              </div>
               </div>
             </div>
             {/* fruit + doodle */}
@@ -166,13 +181,12 @@ export function FlavorScene() {
             {/* description (left) */}
             <p
               data-desc
-              className="absolute bottom-[19%] left-gutter z-30 hidden max-w-[30ch] text-[17px] leading-snug text-ink md:block lg:top-[54%] lg:bottom-auto"
-              style={{ left: "var(--gutter)" }}
+              className={`absolute z-30 hidden max-w-[30ch] text-[17px] leading-snug text-ink lg:block ${LAYOUT[i % 3].desc}`}
             >
-              {f.description}
+              <span data-de className="block">{f.description}</span>
             </p>
             {/* specs (right) */}
-            <div data-specs className="absolute bottom-6 right-0 z-30 w-full px-gutter md:bottom-[12%] md:w-[300px] md:px-0 md:pr-gutter" style={{ paddingRight: "var(--gutter)" }}>
+            <div data-specs className={`absolute bottom-6 left-0 right-0 z-30 px-[var(--gutter)] md:bottom-[12%] md:left-auto md:right-[var(--gutter)] md:w-[300px] md:px-0 ${LAYOUT[i % 3].specs}`}><div data-de>
               <p className="condensed text-[clamp(44px,5vw,72px)] text-ink">{f.volume}</p>
               <ul className="spec-list mt-3 text-[15px] leading-tight text-ink">
                 <li>{f.kind}</li>
@@ -182,7 +196,7 @@ export function FlavorScene() {
                   </li>
                 ))}
                 <li className="hidden md:block">{f.without?.includes("vode") ? "bez dodane vode i šećera" : "bez dodanog šećera"}</li>
-              </ul>
+              </ul></div>
             </div>
           </div>
         ))}

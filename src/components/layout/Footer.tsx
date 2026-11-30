@@ -54,7 +54,7 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="display select-none whitespace-nowrap px-gutter text-center text-[15.2vw] leading-[0.8] text-paper"
+        className="display select-none whitespace-nowrap px-gutter text-center text-[9.3vw] leading-[0.8] text-paper"
       >
         Kuća prirode
       </p>

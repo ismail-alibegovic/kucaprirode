@@ -27,7 +27,7 @@ function Panel({ line, index }: { line: Line; index: number }) {
         <Blob variant={index} color={line.accent} className="w-full" />
       </div>
 
-      <div className="relative z-10 flex w-full flex-col justify-between p-6 pt-24 md:p-12 md:pt-32">
+      <div className="relative z-30 flex w-full flex-col justify-between p-6 pt-24 md:p-12 md:pt-32">
         <div className="flex items-start justify-between gap-6">
           <span className="condensed text-[clamp(40px,5vw,80px)] opacity-90">0{index + 1}</span>
           <span className="eyebrow mt-3 text-right">
@@ -51,7 +51,7 @@ function Panel({ line, index }: { line: Line; index: number }) {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-[4%] right-[2%] z-20 flex h-[52%] items-end md:bottom-[6%] md:right-[6%] md:h-[66%]">
+      <div className="pointer-events-none absolute right-[4%] top-[18%] z-20 flex h-[30%] items-end justify-end md:right-[6%] md:top-[16%] md:h-[44%]">
         {shots.map((p, k) => (
           <div
             key={p.slug}
@@ -95,9 +95,9 @@ export function Collection() {
           const shots = panel.querySelectorAll("[data-shot]");
           gsap.fromTo(
             shots,
-            { xPercent: (i) => 40 + i * 25, rotation: (i) => (i - 1) * 14 },
+            { xPercent: (i) => 30 + i * 12, rotation: (i) => (i - 1) * 14 },
             {
-              xPercent: (i) => -20 - i * 10,
+              xPercent: (i) => -6 - i * 4,
               rotation: (i) => (i - 1) * 4,
               ease: "none",
               scrollTrigger: { trigger: panel, containerAnimation: tween, start: "left right", end: "right left", scrub: true },

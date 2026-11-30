@@ -38,14 +38,14 @@ export default async function LinePage({ params }: PageProps<"/proizvodi/[linija
           </div>
         </div>
         <div className="relative grid min-h-[100svh] grid-cols-1 items-end gap-10 px-gutter pb-14 pt-36 md:grid-cols-12 md:pb-20">
-          <div className="md:col-span-7">
+          <div className="relative z-20 md:col-span-7">
             <nav data-r aria-label="Putanja" className="eyebrow mb-6 opacity-70">
               <Link href="/proizvodi" className="hover:underline">
                 Proizvodi
               </Link>{" "}
               / {line.name}
             </nav>
-            <h1 data-split className="display text-[clamp(56px,10vw,190px)]">
+            <h1 data-split className="display text-[clamp(40px,7.6vw,150px)] [overflow-wrap:normal]">
               {line.name}
             </h1>
             <p data-r className="mt-6 text-xl font-semibold md:text-2xl">{line.short}</p>

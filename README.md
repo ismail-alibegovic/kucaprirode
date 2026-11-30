@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kuća prirode — web redesign proposal
 
-## Getting Started
+Art-directed, motion-led redesign of [kucaprirode.ba](https://kucaprirode.ba) built with
+Next.js (App Router), TypeScript, Tailwind CSS 4, GSAP (ScrollTrigger, SplitText) and Lenis.
 
-First, run the development server:
+## Run
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Quality gates:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run typecheck
+npm run build && npm run test:e2e   # Playwright, desktop + mobile projects
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Structure
 
-## Learn More
+| Path | What |
+|---|---|
+| `src/app` | Routes: `/`, `/proizvodi`, `/proizvodi/[linija]`, `/proizvodi/[linija]/[proizvod]` (50 static product pages), `/gdje-kupiti`, `/kontakt` |
+| `src/data/products.ts` | Verified catalogue: 8 lines, 50 products, company & distribution info |
+| `src/components/home` | Homepage scenes: Hero, FlavorScene (pinned master timeline), Collection (horizontal), Story, WhereToBuy, Finale |
+| `src/components/layout` | Preloader, Header + overlay menu, Footer |
+| `src/components/providers/SmoothScroll.tsx` | Lenis ↔ ScrollTrigger sync, route-change reset |
+| `src/lib/gsap.ts` | Plugin registration, shared easings and media queries |
+| `src/i18n` | Locale config (bs default, en/sl prepared) and dictionaries |
+| `docs/ANIMATION_MAP.md` | Reference analysis of KMBCH and the full animation map |
+| `docs/ASSETS.md` | Asset library, cutout method, content verification notes |
 
-To learn more about Next.js, take a look at the following resources:
+## Internationalisation
+Bosnian is served at the root. `src/i18n/config.ts` lists `bs`, `en`, `sl`;
+dictionaries share one typed shape so a `[lang]` segment can be added without
+touching components. Product copy is Bosnian-only until translations are supplied.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Accessibility & performance
+* `prefers-reduced-motion` → no smooth scroll, no scroll-jacking, static flavour panels.
+* Skip link, focus styles, semantic headings, `aria-live` flavour counter, Esc closes the menu.
+* All pages statically generated; WebP cutouts with intrinsic sizes (no layout shift);
+  one variable font (Archivo, `wdth` axis) via `next/font`.

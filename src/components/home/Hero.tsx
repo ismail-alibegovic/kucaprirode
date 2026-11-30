@@ -15,9 +15,9 @@ const left = getProduct("premium", "aronija-borovnica-ribizla")!.product;
 const right = getProduct("premium", "jabuka")!.product;
 
 const fruits = [
-  { fruit: "strawberry" as const, color: "#E2484A", cls: "left-[46%] top-[12%] w-[9vw] min-w-[64px]", depth: 1.4, rot: -18 },
+  { fruit: "strawberry" as const, color: "#E2484A", cls: "left-[70%] top-[30%] w-[8vw] md:left-[52%] md:top-[10%] min-w-[64px]", depth: 1.4, rot: -18 },
   { fruit: "berries" as const, color: "#5B2E7E", cls: "left-[30%] bottom-[10%] w-[8vw] min-w-[60px]", depth: 0.8, rot: 12 },
-  { fruit: "apple" as const, color: "#8DBB3F", cls: "right-[5%] top-[18%] w-[7vw] min-w-[54px]", depth: 1.8, rot: 16 },
+  { fruit: "apple" as const, color: "#8DBB3F", cls: "right-[6%] top-[36%] w-[7vw] min-w-[54px] md:top-[18%]", depth: 1.8, rot: 16 },
   { fruit: "strawberry" as const, color: "#F06A5E", cls: "right-[20%] bottom-[6%] w-[5vw] min-w-[40px]", depth: 2.2, rot: 28 },
   { fruit: "orange" as const, color: "#F29A38", cls: "left-[58%] bottom-[2%] w-[6vw] min-w-[44px] hidden md:block", depth: 1.1, rot: 0 },
 ];
@@ -117,12 +117,12 @@ export function Hero() {
         <div data-blob data-depth-layer="0.7" className="absolute bottom-[-12%] left-[64%] w-[40vw] max-w-[620px]">
           <Blob variant={2} color="#F6C65B" className="w-full" />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-[22%] bg-[#EBC3B3]" />
+        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-[#EBC3B3] md:h-[22%]" />
       </div>
 
       {/* Headline */}
       <div data-headline className="relative z-10 flex h-full flex-col justify-between px-gutter pb-8 pt-[calc(var(--header-h)+5vh)] md:pb-10 lg:justify-center lg:pt-0">
-        <h1 id="hero-title" className="display text-[clamp(52px,10.4vw,188px)] text-ink">
+        <h1 id="hero-title" className="display text-[clamp(52px,9.3vw,176px)] text-ink">
           {t.hero.title.map((line, i) => (
             <span key={line} className="line-mask">
               <span data-line className={`block origin-bottom-left ${i === 2 ? "text-brand" : ""}`}>
@@ -131,7 +131,7 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <div className="mt-6 flex max-w-[520px] flex-col gap-6 lg:mt-12">
+        <div className="relative z-40 mt-6 flex max-w-[520px] flex-col gap-5 lg:mt-12">
           <p data-fade className="max-w-[34ch] text-[17px] leading-snug text-ink/80 md:text-lg">
             {t.hero.lead}
           </p>
@@ -145,7 +145,7 @@ export function Hero() {
       </div>
 
       {/* Bottles: back-left (behind text), centre & right (in front) */}
-      <div data-bottle="left" className="pointer-events-none absolute bottom-[22%] left-[34%] z-0 h-[46svh] md:bottom-[18%] md:left-[38%] md:h-[58svh] lg:left-[44%]">
+      <div data-bottle="left" className="pointer-events-none absolute bottom-[33%] left-[10%] z-0 h-[30svh] md:bottom-[18%] md:h-[58svh] md:left-[38%] lg:left-[47%]">
         <div data-scroll className="h-full">
           <div data-intro className="h-full">
             <div data-depth-layer="0.6" className="h-full">
@@ -157,7 +157,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div data-bottle="center" className="pointer-events-none absolute bottom-[8%] left-[44%] z-20 h-[56svh] md:left-[52%] md:h-[74svh] lg:left-[58%]">
+      <div data-bottle="center" className="pointer-events-none absolute bottom-[29%] left-[36%] z-20 h-[40svh] md:bottom-[8%] md:left-[52%] md:h-[74svh] lg:left-[61%]">
         <div data-scroll className="h-full">
           <div data-intro className="h-full">
             <div data-depth-layer="1.1" className="h-full">
