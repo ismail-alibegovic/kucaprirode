@@ -1,0 +1,12 @@
+total height 23331
+0.0s load start
+5.9s load +4s (first paint & any intro)
+5.9s cursor sweep
+7.4s hover nav + CTA
+10.4s slow scroll
+19.8s stop mid-transition
+22.3s reverse scroll
+26.5s normal scroll to end
+45.9s fast scroll up
+50.1s fast scroll down 40%
+53.7s nav toggle

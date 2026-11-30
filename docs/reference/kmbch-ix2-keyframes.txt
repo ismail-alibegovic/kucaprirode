@@ -1,0 +1,315 @@
+EVENT e-8 SCROLLING_IN_VIEW -> a-7 target: 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09b media: ['main'] cfg: [{'continuousParameterGroupId': 'a-7-p', 'smoothing': 90, 'startsEntering': True, 'addStartOffset': True, 'addOffsetValue': 5, 'startsExiting': False, 'addEndOffset': True, 'endOffsetValue': 10}]
+EVENT e-11 SCROLLING_IN_VIEW -> a-6 target: 63a1b950ae022591eee8a8d2|0c07a488-88a7-86e5-3de4-bf02b374b3b5 media: ['main', 'medium', 'small', 'tiny'] cfg: [{'continuousParameterGroupId': 'a-6-p', 'smoothing': 50, 'startsEntering': True, 'addStartOffset': False, 'addOffsetValue': 50, 'startsExiting': False, 'addEndOffset': False, 'endOffsetValue': 50}]
+EVENT e-13 SCROLLING_IN_VIEW -> a-6 target: 63a1b950ae022591eee8a8d2|21742a85-aa33-b934-df0e-da259e854fb2 media: ['main', 'medium', 'small', 'tiny'] cfg: [{'continuousParameterGroupId': 'a-6-p', 'smoothing': 50, 'startsEntering': True, 'addStartOffset': False, 'addOffsetValue': 50, 'startsExiting': False, 'addEndOffset': False, 'endOffsetValue': 50}]
+EVENT e-14 MOUSE_CLICK -> a-10 target: 63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c9 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-16 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|800a908f-772e-afef-eeb9-0603fce6216a media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-18 MOUSE_OVER -> a-9 target: 63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c9 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-19 MOUSE_OUT -> a-11 target: 63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c9 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-24 SCROLLING_IN_VIEW -> a-12 target: 63a1b950ae022591eee8a8d2|e30d5b33-5d1b-8a4f-c971-6b888d656cbe media: ['medium', 'small', 'tiny'] cfg: [{'continuousParameterGroupId': 'a-12-p', 'smoothing': 80, 'startsEntering': True, 'addStartOffset': True, 'addOffsetValue': 5, 'startsExiting': False, 'addEndOffset': True, 'endOffsetValue': 2}]
+EVENT e-25 NAVBAR_OPEN -> a-13 target: 63a1b950ae022591eee8a8d2|17205482-adc2-d85b-7e59-a9554b58c23c media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-26 NAVBAR_CLOSE -> a-14 target: 63a1b950ae022591eee8a8d2|17205482-adc2-d85b-7e59-a9554b58c23c media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-31 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e1 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-37 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|77b708c2-e59e-c35c-5638-a64cc3d62cf1 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-42 MOUSE_OVER -> a-16 target: 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e1 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-43 MOUSE_OUT -> a-17 target: 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e1 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-44 SCROLL_INTO_VIEW -> a-18 target: 63a1b950ae022591eee8a8d2|ccf0d2ee-e599-dd47-9094-862c40cfee8c media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': 0, 'scrollOffsetUnit': '%', 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-46 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|590a0f96-34c1-d579-7ad2-5f448dd4288d media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-48 MOUSE_OVER -> a-16 target: 63a1b950ae022591eee8a8d2|590a0f96-34c1-d579-7ad2-5f448dd4288d media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-49 MOUSE_OUT -> a-17 target: 63a1b950ae022591eee8a8d2|590a0f96-34c1-d579-7ad2-5f448dd4288d media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-50 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|171ea901-6b9f-4b51-e28f-88d6f5472998 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-52 MOUSE_OVER -> a-16 target: 63a1b950ae022591eee8a8d2|171ea901-6b9f-4b51-e28f-88d6f5472998 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-53 MOUSE_OUT -> a-17 target: 63a1b950ae022591eee8a8d2|171ea901-6b9f-4b51-e28f-88d6f5472998 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-54 MOUSE_CLICK -> a target: 63a1b950ae022591eee8a8d2|66a10a7d-844d-8668-2741-9c35cfe73741 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-58 MOUSE_CLICK -> a-10 target: 63a1b950ae022591eee8a8d2|cec0c1e3-00ce-afea-df76-d78e04d3ccfc media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-60 MOUSE_OVER -> a-9 target: 63a1b950ae022591eee8a8d2|cec0c1e3-00ce-afea-df76-d78e04d3ccfc media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-61 MOUSE_OUT -> a-11 target: 63a1b950ae022591eee8a8d2|cec0c1e3-00ce-afea-df76-d78e04d3ccfc media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-62 MOUSE_OVER -> a-9 target: 63a1b950ae022591eee8a8d2|56376b3c-5d9e-20f9-17b0-fca6b238e244 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-63 MOUSE_OUT -> a-11 target: 63a1b950ae022591eee8a8d2|56376b3c-5d9e-20f9-17b0-fca6b238e244 media: ['main'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-64 MOUSE_CLICK -> a-10 target: 63a1b950ae022591eee8a8d2|56376b3c-5d9e-20f9-17b0-fca6b238e244 media: ['main', 'medium', 'small', 'tiny'] cfg: {'loop': False, 'playInReverse': False, 'scrollOffsetValue': None, 'scrollOffsetUnit': None, 'delay': None, 'direction': None, 'effectIn': None}
+EVENT e-66 SCROLLING_IN_VIEW -> a-12 target: 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09b media: ['medium'] cfg: [{'continuousParameterGroupId': 'a-12-p', 'smoothing': 50, 'startsEntering': True, 'addStartOffset': False, 'addOffsetValue': 50, 'startsExiting': False, 'addEndOffset': False, 'endOffsetValue': 50}]
+
+=== ACTIONLIST a-7 Scroll First NEW
+ PARAM a-7-p SCROLL_PROGRESS
+    0% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 60, 'xUnit': 'PX', 'yUnit': 'px'}
+    0% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+    2% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 0}
+    3% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    3% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+    3% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    3% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+    6% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    6% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+    6% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    6% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   12% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   12% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   12% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   12% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 249, 'bValue': 255, 'gValue': 226, 'aValue': 1}
+   16% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   16% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   20% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   20% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   20% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   20% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   20% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 214, 'gValue': 215, 'aValue': 1}
+   24% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   24% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   24% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   24% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   24% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 43}
+   26% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'xValue': 0, 'xUnit': '%', 'yUnit': 'PX'}
+   28% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   28% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   28% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   28% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 214, 'gValue': 215, 'aValue': 1}
+   30% TRANSFORM_MOVE         .letter-block-k                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 120, 'xUnit': 'PX', 'yUnit': '%'}
+   30% TRANSFORM_MOVE         .letter-block-m                                              {'easing': 'easeIn', 'duration': 500, 'yValue': -120, 'xUnit': 'PX', 'yUnit': '%'}
+   30% TRANSFORM_MOVE         .letter-block-b                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 120, 'xUnit': 'PX', 'yUnit': '%'}
+   30% TRANSFORM_MOVE         .letter-block-c                                              {'easing': 'easeIn', 'duration': 500, 'yValue': -120, 'xUnit': 'PX', 'yUnit': '%'}
+   30% TRANSFORM_MOVE         .letter-block-h                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 120, 'xUnit': 'PX', 'yUnit': '%'}
+   34% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   34% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.96, 'yValue': 0.96}
+   36% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   36% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   36% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   36% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   36% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 194, 'gValue': 249, 'aValue': 1}
+   36% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'xValue': 45, 'xUnit': '%', 'yUnit': 'PX'}
+   36% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 99}
+   40% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   40% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   40% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   40% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   40% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   40% STYLE_OPACITY          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   43% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   43% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   43% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   43% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   43% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   43% STYLE_OPACITY          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   50% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 194, 'gValue': 249, 'aValue': 1}
+   66% TRANSFORM_MOVE         .lottie-pack                                                 {'easing': 'easeOut', 'duration': 500, 'xValue': -16, 'yValue': -120, 'xUnit': '%', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-k                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-m                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-b                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-c                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-h                                              {'easing': 'easeIn', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letters-box-k                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 255, 'gValue': 255, 'aValue': 1}
+  68.5% TRANSFORM_MOVE         .letters-box-m                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   69% TRANSFORM_MOVE         .letters-box-b                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+  69.5% TRANSFORM_MOVE         .letters-box-c                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   70% TRANSFORM_MOVE         .letters-box-h                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   74% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8decc8 {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   74% PLUGIN_LOTTIE          .lottie-pack                                                 {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   74% STYLE_SIZE             .lottie-pack                                                 {'duration': 500}
+   74% TRANSFORM_MOVE         .lottie-pack                                                 {'easing': 'easeOut', 'duration': 500, 'xValue': -16.5, 'yValue': 2, 'xUnit': '%', 'yUnit': '%'}
+   75% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8decc9 {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   76% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccb {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   77% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 255, 'gValue': 255, 'aValue': 1}
+   77% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccb {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   78% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccd {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   84% TRANSFORM_MOVE         .lottie-pack                                                 {'easing': 'easeOut', 'duration': 500, 'xValue': 10, 'yValue': 0, 'xUnit': '%', 'yUnit': '%'}
+   84% STYLE_SIZE             .lottie-pack                                                 {'duration': 500}
+   92% TRANSFORM_MOVE         .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   92% STYLE_OPACITY          .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   92% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 240, 'bValue': 217, 'gValue': 230, 'aValue': 1}
+   92% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8decc8 {'easing': 'easeOut', 'duration': 500, 'yValue': -200, 'xUnit': 'PX', 'yUnit': '%'}
+   92% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8decc9 {'easing': 'easeOut', 'duration': 500, 'yValue': -200, 'xUnit': 'PX', 'yUnit': '%'}
+   92% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccb {'easing': 'easeOut', 'duration': 500, 'yValue': -200, 'xUnit': 'PX', 'yUnit': '%'}
+   92% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccb {'easing': 'easeOut', 'duration': 500, 'yValue': -200, 'xUnit': 'PX', 'yUnit': '%'}
+   92% TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|0e3d4fcf-dc61-bdbe-908c-6e20e8deccd {'easing': 'easeOut', 'duration': 500, 'yValue': -200, 'xUnit': 'PX', 'yUnit': '%'}
+   92% PLUGIN_LOTTIE          .lottie-pack                                                 {'easing': 'easeOut', 'duration': 500, 'value': 99}
+  100% TRANSFORM_MOVE         .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+  100% STYLE_OPACITY          .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'value': 1}
+  100% TRANSFORM_MOVE         .letters-box-k                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -45, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-b                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -45, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-c                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 45, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-h                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -45, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-m                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 45, 'xUnit': 'PX', 'yUnit': '%'}
+
+=== ACTIONLIST a-6 Gallery
+ PARAM a-6-p SCROLL_PROGRESS
+   13% TRANSFORM_MOVE         .image-right                                                 {'duration': 500, 'yValue': 100, 'xUnit': 'PX', 'yUnit': 'px'}
+   17% TRANSFORM_MOVE         .image-left                                                  {'duration': 500, 'yValue': 100, 'xUnit': 'PX', 'yUnit': 'px'}
+   29% TRANSFORM_MOVE         .image-left                                                  {'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   29% TRANSFORM_MOVE         .image-right                                                 {'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   44% TRANSFORM_MOVE         .grid-img-right                                              {'duration': 500, 'yValue': 100, 'xUnit': 'PX', 'yUnit': 'px'}
+   52% TRANSFORM_MOVE         .grid-img-left                                               {'duration': 500, 'yValue': 70, 'xUnit': 'PX', 'yUnit': 'px'}
+   65% TRANSFORM_MOVE         .grid-img-left                                               {'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   68% TRANSFORM_MOVE         .grid-img-right                                              {'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+
+=== ACTIONLIST a-10 Form Close
+  grp0 STYLE_OPACITY          .form-container                                              {'delay': 0, 'easing': 'easeOut', 'duration': 200, 'value': 0}
+  grp1 TRANSFORM_SCALE        .form-image                                                  {'delay': 0, 'duration': 0, 'xValue': 1.1, 'yValue': 1.1}
+  grp1 GENERAL_DISPLAY        .form-section                                                {'delay': 0, 'duration': 0, 'value': 'none'}
+  grp1 TRANSFORM_MOVE         .cover                                                       {'delay': 0, 'duration': 0, 'yValue': 100, 'xUnit': 'PX', 'yUnit': 'vh'}
+  grp1 GENERAL_DISPLAY        .cover                                                       {'delay': 0, 'duration': 0, 'value': 'none'}
+
+=== ACTIONLIST a Form Open
+  grp0 GENERAL_DISPLAY        .form-section                                                {'delay': 0, 'duration': 0, 'value': 'none'}
+  grp0 GENERAL_DISPLAY        .cover                                                       {'delay': 0, 'duration': 0, 'value': 'none'}
+  grp0 TRANSFORM_MOVE         .cover                                                       {'delay': 0, 'duration': 500, 'yValue': 100, 'xUnit': 'PX', 'yUnit': 'vh'}
+  grp0 TRANSFORM_SCALE        .form-image                                                  {'delay': 0, 'duration': 500, 'xValue': 1.1, 'yValue': 1.1}
+  grp0 STYLE_OPACITY          .form-container                                              {'delay': 0, 'duration': 500, 'value': 0}
+  grp1 GENERAL_DISPLAY        .cover                                                       {'delay': 0, 'duration': 0, 'value': 'block'}
+  grp1 GENERAL_DISPLAY        .form-section                                                {'delay': 0, 'easing': 'easeIn', 'duration': 0, 'value': 'block'}
+  grp2 TRANSFORM_MOVE         .cover                                                       {'delay': 0, 'easing': [0.69, 0.001, 0.292, 0.995], 'duration': 1500, 'yValue': -100, 'xUnit': 'PX', 'yUnit': 'vh'}
+  grp2 STYLE_OPACITY          .form-container                                              {'delay': 750, 'duration': 0, 'value': 1}
+  grp2 TRANSFORM_SCALE        .form-image                                                  {'delay': 800, 'easing': 'easeOut', 'duration': 1000, 'xValue': 1, 'yValue': 1}
+
+=== ACTIONLIST a-9 Form Close Hover
+  grp0 TRANSFORM_SCALE        63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c {'delay': 0, 'easing': 'easeIn', 'duration': 300, 'xValue': 0.85, 'yValue': 0.85}
+  grp0 STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c {'delay': 0, 'easing': 'easeIn', 'duration': 300}
+
+=== ACTIONLIST a-11 Form Close Hover 2
+  grp0 TRANSFORM_SCALE        63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c {'delay': 0, 'easing': 'easeIn', 'duration': 300, 'xValue': 1, 'yValue': 1}
+  grp0 STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|3d61ebd7-c0a4-8a4e-1f4c-aef812de01c {'delay': 0, 'easing': 'easeIn', 'duration': 300}
+
+=== ACTIONLIST a-12 Scroll First MOBILE
+ PARAM a-12-p SCROLL_PROGRESS
+    0% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 60, 'xUnit': 'PX', 'yUnit': 'px'}
+    0% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+    2% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 0}
+    3% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    3% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+    3% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    3% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+    6% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    6% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+    6% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+    6% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   12% STYLE_OPACITY          .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_MOVE         .bottle-1                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   12% STYLE_OPACITY          .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_SCALE        .berry-1                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   12% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   12% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   12% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 249, 'bValue': 255, 'gValue': 226, 'aValue': 1}
+   16% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   16% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   20% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   20% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   20% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   20% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   20% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 214, 'gValue': 215, 'aValue': 1}
+   24% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   24% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   24% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   24% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   24% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 43}
+   26% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'xValue': 0, 'xUnit': '%', 'yUnit': 'PX'}
+   28% STYLE_OPACITY          .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% STYLE_OPACITY          .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% TRANSFORM_MOVE         .bottle-2                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   28% TRANSFORM_SCALE        .berry-2                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   28% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   28% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   28% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 214, 'gValue': 215, 'aValue': 1}
+   34% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   34% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.96, 'yValue': 0.96}
+   36% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   36% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   36% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   36% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   36% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 194, 'gValue': 249, 'aValue': 1}
+   36% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'xValue': 12, 'xUnit': '%', 'yUnit': 'PX'}
+   36% PLUGIN_LOTTIE          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 99}
+   36% TRANSFORM_MOVE         .letter-block-k                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 150, 'xUnit': 'PX', 'yUnit': '%'}
+   36% TRANSFORM_MOVE         .letter-block-m                                              {'easing': 'easeOut', 'duration': 500, 'yValue': -150, 'xUnit': 'PX', 'yUnit': '%'}
+   36% TRANSFORM_MOVE         .letter-block-b                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 150, 'xUnit': 'PX', 'yUnit': '%'}
+   36% TRANSFORM_MOVE         .letter-block-c                                              {'easing': 'easeOut', 'duration': 500, 'yValue': -150, 'xUnit': 'PX', 'yUnit': '%'}
+   36% TRANSFORM_MOVE         .letter-block-h                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 150, 'xUnit': 'PX', 'yUnit': '%'}
+   40% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   40% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   40% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   40% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 1, 'yValue': 1}
+   40% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   40% STYLE_OPACITY          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 1}
+   43% STYLE_OPACITY          .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   43% TRANSFORM_MOVE         .bottle-3                                                    {'easing': 'easeOut', 'duration': 500, 'yValue': -40, 'xUnit': 'PX', 'yUnit': 'px'}
+   43% STYLE_OPACITY          .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   43% TRANSFORM_SCALE        .berry-3                                                     {'easing': 'easeOut', 'duration': 500, 'xValue': 0.95, 'yValue': 0.95}
+   43% TRANSFORM_MOVE         .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+   43% STYLE_OPACITY          .lottie-animation                                            {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   50% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 194, 'gValue': 249, 'aValue': 1}
+   65% TRANSFORM_MOVE         .bottle-set                                                  {'easing': 'easeOut', 'duration': 500, 'xValue': 0, 'yValue': -120, 'xUnit': '%', 'yUnit': 'vh'}
+   68% TRANSFORM_MOVE         .letter-block-k                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-m                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-b                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-c                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letter-block-h                                              {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% TRANSFORM_MOVE         .letters-box-k                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   68% STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|89b7d514-6464-1063-7a05-a7676a07f09 {'easing': 'easeOut', 'duration': 500, 'rValue': 255, 'bValue': 255, 'gValue': 255, 'aValue': 1}
+  68.5% TRANSFORM_MOVE         .letters-box-m                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   69% TRANSFORM_MOVE         .letters-box-b                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+  69.5% TRANSFORM_MOVE         .letters-box-c                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   70% TRANSFORM_MOVE         .letters-box-h                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': '%'}
+   85% TRANSFORM_MOVE         .bottle-set                                                  {'easing': 'easeOut', 'duration': 500, 'xValue': 0, 'yValue': 0, 'xUnit': '%', 'yUnit': 'vh'}
+   90% TRANSFORM_MOVE         .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 40, 'xUnit': 'PX', 'yUnit': 'px'}
+   90% STYLE_OPACITY          .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'value': 0}
+   90% TRANSFORM_MOVE         .bottle-set                                                  {'easing': 'easeOut', 'duration': 500, 'xValue': 0, 'yValue': 0, 'xUnit': '%', 'yUnit': 'vh'}
+  100% TRANSFORM_MOVE         .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 0, 'xUnit': 'PX', 'yUnit': 'px'}
+  100% STYLE_OPACITY          .kmbch-set-box                                               {'easing': 'easeOut', 'duration': 500, 'value': 1}
+  100% TRANSFORM_MOVE         .letters-box-k                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -65, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-b                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -65, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-c                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 65, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-h                                               {'easing': 'easeOut', 'duration': 500, 'yValue': -65, 'xUnit': 'PX', 'yUnit': '%'}
+  100% TRANSFORM_MOVE         .letters-box-m                                               {'easing': 'easeOut', 'duration': 500, 'yValue': 65, 'xUnit': 'PX', 'yUnit': '%'}
+
+=== ACTIONLIST a-13 Navbar Open
+  grp0 PLUGIN_LOTTIE          .lottie-animation-2                                          {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 GENERAL_DISPLAY        .close-menu-text                                             {'delay': 0, 'duration': 0, 'value': 'none'}
+  grp0 STYLE_OPACITY          .close-menu-text                                             {'delay': 0, 'duration': 500, 'value': 0}
+  grp1 GENERAL_DISPLAY        .close-menu-text                                             {'delay': 0, 'duration': 0, 'value': 'block'}
+  grp2 PLUGIN_LOTTIE          .lottie-animation-2                                          {'delay': 0, 'easing': 'ease', 'duration': 500, 'value': 50}
+  grp2 STYLE_OPACITY          .close-menu-text                                             {'delay': 0, 'easing': 'ease', 'duration': 500, 'value': 1}
+
+=== ACTIONLIST a-14 Navbar Close
+  grp0 PLUGIN_LOTTIE          .lottie-animation-2                                          {'delay': 0, 'easing': 'ease', 'duration': 500, 'value': 0}
+  grp0 STYLE_OPACITY          .close-menu-text                                             {'delay': 0, 'easing': 'ease', 'duration': 500, 'value': 0}
+  grp1 GENERAL_DISPLAY        .close-menu-text                                             {'delay': 0, 'duration': 0, 'value': 'none'}
+
+=== ACTIONLIST a-16 Button Hover
+  grp0 STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'duration': 500}
+  grp1 STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'duration': 0}
+  grp2 TRANSFORM_MOVE         .black-cover-button                                          {'delay': 0, 'easing': 'ease', 'duration': 500, 'xValue': 0, 'yValue': -100, 'xUnit': 'px', 'yUnit': '%'}
+  grp2 STYLE_TEXT_COLOR       63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'easing': 'ease', 'duration': 200}
+
+=== ACTIONLIST a-17 Button Hover 2
+  grp0 TRANSFORM_MOVE         .black-cover-button                                          {'delay': 0, 'easing': 'ease', 'duration': 500, 'xValue': 0, 'yValue': 0, 'xUnit': 'px', 'yUnit': '%'}
+  grp0 STYLE_TEXT_COLOR       63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'easing': 'ease', 'duration': 200}
+  grp1 STYLE_BACKGROUND_COLOR 63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'duration': 0}
+
+=== ACTIONLIST a-18 Heading Scroll Into View
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|b5ca7aa0-7318-bc52-6481-04b19b1c162 {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|326f0a4e-f320-346b-03ea-846f180b6fe {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|77da277c-d054-f70f-f537-f4ebde39464 {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|655ad9ab-1f41-9e8d-8948-ed08cc6eb61 {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|1dae3c27-2cd4-f2ae-2f71-75d8a84a94a {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|b5ca7aa0-7318-bc52-6481-04b19b1c162 {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|326f0a4e-f320-346b-03ea-846f180b6fe {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|77da277c-d054-f70f-f537-f4ebde39464 {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|655ad9ab-1f41-9e8d-8948-ed08cc6eb61 {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|1dae3c27-2cd4-f2ae-2f71-75d8a84a94a {'delay': 0, 'duration': 500, 'value': 0}
+  grp0 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'duration': 500, 'xValue': 40, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp0 STYLE_OPACITY          63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 0, 'duration': 500, 'value': 0}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|b5ca7aa0-7318-bc52-6481-04b19b1c162 {'delay': 0, 'easing': 'ease', 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|b5ca7aa0-7318-bc52-6481-04b19b1c162 {'delay': 0, 'easing': 'ease', 'duration': 700, 'value': 1}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|326f0a4e-f320-346b-03ea-846f180b6fe {'delay': 100, 'easing': 'ease', 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|326f0a4e-f320-346b-03ea-846f180b6fe {'delay': 100, 'easing': 'ease', 'duration': 700, 'value': 1}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|77da277c-d054-f70f-f537-f4ebde39464 {'delay': 200, 'easing': 'ease', 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|77da277c-d054-f70f-f537-f4ebde39464 {'delay': 200, 'easing': 'ease', 'duration': 700, 'value': 1}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|655ad9ab-1f41-9e8d-8948-ed08cc6eb61 {'delay': 300, 'easing': 'ease', 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|655ad9ab-1f41-9e8d-8948-ed08cc6eb61 {'delay': 300, 'easing': 'ease', 'duration': 700, 'value': 1}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|1dae3c27-2cd4-f2ae-2f71-75d8a84a94a {'delay': 400, 'easing': 'ease', 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|1dae3c27-2cd4-f2ae-2f71-75d8a84a94a {'delay': 400, 'easing': 'ease', 'duration': 700, 'value': 1}
+  grp1 TRANSFORM_MOVE         63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 600, 'duration': 700, 'xValue': 0, 'xUnit': 'px', 'yUnit': 'PX'}
+  grp1 STYLE_OPACITY          63a1b950ae022591eee8a8d2|a684e70c-0634-2ff0-a245-5f922401f6e {'delay': 600, 'duration': 700, 'value': 1}
