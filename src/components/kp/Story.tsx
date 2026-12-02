@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type ComponentType } from "react";
+import { useRef, type ComponentType, type CSSProperties } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { EASE, MEDIA, STORY } from "@/motion/config";
+import { MEDIA, STORY } from "@/motion/config";
 import { Button } from "./Button";
-import { AnanasArt, AronijaArt, JagodaArt } from "./FruitArt";
+import { AnanasArt, AronijaArt, JagodaArt, type ArtPart } from "./FruitArt";
 
 /* Verified copy — kucaprirode.ba/horeca (Premium 200 ml glass). */
 type Flavour = {
@@ -17,7 +17,7 @@ type Flavour = {
   bg: string;
   desc: string;
   specs: readonly string[];
-  Art: ComponentType<{ className?: string }>;
+  Art: ComponentType<{ className?: string; part?: ArtPart }>;
 };
 
 const FLAVOURS: readonly Flavour[] = [
@@ -53,16 +53,22 @@ const FLAVOURS: readonly Flavour[] = [
   },
 ];
 
-/** Closing composition: the four HoReCa Premium glass bottles, all the same size. */
+/** Closing composition: the four HoReCa Premium glass bottles. The travelling bottle lands in `LAND`. */
 const SET = [
   { key: "aronija", name: "Aronija", href: "/proizvodi/horeca/aronija-borovnica-ribizla" },
   { key: "ananas", name: "Ananas", href: "/proizvodi/horeca/ananas" },
   { key: "jagoda", name: "Jagoda", href: "/proizvodi/horeca/jagoda" },
   { key: "visnja", name: "Višnja", href: "/proizvodi/horeca/visnja" },
 ] as const;
+const LAND = SET.findIndex((b) => b.key === FLAVOURS[FLAVOURS.length - 1].key);
 
 const HORECA_COPY = "Cijeđeni sokovi u elegantnim staklenim flašicama od 200 ml, za hotele, restorane i kafiće.";
 const BOTTLE_RATIO = "420 / 1040";
+
+/** Unit timings derived from STORY — shared by the timeline and the section height. */
+const SCENES = FLAVOURS.length;
+const swapStart = (k: number) => STORY.hold + k * (STORY.hold + STORY.transition);
+const TOTAL_UNITS = swapStart(SCENES - 1) + STORY.transition + STORY.finalHold;
 
 function SpecList({ items }: { items: readonly string[] }) {
   return (
@@ -74,38 +80,19 @@ function SpecList({ items }: { items: readonly string[] }) {
   );
 }
 
-/** Copy block of one flavour — identical structure in every scene, so the hierarchy never changes. */
-function SceneCopy({ f, link = true }: { f: Flavour; link?: boolean }) {
-  return (
-    <div className="w-full">
-      <div className="flex items-baseline justify-between gap-4 lg:block">
-        <h2 className="kp-stage-name">{f.name}</h2>
-        <p className="kp-ml lg:hidden">200 ml</p>
-      </div>
-      <p className="kp-body mt-4 max-w-[34ch] lg:mt-6">{f.desc}</p>
-      <div className="mt-5 lg:mt-8 lg:flex lg:items-start lg:gap-8">
-        <p className="kp-ml hidden shrink-0 pt-2 lg:block">200 ml</p>
-        <div className="lg:w-[270px]">
-          <SpecList items={f.specs} />
-        </div>
-      </div>
-      {link && (
-        <Link href={f.href} className="mt-6 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
-          Pogledaj proizvod
-        </Link>
-      )}
-    </div>
-  );
-}
-
 /**
- * Flavour story. ONE scrubbed GSAP timeline (units in `STORY`):
- *   scene 1 (Aronija) → hand-over → scene 2 (Jagoda) → hand-over → scene 3 (Ananas)
- *   → hand-over → closing composition of four bottles with the HoReCa Premium copy.
- * A single glass bottle travels between scenes; at each hand-over the copy fades,
- * the bottle glides across, is refilled with the next flavour (mask wipe on the very
- * same silhouette) and the next copy appears. Wide screens alternate sides, narrow
- * screens keep the bottle centred. The first scene is fully visible at 0 %.
+ * Premium showcase — one connected, scroll-controlled scene.
+ *
+ * Layers (back → front): background wipes · fruit colour shape · fruit line
+ * drawing · giant name · THE bottle · copy. The bottle stays in the centre for
+ * the whole section; per transition it swings through upright and its photo is
+ * exchanged at one single instant (no cross-fade → never two labels at once).
+ * That instant is shared by every layer: the next background opens from behind
+ * the bottle, the next fruit grows out of it and the next name rises behind it.
+ * The closing composition receives the travelling bottle into the four-bottle set.
+ *
+ * Material limit: only one frontal photo per flavour exists, so the bottle does
+ * NOT turn around its own axis (no back label is shown or invented).
  */
 export function Story() {
   const root = useRef<HTMLElement>(null);
@@ -117,156 +104,257 @@ export function Story() {
         const { motion, wide } = ctx.conditions as { motion: boolean; wide: boolean };
         if (!motion) return;
         const q = gsap.utils.selector(root);
-        const groups = q("[data-group]");
-        const arts = q("[data-art]");
-        const bottles = q("[data-bottle]");
-        const tilt = q("[data-tilt]")[0];
-        const slot = q("[data-slot]")[0];
-        const finalCopy = q("[data-final]")[0];
-        const tiles = q("[data-tile]");
-        const [s1, s2, s3] = STORY.swaps;
-        const L = STORY.swapLength;
-        const rest = STORY.tilt;
-        const dx = STORY.dx;
+        const one = (sel: string) => q(sel)[0] as HTMLElement;
 
-        // 0 % state — scene 1 complete and visible, everything else parked.
-        gsap.set(groups, { autoAlpha: 0, y: 24 });
-        gsap.set(groups[0], { autoAlpha: 1, y: 0 });
-        gsap.set(finalCopy, { autoAlpha: 0, y: 24 });
-        gsap.set(arts, { autoAlpha: 0, scale: 0.94 });
-        gsap.set(arts[0], { autoAlpha: 1, scale: 1 });
-        gsap.set(bottles.slice(1), { "--fill": "-3%" });
-        gsap.set(bottles[0], { opacity: 1 });
-        gsap.set(tilt, { rotation: rest[0] });
-        gsap.set(slot, { "--dx": wide ? `${dx}%` : "0%", autoAlpha: 1 });
-        gsap.set(tiles, { autoAlpha: 0, y: 36 });
-        gsap.set(root.current, { backgroundColor: STORY.bg[0] });
+        const wipes = q("[data-wipe]");
+        const blobs = q("[data-blob-layer]");
+        const lines = q("[data-line-layer]");
+        const names = q("[data-name]");
+        const copies = q("[data-copy]");
+        const photos = q("[data-photo]");
+        const slot = one("[data-slot]");
+        const mover = one("[data-mover]");
+        const land = one("[data-land]");
+        const tiles = q("[data-tile]");
+        const finalCopy = one("[data-final]");
+        const chars = (i: number) => names[i].querySelectorAll("[data-c]");
+        const strokes = (i: number) => lines[i].querySelectorAll("[data-draw]");
+        // Not every drawing has dots — skip empty lists (GSAP warns on missing targets).
+        const dots = (i: number) => lines[i].querySelectorAll("[data-dot]");
+        const hasDots = (i: number) => dots(i).length > 0;
+        const tilt = wide ? STORY.tilt.wide : STORY.tilt.narrow;
+        const T = STORY.transition;
+        const at = STORY.swapAt * T;
+        const cy = wide ? STORY.cy.wide : STORY.cy.narrow;
+        const circle = (r: number) => `circle(${r}% at 50% ${cy}%)`;
+        const setList = one("[data-set]");
+
+        /* ——— 0 % state: scene 1 complete, everything else parked ——— */
+        gsap.set(wipes, { clipPath: circle(0) });
+        gsap.set(setList, { visibility: "hidden" });
+        gsap.set(photos, { autoAlpha: 0 });
+        gsap.set(photos[0], { autoAlpha: 1 });
+        gsap.set(mover, { rotation: tilt[0], yPercent: 0, xPercent: 0, x: 0, y: 0, scale: 1 });
+        FLAVOURS.forEach((_, i) => {
+          gsap.set(strokes(i), { strokeDasharray: 1, strokeDashoffset: i ? 1 : 0 });
+          if (hasDots(i)) gsap.set(dots(i), { autoAlpha: i ? 0 : 1 });
+          gsap.set(lines[i], { autoAlpha: i ? 0 : 1 });
+          if (!i) return;
+          gsap.set(chars(i), { yPercent: 112 });
+          gsap.set(names[i], { visibility: "visible" });
+          gsap.set(blobs[i], { autoAlpha: 0, scale: 0.18, rotation: 24 });
+          gsap.set(copies[i], { autoAlpha: 0, y: 18 });
+        });
+        gsap.set(tiles, { autoAlpha: 0, yPercent: 16 });
+        gsap.set(finalCopy, { autoAlpha: 0, y: 18 });
         root.current!.dataset.ready = "1";
 
+        /* ——— entrance of scene 1 while the section scrolls in (own wrapper layers) ——— */
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: root.current, start: "top 75%", end: "top top", scrub: true },
+          })
+          .from(names[0].querySelectorAll("[data-ce]"), { yPercent: 112, stagger: 0.04, duration: 0.6 }, 0)
+          .from(one("[data-ent-bottle]"), { yPercent: 14, rotation: 10, duration: 1 }, 0)
+          .from(q("[data-ent-art]")[0], { scale: 0.55, rotation: -18, duration: 1 }, 0);
+
+        /* ——— master timeline ——— */
         const tl = gsap.timeline({
-          defaults: { ease: EASE.out },
+          defaults: { ease: "power2.out" },
           scrollTrigger: {
             trigger: root.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.5,
+            scrub: true,
             invalidateOnRefresh: true,
           },
         });
 
-        /** Hand-over from flavour i to flavour i+1 beginning at unit s. */
-        const handOver = (i: number, s: number, side: 1 | -1) => {
-          const n = i + 1;
-          tl.to(groups[i], { autoAlpha: 0, y: -24, duration: 0.22 }, s);
-          tl.to(arts[i], { autoAlpha: 0, scale: 0.94, duration: 0.3 }, s);
-          tl.to(root.current, { backgroundColor: STORY.bg[n], duration: L - 0.1, ease: "none" }, s);
-          if (wide) tl.to(slot, { "--dx": `${side * dx}%`, duration: 0.8, ease: EASE.inOut }, s + 0.05);
-          tl.to(tilt, { rotation: rest[n], duration: 0.8, ease: EASE.inOut }, s + 0.05);
-          tl.to(bottles[n], { "--fill": "100%", duration: 0.4, ease: EASE.inOut }, s + 0.3);
-          tl.set(bottles[i], { opacity: 0 }, s + 0.7);
-          tl.to(arts[n], { autoAlpha: 1, scale: 1, duration: 0.35 }, s + 0.55);
-          tl.to(groups[n], { autoAlpha: 1, y: 0, duration: 0.35 }, s + 0.6);
+        /** Slow drift during a hold, so a held scene is alive but stays readable. */
+        const drift = (i: number, from: number, len: number) => {
+          tl.fromTo(blobs[i], { y: 0 }, { y: -18, rotation: "+=4", duration: len, ease: "none" }, from);
+          tl.fromTo(lines[i], { y: 0 }, { y: -26, duration: len, ease: "none" }, from);
         };
-        handOver(0, s1, -1);
-        handOver(1, s2, 1);
+        drift(0, 0, STORY.hold);
 
-        // Scene 3 → closing composition of four bottles.
-        tl.to(groups[2], { autoAlpha: 0, y: -24, duration: 0.22 }, s3);
-        tl.to(arts[2], { autoAlpha: 0, scale: 0.94, duration: 0.3 }, s3);
-        tl.to(root.current, { backgroundColor: STORY.bg[3], duration: L - 0.1, ease: "none" }, s3);
-        tl.to(slot, { autoAlpha: 0, duration: 0.3 }, s3 + 0.05);
-        tl.to(tiles, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.08 }, s3 + 0.35);
-        tl.to(finalCopy, { autoAlpha: 1, y: 0, duration: 0.35 }, s3 + 0.65);
+        for (let i = 0; i < SCENES - 1; i++) {
+          const n = i + 1;
+          const s = swapStart(i);
+          const swap = s + at;
+          // outgoing — everything clears in the first half
+          tl.to(chars(i), { yPercent: -112, stagger: 0.012, duration: 0.2, ease: "power2.in" }, s);
+          tl.to(copies[i], { autoAlpha: 0, y: -14, duration: 0.18, ease: "power1.in" }, s);
+          tl.to(strokes(i), { strokeDashoffset: 1, duration: 0.18, ease: "power1.in" }, s);
+          if (hasDots(i)) tl.to(dots(i), { autoAlpha: 0, duration: 0.1 }, s);
+          tl.set(lines[i], { autoAlpha: 0 }, s + 0.18);
+          tl.to(blobs[i], { scale: 0.18, rotation: "-=26", autoAlpha: 0, duration: at, ease: "power2.in" }, s);
+          // bottle swing: lean → upright (fastest at the swap) → opposite lean
+          tl.to(mover, { rotation: 0, yPercent: STORY.swing.lift, scale: STORY.swing.scale, duration: at, ease: "power2.in" }, s);
+          tl.to(mover, { rotation: tilt[n], yPercent: 0, scale: 1, duration: T - at, ease: "power2.out" }, swap);
+          // THE swap instant — photo, background, fruit and name all belong to the next flavour from here
+          tl.set(photos[i], { autoAlpha: 0 }, swap);
+          tl.set(photos[n], { autoAlpha: 1 }, swap);
+          tl.to(wipes[i], { clipPath: circle(150), duration: T - at, ease: "power2.out" }, swap);
+          tl.to(blobs[n], { autoAlpha: 1, scale: 1, rotation: 0, duration: T - at, ease: "back.out(1.25)" }, swap);
+          tl.to(chars(n), { yPercent: 0, stagger: 0.02, duration: 0.24, ease: "power2.out" }, swap + 0.02);
+          tl.set(lines[n], { autoAlpha: 1 }, swap + 0.1);
+          tl.to(strokes(n), { strokeDashoffset: 0, duration: 0.2, stagger: 0.008, ease: "power1.out" }, swap + 0.1);
+          if (hasDots(n)) tl.to(dots(n), { autoAlpha: 1, duration: 0.1 }, swap + 0.2);
+          tl.to(copies[n], { autoAlpha: 1, y: 0, duration: 0.18 }, swap + 0.12);
+          drift(n, s + T, STORY.hold);
+        }
 
-        // Pad to the full length so the scrub maps 1:1 to the section.
-        tl.to({}, { duration: Math.max(0, STORY.units - tl.duration()) });
+        /* ——— last flavour → closing composition: the bottle lands in the set ——— */
+        const last = SCENES - 1;
+        const s = swapStart(last);
+        const rel = () => {
+          const a = slot.getBoundingClientRect();
+          const b = land.getBoundingClientRect();
+          return { dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), k: b.height / a.height };
+        };
+        tl.to(chars(last), { yPercent: -112, stagger: 0.012, duration: 0.2, ease: "power2.in" }, s);
+        tl.to(copies[last], { autoAlpha: 0, y: -14, duration: 0.18, ease: "power1.in" }, s);
+        tl.to(strokes(last), { strokeDashoffset: 1, duration: 0.18, ease: "power1.in" }, s);
+        if (hasDots(last)) tl.to(dots(last), { autoAlpha: 0, duration: 0.1 }, s);
+        tl.set(lines[last], { autoAlpha: 0 }, s + 0.18);
+        tl.to(blobs[last], { scale: 0.18, autoAlpha: 0, duration: at, ease: "power2.in" }, s);
+        tl.to(wipes[last], { clipPath: circle(150), duration: T - at, ease: "power2.out" }, s + at);
+        tl.to(mover, { rotation: 0, x: () => rel().dx, y: () => rel().dy, scale: () => rel().k, duration: T, ease: "power2.inOut" }, s);
+        tl.set(setList, { visibility: "visible" }, s + at);
+        tl.to(tiles, { autoAlpha: 1, yPercent: 0, duration: 0.3, stagger: 0.05 }, s + at);
+        tl.to(finalCopy, { autoAlpha: 1, y: 0, duration: 0.22 }, s + at + 0.08);
+
+        // Pad to the full length so the scrub maps 1:1 to the section height.
+        tl.to({}, { duration: Math.max(0, TOTAL_UNITS - tl.duration()) });
       });
     },
     { scope: root },
   );
 
-  const first = FLAVOURS[0];
+  const sectionStyle = {
+    backgroundColor: FLAVOURS[0].bg,
+    height: `calc(100svh + ${TOTAL_UNITS} * var(--u))`,
+    "--u-wide": `${STORY.vhPerUnit.wide}svh`,
+    "--u-narrow": `${STORY.vhPerUnit.narrow}svh`,
+    "--cy-wide": `${STORY.cy.wide}%`,
+    "--cy-narrow": `${STORY.cy.narrow}%`,
+  } as CSSProperties;
 
   return (
-    <section
-      ref={root}
-      id="okusi"
-      aria-label="Okusi Premium 200 ml"
-      className="relative z-10 [--u:50svh] lg:[--u:68svh] motion-reduce:!h-auto"
-      style={{ backgroundColor: first.bg, height: `calc(100svh + ${STORY.units} * var(--u))` }}
-    >
+    <section ref={root} id="okusi" aria-label="Okusi Premium 200 ml" className="kp-story relative z-10 motion-reduce:!h-auto" style={sectionStyle}>
       {/* ——— animated stage ——— */}
-      <div className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:hidden">
-        <div className="kp-stage-container relative h-full [--info-h:236px] [--name-h:76px] lg:[--info-h:0px] lg:[--name-h:0px]">
-          {/* the one travelling bottle (+ its fruit drawing) */}
-          <div
-            data-slot
-            className="pointer-events-none absolute bottom-[calc(var(--info-h)+8px)] top-[calc(var(--name-h)+28px)] z-10 flex w-0 items-center justify-center [--dx:22%] left-[calc(50%+var(--dx))] max-lg:[--dx:0%] lg:inset-y-[96px]"
-          >
-            <div className="relative h-full max-h-[min(400px,52svh)] min-h-[200px] md:max-h-[460px] lg:max-h-[680px]" style={{ aspectRatio: BOTTLE_RATIO }}>
-              {FLAVOURS.map(({ key, Art }, i) => (
-                <div
-                  key={key}
-                  data-art
-                  className="absolute left-1/2 top-1/2 w-[290%] -translate-x-1/2 -translate-y-1/2"
-                  style={i ? { opacity: 0, visibility: "hidden" } : undefined}
-                >
-                  <Art className="w-full" />
-                </div>
-              ))}
-              <div data-tilt className="kp-bottle-shadow relative h-full will-change-transform" style={{ transform: `rotate(${STORY.tilt[0]}deg)` }}>
-                {FLAVOURS.map((f, i) => (
-                  <Image
-                    key={f.key}
-                    data-bottle
-                    src={f.img}
-                    alt={`Kuća prirode Premium 200 ml — ${f.name}`}
-                    fill
-                    priority={i === 0}
-                    sizes="(max-width: 1023px) 220px, 320px"
-                    className={`object-contain ${i ? "kp-refill" : ""}`}
-                    style={i ? ({ "--fill": "-3%" } as React.CSSProperties) : undefined}
-                  />
-                ))}
+      <div className="kp-stage sticky top-0 h-[100svh] overflow-hidden motion-reduce:hidden">
+        {/* background: one wipe per hand-over, opening from behind the bottle */}
+        {[...FLAVOURS.slice(1).map((f) => f.bg), STORY.bg[3]].map((bg, i) => (
+          <div key={i} data-wipe aria-hidden className="absolute inset-0" style={{ backgroundColor: bg, clipPath: "circle(0% at 50% 50%)" }} />
+        ))}
+
+        {/* fruit colour shapes — large, centred on the bottle */}
+        {FLAVOURS.map(({ key, Art }, i) => (
+          <div key={key} aria-hidden className="kp-art">
+            <div data-ent-art={i === 0 ? "" : undefined} className="h-full w-full">
+              <div data-blob-layer className="h-full w-full" style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
+                <Art part="blob" className="h-full w-full" />
               </div>
             </div>
           </div>
+        ))}
 
-          {/* copy of each flavour: left / right / left on wide screens */}
-          {FLAVOURS.map((f, i) => (
-            <div
-              key={f.key}
-              data-group
-              className={`absolute inset-x-5 bottom-6 top-7 z-20 flex flex-col justify-between md:inset-x-10 lg:inset-y-[96px] lg:flex-row lg:items-center ${i ? "invisible" : ""}`}
-            >
-              <div className={`contents lg:block lg:w-[min(46%,520px)] ${i === 1 ? "lg:ml-auto" : ""}`}>
-                <SceneCopyStacked f={f} />
-              </div>
-            </div>
-          ))}
-
-          {/* closing composition: copy + four equal glass bottles */}
-          <div
-            data-final
-            className="invisible absolute inset-x-5 bottom-6 top-7 z-20 flex flex-col justify-between md:inset-x-10 lg:inset-y-[96px] lg:flex-row lg:items-center lg:justify-start"
+        {/* giant names — behind the bottle, crossing its neck */}
+        {FLAVOURS.map((f, i) => (
+          <h2
+            key={f.key}
+            data-name
+            className={`kp-giant-name ${i % 2 ? "kp-giant-name--b" : "kp-giant-name--a"}`}
+            aria-hidden={i ? true : undefined}
+            style={i ? { visibility: "hidden" } : undefined}
           >
-            <FinalCopy />
-          </div>
-          <div className="pointer-events-none absolute bottom-[calc(var(--info-h)+8px)] top-[calc(var(--name-h)+28px)] z-20 flex items-end justify-center inset-x-5 md:inset-x-10 lg:inset-y-[96px] lg:left-auto lg:right-10 lg:w-[56%] lg:justify-end">
-            <ul className="flex h-full max-h-[min(420px,56svh)] w-full items-end justify-center md:max-h-[480px] lg:max-h-[500px]">
-              {SET.map((b) => (
-                <li key={b.key} data-tile className="pointer-events-auto invisible h-full min-w-0 flex-1">
-                  <Link href={b.href} className="group flex h-full flex-col items-center">
-                    <span className="kp-bottle-shadow relative block min-h-0 w-full flex-1">
-                      <Image src={`/kp/glass-${b.key}.webp`} alt={`Kuća prirode Premium 200 ml — ${b.name}`} fill sizes="(max-width: 1023px) 25vw, 220px" className="object-contain object-bottom transition-transform duration-500 group-hover:-translate-y-1.5" />
+            <span className="sr-only">{f.name}</span>
+            <span aria-hidden className="inline-flex">
+              {f.name.split("").map((c, k) => (
+                <span key={k} className="kp-char-mask">
+                  <span data-ce className="inline-block">
+                    <span data-c className="inline-block">
+                      {c}
                     </span>
-                    <span className="mt-2 text-[13px] font-semibold leading-none md:text-[15px]">{b.name}</span>
-                  </Link>
-                </li>
+                  </span>
+                </span>
               ))}
-            </ul>
+            </span>
+          </h2>
+        ))}
+
+        {/* fruit line drawings — between the colour shape and the name */}
+        {FLAVOURS.map(({ key, Art }) => (
+          <div key={key} aria-hidden className="kp-art kp-art--line">
+            <div data-line-layer className="h-full w-full">
+              <Art part="line" className="h-full w-full" />
+            </div>
+          </div>
+        ))}
+
+        {/* THE bottle — one element for the whole section */}
+        <div data-slot className="kp-bottle-slot pointer-events-none" style={{ aspectRatio: BOTTLE_RATIO }}>
+          <div data-ent-bottle className="h-full w-full">
+            <div data-mover className="kp-bottle-shadow relative h-full w-full will-change-transform" style={{ transform: `rotate(${STORY.tilt.wide[0]}deg)` }}>
+              {FLAVOURS.map((f, i) => (
+                <Image
+                  key={f.key}
+                  data-photo
+                  src={f.img}
+                  alt={`Kuća prirode Premium 200 ml — ${f.name}`}
+                  fill
+                  loading="eager"
+                  sizes="(max-width: 1023px) 220px, 340px"
+                  className="object-contain"
+                  style={i ? { opacity: 0, visibility: "hidden" } : undefined}
+                />
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* copy on the edges of the composition (sides alternate per flavour) */}
+        {FLAVOURS.map((f, i) => (
+          <div key={f.key} data-copy className={`kp-copy ${i % 2 ? "kp-copy--b" : "kp-copy--a"}`} style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
+            <div className="kp-copy-desc">
+              <p className="kp-body">{f.desc}</p>
+              <Link href={f.href} className="pointer-events-auto mt-5 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
+                Pogledaj proizvod
+              </Link>
+            </div>
+            <div className="kp-copy-specs">
+              <p className="kp-ml">200 ml</p>
+              <div className="mt-2 lg:mt-3">
+                <SpecList items={f.specs} />
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* closing composition: copy + four bottles (the travelling one lands in its slot) */}
+        <div data-final className="kp-final-copy" style={{ opacity: 0, visibility: "hidden" }}>
+          <FinalCopy />
+        </div>
+        <ul data-set className="kp-set" style={{ visibility: "hidden" }}>
+          {SET.map((b, i) => (
+            <li key={b.key} className="h-full min-w-0 flex-1">
+              <Link href={b.href} className="group flex h-full flex-col items-center justify-end">
+                <span data-land={i === LAND ? "" : undefined} className="relative block h-[calc(100%-28px)] max-w-full" style={{ aspectRatio: BOTTLE_RATIO }}>
+                  {i !== LAND && (
+                    <span data-tile className="kp-bottle-shadow absolute inset-0 block" style={{ opacity: 0, visibility: "hidden" }}>
+                      <Image src={`/kp/glass-${b.key}.webp`} alt={`Kuća prirode Premium 200 ml — ${b.name}`} fill loading="eager" sizes="(max-width: 1023px) 25vw, 200px" className="object-contain transition-transform duration-500 group-hover:-translate-y-1.5" />
+                    </span>
+                  )}
+                </span>
+                <span data-tile className="mt-2 text-[13px] font-semibold leading-none md:text-[15px]" style={{ opacity: 0, visibility: "hidden" }}>
+                  {b.name}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* ——— reduced motion: fully readable static compositions ——— */}
@@ -275,7 +363,15 @@ export function Story() {
           <article key={f.key} className="py-16 md:py-24" style={{ backgroundColor: f.bg }}>
             <div className="kp-container grid items-center gap-10 lg:grid-cols-2">
               <div className={i === 1 ? "lg:order-2" : ""}>
-                <SceneCopy f={f} />
+                <h2 className="kp-stage-name">{f.name}</h2>
+                <p className="kp-body mt-5 max-w-[34ch]">{f.desc}</p>
+                <p className="kp-ml mt-6">200 ml</p>
+                <div className="mt-2 max-w-[300px]">
+                  <SpecList items={f.specs} />
+                </div>
+                <Link href={f.href} className="mt-6 inline-block border-b border-ink pb-0.5 font-semibold">
+                  Pogledaj proizvod
+                </Link>
               </div>
               <div className="relative mx-auto h-[360px] md:h-[460px]" style={{ aspectRatio: BOTTLE_RATIO }}>
                 <div className="absolute left-1/2 top-1/2 w-[290%] -translate-x-1/2 -translate-y-1/2">
@@ -310,57 +406,16 @@ export function Story() {
   );
 }
 
-/**
- * Narrow screens: name row on top, the bottle in the free middle band (it is
- * positioned by the slot) and description + composition pinned to the bottom.
- * Wide screens: one block, vertically centred beside the bottle.
- */
-function SceneCopyStacked({ f }: { f: Flavour }) {
-  return (
-    <>
-      <div className="lg:hidden">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="kp-stage-name">{f.name}</h2>
-          <p className="kp-ml">200 ml</p>
-        </div>
-      </div>
-      <div className="lg:hidden">
-        <p className="kp-body max-w-[46ch]">{f.desc}</p>
-        <div className="mt-3">
-          <SpecList items={f.specs} />
-        </div>
-      </div>
-      <div className="hidden lg:block">
-        <SceneCopy f={f} />
-      </div>
-    </>
-  );
-}
-
 function FinalCopy() {
   return (
     <>
-      <div className="lg:hidden">
-        <h2 className="kp-section-title kp-section-title--mixed">HoReCa Premium</h2>
-      </div>
-      <div className="lg:hidden">
-        <p className="kp-body max-w-[46ch]">{HORECA_COPY}</p>
-        <div className="mt-4">
-          <Button href="/proizvodi/horeca" className="w-full md:w-auto">
-            Pogledaj liniju
-          </Button>
-        </div>
-      </div>
-      <div className="hidden w-[min(40%,480px)] lg:block">
-        <h2 className="kp-section-title kp-section-title--stage">
-          HoReCa
-          <br />
-          Premium
-        </h2>
-        <p className="kp-body mt-6 max-w-[34ch]">{HORECA_COPY}</p>
-        <div className="mt-8">
-          <Button href="/proizvodi/horeca">Pogledaj liniju</Button>
-        </div>
+      <h2 className="kp-section-title kp-section-title--stage">
+        HoReCa
+        <br className="hidden lg:block" /> Premium
+      </h2>
+      <p className="kp-body mt-4 max-w-[34ch] lg:mt-6">{HORECA_COPY}</p>
+      <div className="mt-5 lg:mt-8">
+        <Button href="/proizvodi/horeca">Pogledaj liniju</Button>
       </div>
     </>
   );

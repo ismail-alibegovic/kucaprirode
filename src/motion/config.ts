@@ -1,23 +1,34 @@
 /**
- * Motion parameters for the flavour story.
+ * Motion parameters for the flavour story (Story.tsx).
  *
- * The story is ONE scrubbed GSAP timeline measured in abstract units. The
- * section is `100svh + STORY.units × --u` tall (see Story.tsx) and a sticky
- * stage inside it plays the timeline from the first to the last pixel of that
- * extra height — no pinning, no scroll hijacking.
+ * ONE scrubbed GSAP timeline measured in abstract units. The section is
+ * `100svh + units × --u` tall and a sticky stage inside it plays the timeline
+ * from its first to its last pixel — no pinning, no snapping, no time-based
+ * playback, so the scene is always a pure function of the scroll position.
+ *
+ * Rhythm: every flavour gets a HOLD (fully composed, readable, only a slight
+ * drift) followed by a short TRANSITION. All layers of a transition share ONE
+ * swap instant (`swapAt`): the bottle photo is exchanged there (no cross-fade,
+ * so two labels never overlap), the next background opens from behind the
+ * bottle, and the next name / fruit / copy enter right after it.
  */
 export const STORY = {
-  /** Total timeline length. */
-  units: 5.2,
-  /** Scroll length of one unit, in svh. Shorter on narrow screens. */
-  vhPerUnit: { wide: 68, narrow: 50 },
-  /** Start of each hand-over (scene 1→2, 2→3, 3→final) and its length. */
-  swaps: [0.4, 1.9, 3.4] as const,
-  swapLength: 1.1,
-  /** Resting lean of the bottle in each scene (deg); it leans towards its copy. */
-  tilt: [-4, 4, -4] as const,
-  /** Horizontal travel of the bottle on wide screens, % of the stage width from centre. */
-  dx: 22,
+  /** Readable hold per scene (units). */
+  hold: 1,
+  /** Closing composition hold (units). */
+  finalHold: 1.1,
+  /** Length of one flavour → flavour transition (units). */
+  transition: 0.62,
+  /** Position of the swap inside a transition (0–1). */
+  swapAt: 0.5,
+  /** Scroll length of one unit, in svh. */
+  vhPerUnit: { wide: 72, narrow: 58 },
+  /** Resting lean of the bottle per scene (deg); alternates like the reference. */
+  tilt: { wide: [-16, 15, -15] as const, narrow: [-9, 8, -8] as const },
+  /** Vertical centre of the bottle (and origin of the background wipe), % of the stage height. */
+  cy: { wide: 54, narrow: 44 },
+  /** Bottle lift / scale at the swap (gives the swing its arc). */
+  swing: { lift: -5, scale: 0.94 },
   bg: ["#F1E3F5", "#FFD9D4", "#FFF4C2", "#F0E6D9"] as const,
 };
 

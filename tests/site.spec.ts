@@ -1,9 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
 import { lines } from "../src/data/products";
+import { STORY } from "../src/motion/config";
 
-const UNITS = 5.2;
+/** Timeline length — 3 flavours + closing composition (mirrors Story.tsx). */
+const UNITS = STORY.hold + 2 * (STORY.hold + STORY.transition) + STORY.transition + STORY.finalHold;
+/** Middle of each readable hold: Aronija, Jagoda, Ananas, closing set. */
+const HOLD = [0.5, STORY.hold * 2 + STORY.transition - 0.5, STORY.hold * 3 + STORY.transition * 2 - 0.5, UNITS - 0.3];
 
-/** Scroll to timeline unit u (0 – 5.2) of the flavour story. */
+/** Scroll to timeline unit u (0 – UNITS) of the flavour story. */
 async function toUnit(page: Page, u: number) {
   await page.evaluate(
     ([u, units]) => {
@@ -15,18 +19,12 @@ async function toUnit(page: Page, u: number) {
     },
     [u, UNITS] as const,
   );
-  await page.waitForTimeout(1500); // scrub smoothing settles
+  await page.waitForTimeout(400); // scrub is direct (no smoothing) — one frame is enough, keep a margin
 }
-const groupAlpha = (page: Page, i: number) => page.locator("#okusi [data-group]").nth(i).evaluate((el) => Number(getComputedStyle(el).opacity));
-const finalAlpha = (page: Page) => page.locator("#okusi [data-final]").evaluate((el) => Number(getComputedStyle(el).opacity));
-const fill = (page: Page, i: number) => page.locator("#okusi [data-bottle]").nth(i).evaluate((el) => getComputedStyle(el).getPropertyValue("--fill").trim());
-const visibleBottles = (page: Page) =>
-  page.locator("#okusi [data-bottle]").evaluateAll((els) => els.filter((e) => {
-      const refill = e.classList.contains("kp-refill"); // the first layer is a plain bottle
-      const f = parseFloat(getComputedStyle(e).getPropertyValue("--fill"));
-      return Number(getComputedStyle(e).opacity) > 0.05 && (!refill || f > 0);
-    }).length,
-  );
+const alpha = (page: Page, sel: string, i = 0) => page.locator(`#okusi ${sel}`).nth(i).evaluate((el) => (getComputedStyle(el).visibility === "hidden" ? 0 : Number(getComputedStyle(el).opacity)));
+/** Opacity of every bottle photo of the travelling bottle. */
+const photos = (page: Page) =>
+  page.locator("#okusi [data-photo]").evaluateAll((els) => els.map((e) => (getComputedStyle(e).visibility === "hidden" ? 0 : Number(getComputedStyle(e).opacity))));
 
 test.describe("homepage", () => {
   test("renders without console errors or horizontal overflow", async ({ page }) => {
@@ -39,86 +37,79 @@ test.describe("homepage", () => {
     expect(errors).toEqual([]);
   });
 
-  test("hero headline, description and button are visible immediately", async ({ page }) => {
+  test("hero: copy visible immediately, bottle group appears complete", async ({ page }) => {
     await page.goto("/", { waitUntil: "commit" });
     await page.locator("#hero-title").waitFor({ state: "attached" });
     for (const sel of ["#hero-title", "section[aria-labelledby=hero-title] p", "section[aria-labelledby=hero-title] a"]) {
       const o = await page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).opacity));
       expect(o, sel).toBe(1);
     }
-    // all three hero bottles are fully inside the hero, none clipped by the viewport
+    // the group is revealed only when all four photos are decoded
+    await expect(page.locator(".kp-hero-group[data-ready]")).toBeAttached({ timeout: 10_000 });
     await page.waitForTimeout(1500);
-    const box = await page.evaluate(() => {
-      const w = innerWidth;
-      return [...document.querySelectorAll("section[aria-labelledby=hero-title] img")].map((i) => {
+    const imgs = await page.evaluate(() =>
+      [...document.querySelectorAll(".kp-hero-group img")].map((i) => {
         const r = i.getBoundingClientRect();
-        return r.left >= 0 && r.right <= w;
-      });
-    });
-    expect(box).toEqual([true, true, true]);
+        return (i as HTMLImageElement).complete && r.left >= 0 && r.right <= innerWidth;
+      }),
+    );
+    expect(imgs).toEqual([true, true, true, true]);
   });
 
-  test("story: one bottle per scene, copy never hidden behind it, forward and reverse", async ({ page }) => {
+  test("story: exactly one complete bottle photo at every position, forward and reverse", async ({ page }) => {
     await page.goto("/", { waitUntil: "networkidle" });
-    // arrival at the very start of the story shows the first scene complete
-    await toUnit(page, 0);
-    expect(await groupAlpha(page, 0)).toBeGreaterThan(0.95);
-    expect(await visibleBottles(page)).toBe(1);
-
-    await toUnit(page, 1.75); // scene 2 settled
-    expect(await groupAlpha(page, 1)).toBeGreaterThan(0.95);
-    expect(await groupAlpha(page, 0)).toBeLessThan(0.05);
-    expect(await fill(page, 1)).toBe("100%");
-    expect(await visibleBottles(page)).toBe(1);
-
-    await toUnit(page, 3.25); // scene 3 settled
-    expect(await groupAlpha(page, 2)).toBeGreaterThan(0.95);
-    expect(await groupAlpha(page, 1)).toBeLessThan(0.05);
-    expect(await visibleBottles(page)).toBe(1);
-
-    // the bottle never overlaps the copy of the active scene
-    const overlap = await page.evaluate(() => {
-      const g = document.querySelectorAll("#okusi [data-group]")[2].querySelectorAll("h2, p, li");
-      const b = document.querySelector("#okusi [data-tilt]")!.getBoundingClientRect();
-      return [...g].some((el) => {
-        const r = el.getBoundingClientRect();
-        if (!r.width || !r.height) return false;
-        return r.left < b.right - b.width * 0.2 && r.right > b.left + b.width * 0.2 && r.top < b.bottom && r.bottom > b.top;
-      });
-    });
-    expect(overlap).toBe(false);
-
-    await toUnit(page, 5.2); // closing composition: four equal bottles + HoReCa copy
-    expect(await finalAlpha(page)).toBeGreaterThan(0.95);
-    const tiles = await page.locator("#okusi [data-tile] img").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
-    expect(tiles).toHaveLength(4);
-    expect(Math.max(...tiles) - Math.min(...tiles)).toBeLessThanOrEqual(2);
-    await expect(page.locator("#okusi [data-final]").getByRole("link", { name: /pogledaj liniju/i }).first()).toBeAttached();
-
-    // reverse, then a fast jump to the end of the page and back
-    await toUnit(page, 1.75);
-    expect(await groupAlpha(page, 1)).toBeGreaterThan(0.95);
-    expect(await finalAlpha(page)).toBeLessThan(0.05);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await page.waitForTimeout(500);
-    await toUnit(page, 0.1);
-    expect(await groupAlpha(page, 0)).toBeGreaterThan(0.95);
-    expect(await groupAlpha(page, 1)).toBeLessThan(0.05);
-    expect(await visibleBottles(page)).toBe(1);
-  });
-
-  test("no scroll position shows an empty stage", async ({ page }) => {
-    await page.goto("/", { waitUntil: "networkidle" });
-    for (const u of [0, 0.5, 0.9, 1.2, 1.6, 2.1, 2.5, 2.9, 3.5, 3.9, 4.4, 5.2]) {
+    const step = 0.04;
+    const check = async (u: number) => {
       await toUnit(page, u);
-      const shown = await page.evaluate(() => {
-        const vis = (el: Element) => Number(getComputedStyle(el).opacity) > 0.1 && getComputedStyle(el).visibility !== "hidden";
-        const bottle = [...document.querySelectorAll("#okusi [data-bottle]")].some(vis);
-        const tiles = [...document.querySelectorAll("#okusi [data-tile]")].some(vis);
-        return bottle || tiles;
-      });
-      expect(shown, `unit ${u}`).toBe(true);
+      const o = await photos(page);
+      const shown = o.filter((v) => v > 0);
+      // never two labels at once, never a half-faded label
+      expect(shown, `unit ${u.toFixed(2)}: ${o.join(",")}`).toEqual([1]);
+    };
+    for (let u = 0.9; u <= 1.8; u += step) await check(u); // Aronija → Jagoda, forward
+    for (let u = 1.8; u >= 0.9; u -= step) await check(u); // and back
+    for (const u of [2.5, 2.8, 2.9, 3.0, 3.2, 4.3, 4.6, UNITS]) await check(u);
+  });
+
+  test("story: each flavour has a readable hold; copy is never covered by the bottle", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    for (let i = 0; i < 3; i++) {
+      for (const d of [-0.35, 0, 0.35]) {
+        await toUnit(page, HOLD[i] + d);
+        expect(await alpha(page, "[data-copy]", i), `scene ${i} @${d}`).toBe(1);
+        expect(await photos(page)).toEqual([0, 1, 2].map((k) => (k === i ? 1 : 0)));
+        for (let k = 0; k < 3; k++) if (k !== i) expect(await alpha(page, "[data-copy]", k)).toBe(0);
+      }
+      const overlap = await page.evaluate((i) => {
+        const b = document.querySelector("#okusi [data-mover]")!.getBoundingClientRect();
+        const copy = document.querySelectorAll("#okusi [data-copy]")[i].querySelectorAll("p, li, a");
+        return [...copy].some((el) => {
+          const r = el.getBoundingClientRect();
+          if (!r.width || !r.height) return false;
+          return r.left < b.right - b.width * 0.25 && r.right > b.left + b.width * 0.25 && r.top < b.bottom - b.height * 0.05 && r.bottom > b.top;
+        });
+      }, i);
+      expect(overlap, `scene ${i}`).toBe(false);
     }
+
+    // closing composition: the travelling bottle has landed in the set, same size as the others
+    await toUnit(page, HOLD[3]);
+    expect(await alpha(page, "[data-final]")).toBe(1);
+    const sizes = await page.evaluate(() => {
+      const tiles = [...document.querySelectorAll("#okusi [data-set] [data-tile] img")].map((e) => e.getBoundingClientRect().height);
+      const m = document.querySelector("#okusi [data-mover]")!.getBoundingClientRect().height;
+      return [...tiles, m].map(Math.round);
+    });
+    expect(sizes).toHaveLength(4);
+    expect(Math.max(...sizes) - Math.min(...sizes)).toBeLessThanOrEqual(3);
+    await expect(page.locator("#okusi [data-final]").getByRole("link", { name: /pogledaj liniju/i }).first()).toBeVisible();
+
+    // fast jump to the end of the page and back into the first scene
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(400);
+    await toUnit(page, 0.1);
+    expect(await alpha(page, "[data-copy]", 0)).toBe(1);
+    expect(await photos(page)).toEqual([1, 0, 0]);
   });
 
   test("navigation to #okusi starts at the beginning of the story and survives route changes", async ({ page }) => {
@@ -131,7 +122,7 @@ test.describe("homepage", () => {
     await page.waitForTimeout(1800);
     const top = await page.locator("#okusi").evaluate((el) => Math.abs(el.getBoundingClientRect().top));
     expect(top).toBeLessThan(40);
-    expect(await groupAlpha(page, 0)).toBeGreaterThan(0.95);
+    expect(await alpha(page, "[data-copy]", 0)).toBe(1);
     // leave and come back to the top: scroll triggers of the story are cleaned up
     if (narrow) await page.locator('button[aria-controls="kp-menu"]').click();
     await nav.getByRole("link", { name: "Proizvodi" }).click();

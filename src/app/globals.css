@@ -387,3 +387,224 @@ body {
   background: var(--ink);
   color: #fff;
 }
+
+/* ————————————————————————————————————————————————
+   Premium showcase stage (Story.tsx)
+   One bottle in the centre; name behind it; fruit shape + line around it;
+   copy on the edges. Geometry is driven by --bh (bottle height) and --cy
+   (bottle centre); the JS wipe origin uses the same --cy values (STORY.cy).
+   ———————————————————————————————————————————————— */
+.kp-story {
+  --u: var(--u-narrow);
+}
+.kp-stage {
+  --cy: var(--cy-narrow, 44%);
+  --bh: min(49svh, 440px);
+  --art: 1.6;
+  --g: 20px;
+}
+@media (min-width: 768px) {
+  .kp-stage {
+    --bh: min(55svh, 600px);
+    --g: 40px;
+  }
+}
+@media (min-width: 1024px) {
+  .kp-story {
+    --u: var(--u-wide);
+  }
+  .kp-stage {
+    --cy: var(--cy-wide, 54%);
+    --bh: min(76svh, 760px);
+    --art: 1.9;
+    --g: max(40px, calc((100vw - 1360px) / 2));
+  }
+}
+.kp-bottle-slot {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  height: var(--bh);
+  translate: -50% -50%;
+  z-index: 30;
+}
+.kp-art {
+  position: absolute;
+  left: 50%;
+  top: var(--cy);
+  width: calc(var(--bh) * var(--art));
+  aspect-ratio: 948 / 720;
+  translate: -50% -50%;
+  z-index: 10;
+  pointer-events: none;
+}
+.kp-art--line {
+  z-index: 15;
+}
+/* Giant flavour name: crosses the bottle at its neck (narrowest part), so the
+   overlap is controlled — at most about one letter is covered. */
+.kp-giant-name {
+  --neck: 0.2;
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--cy) - var(--bh) * (0.5 - var(--neck)) - 0.5em);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-size: clamp(60px, 19vw, 120px);
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .kp-giant-name {
+    font-size: clamp(110px, min(15vw, 27svh), 250px);
+  }
+  .kp-giant-name--a {
+    translate: -2.5vw 0;
+  }
+  .kp-giant-name--b {
+    translate: 2.5vw 0;
+  }
+}
+.kp-char-mask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.04em 0.02em 0.16em;
+  margin: -0.04em -0.02em -0.16em;
+}
+/* Copy on the edges of the composition */
+.kp-copy,
+.kp-final-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+}
+.kp-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 0 var(--g) 20px;
+}
+.kp-copy .kp-body {
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 22px;
+}
+.kp-copy-specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  column-gap: 18px;
+}
+.kp-copy-specs .kp-ml {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.kp-copy-specs > div {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .kp-copy {
+    display: block;
+    padding: 0;
+  }
+  .kp-copy .kp-body {
+    font-size: 17px;
+    line-height: 26px;
+  }
+  .kp-copy-desc,
+  .kp-copy-specs {
+    position: absolute;
+    width: min(300px, 24vw);
+  }
+  .kp-copy-specs {
+    display: block;
+  }
+  .kp-copy-specs .kp-ml {
+    font-size: 40px;
+  }
+  .kp-copy--a .kp-copy-desc {
+    left: var(--g);
+    top: calc(var(--cy) - 2%);
+  }
+  .kp-copy--a .kp-copy-specs {
+    right: var(--g);
+    bottom: 8%;
+  }
+  .kp-copy--b .kp-copy-desc {
+    right: var(--g);
+    top: calc(var(--cy) - 2%);
+  }
+  .kp-copy--b .kp-copy-specs {
+    left: var(--g);
+    bottom: 8%;
+  }
+}
+/* Closing composition */
+.kp-final-copy {
+  padding: 96px var(--g) 0;
+}
+.kp-final-copy a {
+  pointer-events: auto;
+}
+.kp-set {
+  position: absolute;
+  inset-inline: var(--g);
+  bottom: 24px;
+  height: min(40svh, 340px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2%;
+  z-index: 35;
+}
+@media (min-width: 1024px) {
+  .kp-final-copy {
+    inset: auto;
+    left: var(--g);
+    top: var(--cy);
+    translate: 0 -50%;
+    width: min(36%, 440px);
+    padding: 0;
+  }
+  .kp-set {
+    left: auto;
+    right: var(--g);
+    bottom: auto;
+    top: calc(var(--cy) - min(29svh, 260px));
+    width: 54%;
+    height: min(58svh, 520px);
+  }
+}
+
+/* Hero bottle group: hidden until every photo is decoded, then rises as one group */
+.kp-hero-group:not([data-ready]) {
+  visibility: hidden;
+}
+.kp-hero-group [data-backdrop] {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kp-hero-group [data-rise] {
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kp-hero-group:not([data-ready]) [data-backdrop] {
+  opacity: 0;
+  scale: 0.86;
+}
+.kp-hero-group:not([data-ready]) [data-rise] {
+  opacity: 0;
+  transform: translateY(9%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-hero-group [data-backdrop],
+  .kp-hero-group [data-rise] {
+    transition: none;
+  }
+}
