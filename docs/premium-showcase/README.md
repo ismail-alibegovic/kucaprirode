@@ -24,8 +24,9 @@ turn that shows the back label therefore **cannot** be built from the existing m
 * Layers, back → front: background, fruit colour shape, fruit line drawing, **giant name**, bottle, copy.
   The name crosses the bottle at its **neck** (narrowest part), so at most about one letter is covered.
 * Description and the `200 ml` spec list sit on the edges and swap sides per flavour.
-* Rhythm per flavour: a **hold** of 1 unit (72 svh desktop / 58 svh mobile), fully composed and readable,
-  then a **0.62-unit transition**. Nothing is empty for more than ≈ 0.04 unit (≈ 3 svh).
+* Rhythm per flavour: a **hold** of 1.1 units (1 unit = 76 svh desktop / 66 svh mobile), fully composed and
+  readable, then a **0.85-unit transition** (≈ 65 / 56 svh of scroll). Outgoing layers leave gradually over
+  the first half; nothing is empty for more than ≈ 0.04 unit.
 * Transition: the bottle swings in plane from one lean through upright to the opposite lean (a 2D rotation of
   the photo, no fake depth). At the upright moment there is **one swap instant**: the photo is exchanged
   (no cross-fade), the next background opens from behind the bottle, the next fruit shape grows out of it
@@ -53,3 +54,11 @@ turn that shows the back label therefore **cannot** be built from the existing m
 
 With item 1, the existing timeline can play the frame sequence instead of the in-plane swing. Swap instant,
 holds, layers and copy positions stay as they are.
+
+## Mobile platform layer
+* `viewport-fit=cover`; gutters, bottom copy, closing set, menu and footer are padded with `env(safe-area-inset-*)`.
+* Sticky stage is `100dvh` (fallback `100svh`), so it tracks the visible area while the URL bar collapses;
+  bottle size stays `svh`-based so it does not jump.
+* No tap highlight; `touch-action: manipulation` on tappable elements; controls are not selectable on long-press;
+  `:active` press feedback (scale 0.97, 120 ms) because hover effects are pointer-only; menu button is 44 px.
+* `theme-color` matches the white mobile header; `color-scheme: light` (the site has no dark theme).

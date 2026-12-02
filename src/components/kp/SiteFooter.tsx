@@ -14,7 +14,7 @@ const NAV = [
 export function SiteFooter() {
   return (
     <footer className="bg-ink text-white">
-      <div className="kp-container grid gap-12 py-16 md:grid-cols-12 md:py-20">
+      <div className="kp-container grid gap-12 pt-16 pb-[calc(4rem+env(safe-area-inset-bottom))] md:grid-cols-12 md:pt-20 md:pb-[calc(5rem+env(safe-area-inset-bottom))]">
         <div className="md:col-span-4">
           <Link href="/" aria-label="Kuća prirode — početna" className="relative block h-[62px] w-[68px]">
             <Image src="/brand/logo.png" alt="Kuća prirode" fill sizes="68px" className="object-contain" />

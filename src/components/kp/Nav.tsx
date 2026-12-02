@@ -49,7 +49,7 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="absolute inset-x-0 top-0 z-50 bg-white md:bg-transparent">
+    <header className="absolute inset-x-0 top-0 z-50 bg-white pt-[env(safe-area-inset-top)] md:bg-transparent">
       <div className="kp-container flex items-center justify-between py-3 md:py-6">
         <nav aria-label="Glavna navigacija" className="hidden items-center gap-[88px] md:flex">
           {links.map((l) => (
@@ -66,7 +66,7 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="kp-menu"
-          className="flex h-10 items-center gap-3 text-[15px] md:hidden"
+          className="kp-press -mr-2 flex h-11 items-center gap-3 px-2 text-[15px] md:hidden"
         >
           <span className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>Zatvori</span>
           <span className="relative block h-3 w-6" aria-hidden>
@@ -79,7 +79,7 @@ export function Nav() {
       <div
         id="kp-menu"
         aria-hidden={!open}
-        className={`fixed inset-x-0 top-[72px] bottom-0 flex flex-col items-center gap-6 bg-white pt-16 transition-[opacity,transform] duration-[600ms] ease-[ease] md:hidden ${
+        className={`fixed inset-x-0 top-[72px] bottom-0 flex flex-col items-center gap-6 bg-white pt-16 pb-[env(safe-area-inset-bottom)] overscroll-contain transition-[opacity,transform] duration-[600ms] ease-[ease] md:hidden ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-4 opacity-0"
         }`}
       >

@@ -14,21 +14,24 @@
  */
 export const STORY = {
   /** Readable hold per scene (units). */
-  hold: 1,
+  hold: 1.1,
   /** Closing composition hold (units). */
-  finalHold: 1.1,
+  finalHold: 1.2,
   /** Length of one flavour → flavour transition (units). */
-  transition: 0.62,
+  transition: 0.85,
   /** Position of the swap inside a transition (0–1). */
   swapAt: 0.5,
   /** Scroll length of one unit, in svh. */
-  vhPerUnit: { wide: 72, narrow: 58 },
+  vhPerUnit: { wide: 76, narrow: 66 },
   /** Resting lean of the bottle per scene (deg); alternates like the reference. */
   tilt: { wide: [-16, 15, -15] as const, narrow: [-9, 8, -8] as const },
   /** Vertical centre of the bottle (and origin of the background wipe), % of the stage height. */
   cy: { wide: 54, narrow: 44 },
   /** Bottle lift / scale at the swap (gives the swing its arc). */
   swing: { lift: -5, scale: 0.94 },
+  /** Durations inside a transition (units). Outgoing layers must be gone by the swap (swapAt × transition). */
+  out: { name: 0.3, nameStagger: 0.014, copy: 0.28, lines: 0.26 },
+  in: { name: 0.32, nameStagger: 0.022, copy: 0.26, lines: 0.28 },
   bg: ["#F1E3F5", "#FFD9D4", "#FFF4C2", "#F0E6D9"] as const,
 };
 

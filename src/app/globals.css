@@ -185,12 +185,14 @@ body {
   color: #0a0a0a;
 }
 .kp-container {
-  width: min(1280px, 100% - 40px);
+  /* side gutter never smaller than the landscape notch / rounded corner inset */
+  --side: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  width: min(1280px, 100% - 2 * var(--side));
   margin-inline: auto;
 }
 @media (min-width: 768px) {
   .kp-container {
-    width: min(1280px, 100% - 80px);
+    --side: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
 }
 .kp-stage-container {
@@ -383,9 +385,12 @@ body {
   font-size: 17px;
   transition: background-color 0.3s, color 0.3s;
 }
-.kp-btn-outline:hover {
-  background: var(--ink);
-  color: #fff;
+/* Hover only where a precise pointer can hover — on touch it would stick after a tap */
+@media (hover: hover) and (pointer: fine) {
+  .kp-btn-outline:hover {
+    background: var(--ink);
+    color: #fff;
+  }
 }
 
 /* ————————————————————————————————————————————————
@@ -401,12 +406,18 @@ body {
   --cy: var(--cy-narrow, 44%);
   --bh: min(49svh, 440px);
   --art: 1.6;
-  --g: 20px;
+  --g: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  /* dvh, not svh: the sticky stage must track the visible area as the mobile URL bar
+     collapses, otherwise the section background shows as a strip under the scene and
+     the bottom copy is not pinned to the visible bottom. Bottle size stays svh-based. */
+  height: 100svh;
+  height: 100dvh;
 }
 @media (min-width: 768px) {
   .kp-stage {
     --bh: min(55svh, 600px);
-    --g: 40px;
+    --g: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   }
 }
 @media (min-width: 1024px) {
@@ -490,7 +501,7 @@ body {
   flex-direction: column;
   justify-content: flex-end;
   gap: 14px;
-  padding: 0 var(--g) 20px;
+  padding: 0 var(--g) calc(20px + var(--safe-b));
 }
 .kp-copy .kp-body {
   max-width: 46ch;
@@ -557,7 +568,7 @@ body {
 .kp-set {
   position: absolute;
   inset-inline: var(--g);
-  bottom: 24px;
+  bottom: calc(24px + var(--safe-b));
   height: min(40svh, 340px);
   display: flex;
   align-items: flex-end;
@@ -606,5 +617,47 @@ body {
   .kp-hero-group [data-backdrop],
   .kp-hero-group [data-rise] {
     transition: none;
+  }
+}
+
+/* ————————————————————————————————————————————————
+   Touch platform layer
+   ———————————————————————————————————————————————— */
+html {
+  /* no grey/blue flash on tap — every control below has its own :active state */
+  -webkit-tap-highlight-color: transparent;
+}
+/* fire click immediately (no double-tap-zoom wait) on anything tappable */
+a,
+button,
+summary,
+[role="button"],
+label {
+  touch-action: manipulation;
+}
+/* controls are not content: long-press must not select the label or open the callout */
+button,
+[role="button"],
+.kp-press,
+.kp-btn-outline {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* press feedback on finger-down (hover effects are pointer-only, so touch needs this) */
+.kp-press,
+.kp-btn-outline {
+  transition-property: color, background-color, transform;
+}
+.kp-press:active,
+.kp-btn-outline:active {
+  transform: scale(0.97);
+  transition-duration: 120ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .kp-press:active,
+  .kp-btn-outline:active {
+    transform: none;
   }
 }

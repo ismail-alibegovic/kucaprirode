@@ -183,11 +183,11 @@ export function Story() {
           const s = swapStart(i);
           const swap = s + at;
           // outgoing — everything clears in the first half
-          tl.to(chars(i), { yPercent: -112, stagger: 0.012, duration: 0.2, ease: "power2.in" }, s);
-          tl.to(copies[i], { autoAlpha: 0, y: -14, duration: 0.18, ease: "power1.in" }, s);
-          tl.to(strokes(i), { strokeDashoffset: 1, duration: 0.18, ease: "power1.in" }, s);
+          tl.to(chars(i), { yPercent: -112, stagger: STORY.out.nameStagger, duration: STORY.out.name, ease: "power2.in" }, s);
+          tl.to(copies[i], { autoAlpha: 0, y: -14, duration: STORY.out.copy, ease: "power1.in" }, s);
+          tl.to(strokes(i), { strokeDashoffset: 1, duration: STORY.out.lines, ease: "power1.in" }, s);
           if (hasDots(i)) tl.to(dots(i), { autoAlpha: 0, duration: 0.1 }, s);
-          tl.set(lines[i], { autoAlpha: 0 }, s + 0.18);
+          tl.set(lines[i], { autoAlpha: 0 }, s + STORY.out.lines);
           tl.to(blobs[i], { scale: 0.18, rotation: "-=26", autoAlpha: 0, duration: at, ease: "power2.in" }, s);
           // bottle swing: lean → upright (fastest at the swap) → opposite lean
           tl.to(mover, { rotation: 0, yPercent: STORY.swing.lift, scale: STORY.swing.scale, duration: at, ease: "power2.in" }, s);
@@ -197,11 +197,11 @@ export function Story() {
           tl.set(photos[n], { autoAlpha: 1 }, swap);
           tl.to(wipes[i], { clipPath: circle(150), duration: T - at, ease: "power2.out" }, swap);
           tl.to(blobs[n], { autoAlpha: 1, scale: 1, rotation: 0, duration: T - at, ease: "back.out(1.25)" }, swap);
-          tl.to(chars(n), { yPercent: 0, stagger: 0.02, duration: 0.24, ease: "power2.out" }, swap + 0.02);
+          tl.to(chars(n), { yPercent: 0, stagger: STORY.in.nameStagger, duration: STORY.in.name, ease: "power2.out" }, swap + 0.02);
           tl.set(lines[n], { autoAlpha: 1 }, swap + 0.1);
-          tl.to(strokes(n), { strokeDashoffset: 0, duration: 0.2, stagger: 0.008, ease: "power1.out" }, swap + 0.1);
-          if (hasDots(n)) tl.to(dots(n), { autoAlpha: 1, duration: 0.1 }, swap + 0.2);
-          tl.to(copies[n], { autoAlpha: 1, y: 0, duration: 0.18 }, swap + 0.12);
+          tl.to(strokes(n), { strokeDashoffset: 0, duration: STORY.in.lines, stagger: 0.008, ease: "power1.out" }, swap + 0.1);
+          if (hasDots(n)) tl.to(dots(n), { autoAlpha: 1, duration: 0.1 }, swap + 0.26);
+          tl.to(copies[n], { autoAlpha: 1, y: 0, duration: STORY.in.copy }, swap + 0.12);
           drift(n, s + T, STORY.hold);
         }
 
@@ -213,17 +213,17 @@ export function Story() {
           const b = land.getBoundingClientRect();
           return { dx: b.left + b.width / 2 - (a.left + a.width / 2), dy: b.top + b.height / 2 - (a.top + a.height / 2), k: b.height / a.height };
         };
-        tl.to(chars(last), { yPercent: -112, stagger: 0.012, duration: 0.2, ease: "power2.in" }, s);
-        tl.to(copies[last], { autoAlpha: 0, y: -14, duration: 0.18, ease: "power1.in" }, s);
-        tl.to(strokes(last), { strokeDashoffset: 1, duration: 0.18, ease: "power1.in" }, s);
+        tl.to(chars(last), { yPercent: -112, stagger: STORY.out.nameStagger, duration: STORY.out.name, ease: "power2.in" }, s);
+        tl.to(copies[last], { autoAlpha: 0, y: -14, duration: STORY.out.copy, ease: "power1.in" }, s);
+        tl.to(strokes(last), { strokeDashoffset: 1, duration: STORY.out.lines, ease: "power1.in" }, s);
         if (hasDots(last)) tl.to(dots(last), { autoAlpha: 0, duration: 0.1 }, s);
-        tl.set(lines[last], { autoAlpha: 0 }, s + 0.18);
+        tl.set(lines[last], { autoAlpha: 0 }, s + STORY.out.lines);
         tl.to(blobs[last], { scale: 0.18, autoAlpha: 0, duration: at, ease: "power2.in" }, s);
         tl.to(wipes[last], { clipPath: circle(150), duration: T - at, ease: "power2.out" }, s + at);
         tl.to(mover, { rotation: 0, x: () => rel().dx, y: () => rel().dy, scale: () => rel().k, duration: T, ease: "power2.inOut" }, s);
         tl.set(setList, { visibility: "visible" }, s + at);
-        tl.to(tiles, { autoAlpha: 1, yPercent: 0, duration: 0.3, stagger: 0.05 }, s + at);
-        tl.to(finalCopy, { autoAlpha: 1, y: 0, duration: 0.22 }, s + at + 0.08);
+        tl.to(tiles, { autoAlpha: 1, yPercent: 0, duration: 0.4, stagger: 0.06 }, s + at);
+        tl.to(finalCopy, { autoAlpha: 1, y: 0, duration: 0.3 }, s + at + 0.08);
 
         // Pad to the full length so the scrub maps 1:1 to the section height.
         tl.to({}, { duration: Math.max(0, TOTAL_UNITS - tl.duration()) });
@@ -244,7 +244,7 @@ export function Story() {
   return (
     <section ref={root} id="okusi" aria-label="Okusi Premium 200 ml" className="kp-story relative z-10 motion-reduce:!h-auto" style={sectionStyle}>
       {/* ——— animated stage ——— */}
-      <div className="kp-stage sticky top-0 h-[100svh] overflow-hidden motion-reduce:hidden">
+      <div className="kp-stage sticky top-0 overflow-hidden motion-reduce:hidden">
         {/* background: one wipe per hand-over, opening from behind the bottle */}
         {[...FLAVOURS.slice(1).map((f) => f.bg), STORY.bg[3]].map((bg, i) => (
           <div key={i} data-wipe aria-hidden className="absolute inset-0" style={{ backgroundColor: bg, clipPath: "circle(0% at 50% 50%)" }} />
@@ -320,7 +320,7 @@ export function Story() {
           <div key={f.key} data-copy className={`kp-copy ${i % 2 ? "kp-copy--b" : "kp-copy--a"}`} style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
             <div className="kp-copy-desc">
               <p className="kp-body">{f.desc}</p>
-              <Link href={f.href} className="pointer-events-auto mt-5 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
+              <Link href={f.href} className="kp-press pointer-events-auto mt-5 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
                 Pogledaj proizvod
               </Link>
             </div>
@@ -340,7 +340,7 @@ export function Story() {
         <ul data-set className="kp-set" style={{ visibility: "hidden" }}>
           {SET.map((b, i) => (
             <li key={b.key} className="h-full min-w-0 flex-1">
-              <Link href={b.href} className="group flex h-full flex-col items-center justify-end">
+              <Link href={b.href} className="kp-press group flex h-full flex-col items-center justify-end">
                 <span data-land={i === LAND ? "" : undefined} className="relative block h-[calc(100%-28px)] max-w-full" style={{ aspectRatio: BOTTLE_RATIO }}>
                   {i !== LAND && (
                     <span data-tile className="kp-bottle-shadow absolute inset-0 block" style={{ opacity: 0, visibility: "hidden" }}>

@@ -33,7 +33,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#a3191f",
+  width: "device-width",
+  initialScale: 1,
+  // Paint edge to edge; content is padded back with env(safe-area-inset-*).
+  viewportFit: "cover",
+  // The site has no dark theme: tell the browser, and colour the browser chrome
+  // like the top of the page (white mobile header), not the brand red.
+  colorScheme: "light",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

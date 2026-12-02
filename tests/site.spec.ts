@@ -66,9 +66,13 @@ test.describe("homepage", () => {
       // never two labels at once, never a half-faded label
       expect(shown, `unit ${u.toFixed(2)}: ${o.join(",")}`).toEqual([1]);
     };
-    for (let u = 0.9; u <= 1.8; u += step) await check(u); // Aronija → Jagoda, forward
-    for (let u = 1.8; u >= 0.9; u -= step) await check(u); // and back
-    for (const u of [2.5, 2.8, 2.9, 3.0, 3.2, 4.3, 4.6, UNITS]) await check(u);
+    const [from, to] = [STORY.hold - 0.1, STORY.hold + STORY.transition + 0.1]; // Aronija → Jagoda
+    for (let u = from; u <= to; u += step) await check(u);
+    for (let u = to; u >= from; u -= step) await check(u); // and back
+    const s2 = 2 * STORY.hold + STORY.transition; // Jagoda → Ananas, then Ananas → set
+    for (const k of [0, 0.3, 0.45, 0.5, 0.7, 1]) await check(s2 + k * STORY.transition);
+    for (const k of [0.3, 0.6, 1]) await check(s2 + STORY.hold + STORY.transition + k * STORY.transition);
+    await check(UNITS);
   });
 
   test("story: each flavour has a readable hold; copy is never covered by the bottle", async ({ page }) => {
