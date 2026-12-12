@@ -37,23 +37,29 @@ test.describe("homepage", () => {
     expect(errors).toEqual([]);
   });
 
-  test("hero: copy visible immediately, bottle group appears complete", async ({ page }) => {
-    await page.goto("/", { waitUntil: "commit" });
-    await page.locator("#hero-title").waitFor({ state: "attached" });
-    for (const sel of ["#hero-title", "section[aria-labelledby=hero-title] p", "section[aria-labelledby=hero-title] a"]) {
-      const o = await page.locator(sel).first().evaluate((el) => Number(getComputedStyle(el).opacity));
-      expect(o, sel).toBe(1);
-    }
-    // the group is revealed only when all four photos are decoded
-    await expect(page.locator(".kp-hero-group[data-ready]")).toBeAttached({ timeout: 10_000 });
-    await page.waitForTimeout(1500);
-    const imgs = await page.evaluate(() =>
-      [...document.querySelectorAll(".kp-hero-group img")].map((i) => {
-        const r = i.getBoundingClientRect();
-        return (i as HTMLImageElement).complete && r.left >= 0 && r.right <= innerWidth;
+  test("hero: flavour slider shows one flavour, changes on arrow and tab, word fits", async ({ page }) => {
+    await page.goto("/", { waitUntil: "networkidle" });
+    const hero = page.locator("section.fh");
+    await expect(hero).not.toHaveAttribute("data-intro", /.*/, { timeout: 5_000 });
+    const current = () => hero.locator("[data-slide][data-current] [data-word]").textContent();
+    expect(await current()).toBe("Aronija");
+    // every word stays inside the screen
+    const words = await hero.locator("[data-word]").evaluateAll((els) =>
+      els.map((el) => {
+        const r = document.createRange();
+        r.selectNodeContents(el);
+        const b = r.getBoundingClientRect();
+        return b.left >= -1 && b.right <= innerWidth + 1;
       }),
     );
-    expect(imgs).toEqual([true, true, true, true]);
+    expect(words).toEqual([true, true, true, true]);
+    await hero.getByRole("button", { name: "Sljedeći okus" }).click();
+    await expect.poll(current, { timeout: 3_000 }).toBe("Jagoda");
+    await expect(hero.getByRole("button", { name: "Jagoda" })).toHaveAttribute("aria-current", "true");
+    await page.waitForTimeout(1_200);
+    await hero.getByRole("button", { name: "Višnja" }).click();
+    await expect.poll(current, { timeout: 3_000 }).toBe("Višnja");
+    await expect(hero.getByRole("link", { name: "Pogledaj okus" })).toHaveAttribute("href", "/proizvodi/horeca/visnja");
   });
 
   test("story: exactly one complete bottle photo at every position, forward and reverse", async ({ page }) => {

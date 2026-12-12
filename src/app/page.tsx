@@ -1,4 +1,4 @@
-import { Hero } from "@/components/kp/Hero";
+import { FlavourHero } from "@/components/kp/flavour-hero/FlavourHero";
 import { Story } from "@/components/kp/Story";
 import { Gallery, NoAdditives, OnlyFruit, WhereCta } from "@/components/kp/HomeSections";
 
@@ -6,7 +6,7 @@ import { Gallery, NoAdditives, OnlyFruit, WhereCta } from "@/components/kp/HomeS
 export default function Home() {
   return (
     <>
-      <Hero />
+      <FlavourHero />
       <Story />
       <Gallery />
       <NoAdditives />
