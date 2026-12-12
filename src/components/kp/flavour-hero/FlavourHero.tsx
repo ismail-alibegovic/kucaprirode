@@ -72,9 +72,9 @@ export function FlavourHero() {
     const W = el.clientWidth;
     const H = el.clientHeight;
     const mobile = window.matchMedia(MOBILE).matches;
-    const unit = mobile ? Math.min(W / 640, (H - 200) / 620) : Math.min(W / FRAME.w, H / FRAME.h);
+    const unit = mobile ? Math.min(W / 640, (H - 300) / 620) : Math.min(W / FRAME.w, H / FRAME.h);
     el.style.setProperty("--u", `${unit}px`);
-    el.style.setProperty("--fy", mobile ? "8px" : "0px");
+    el.style.setProperty("--fy", mobile ? `${28 * unit - 69}px` : "0px");
     el.style.setProperty("--n", mobile ? "1px" : `${Math.min(1.3, Math.max(0.5, unit))}px`);
     st.current.frameW = FRAME.w * unit;
 
@@ -290,10 +290,6 @@ export function FlavourHero() {
       <noscript>
         <style>{`.fh[data-intro] [data-layer],.fh[data-intro] [data-rise]{visibility:visible!important;opacity:1!important}`}</style>
       </noscript>
-      <h1 id="hero-title" className="sr-only">
-        Kuća prirode — hladno cijeđeni sokovi od zrelog voća
-      </h1>
-
       <div className="fh-stage">
         {FLAVOURS.map((f, i) => (
           <div
@@ -349,9 +345,25 @@ export function FlavourHero() {
       </div>
 
       <div className="fh-ui">
-        <Link href={current.href} className="fh-cta" data-rise="570">
-          Pogledaj okus
-        </Link>
+        <div className="fh-info" data-rise="250">
+          <h1 id="hero-title" className="fh-eyebrow">
+            Hladno cijeđeni sokovi od zrelog voća
+          </h1>
+          <div key={current.key} className="fh-copy">
+            <p className="fh-title">{current.title}</p>
+            <p className="fh-line">
+              {current.line} <span className="whitespace-nowrap">Staklena flašica 200 ml.</span>
+            </p>
+          </div>
+          <div className="fh-links">
+            <Link href={current.href} className="fh-cta">
+              Pogledaj okus <span aria-hidden>→</span>
+            </Link>
+            <Link href="/proizvodi" className="fh-all">
+              Svi proizvodi
+            </Link>
+          </div>
+        </div>
         <div className="fh-tabs-wrap" data-rise="330">
           <div ref={tabs} className="fh-tabs" role="group" aria-label="Okusi">
             {FLAVOURS.map((f, i) => (

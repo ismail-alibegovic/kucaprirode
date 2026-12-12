@@ -27,7 +27,7 @@ export const SLOTS = [
   { x: 300, y: 440, w: 142, layer: "fruit" },
   { x: 1214, y: 428, w: 134, layer: "fruit" },
   { x: 946, y: 560, w: 118, layer: "fruit" },
-  { x: -24, y: 556, w: 262, layer: "corner" },
+  { x: -70, y: 236, w: 240, layer: "corner" },
   { x: 1268, y: 128, w: 204, layer: "corner" },
 ] as const;
 
@@ -38,6 +38,9 @@ export type Flavour = {
   img: string;
   href: string;
   alt: string;
+  /** Full name and one line on what is in the bottle (from the product data). */
+  title: string;
+  line: string;
   /** One entry per slot: piece, base rotation, mirrored. */
   pieces: readonly (readonly [PieceKind, number, boolean])[];
 };
@@ -48,6 +51,8 @@ export const FLAVOURS: readonly Flavour[] = [
     name: "Aronija",
     bg: "#C9B6E0",
     img: "/kp/glass-aronija.webp",
+    title: "Aronija, borovnica i crna ribizla",
+    line: "52 % bobičastog voća, uz sok jabuke i grožđa.",
     href: "/proizvodi/horeca/aronija-borovnica-ribizla",
     alt: "Kuća prirode Premium 200 ml — Aronija, borovnica, crna ribizla",
     pieces: [
@@ -65,6 +70,8 @@ export const FLAVOURS: readonly Flavour[] = [
     name: "Jagoda",
     bg: "#F4B4C2",
     img: "/kp/glass-jagoda.webp",
+    title: "Jagoda",
+    line: "55 % mljevene jagode, uz cijeđeni sok grožđa i jabuke.",
     href: "/proizvodi/horeca/jagoda",
     alt: "Kuća prirode Premium 200 ml — Jagoda",
     pieces: [
@@ -82,6 +89,8 @@ export const FLAVOURS: readonly Flavour[] = [
     name: "Ananas",
     bg: "#F3DA8A",
     img: "/kp/glass-ananas.webp",
+    title: "Ananas",
+    line: "100 % ananas: kaša i sok, ništa drugo.",
     href: "/proizvodi/horeca/ananas",
     alt: "Kuća prirode Premium 200 ml — Ananas",
     pieces: [
@@ -99,6 +108,8 @@ export const FLAVOURS: readonly Flavour[] = [
     name: "Višnja",
     bg: "#E39AA0",
     img: "/kp/glass-visnja.webp",
+    title: "Višnja",
+    line: "65 % višnje dvije sorte, uz sok crnog grožđa i slatke jabuke.",
     href: "/proizvodi/horeca/visnja",
     alt: "Kuća prirode Premium 200 ml — Višnja",
     pieces: [
@@ -125,7 +136,7 @@ export const MOTION = {
   drift: 0.14,
   /** How far each layer of the incoming slide travels (× frame width). */
   parallax: { word: 0.4, shadow: 0.3, bottle: 0.15, fruit: 0.55, corner: 0.75 },
-  autoplay: 2600,
+  autoplay: 6000,
   pauseAfterInput: 6000,
   intro: 900,
   introEase: "cubic-bezier(0.22, 0.8, 0.3, 1)",
