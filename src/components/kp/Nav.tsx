@@ -10,6 +10,7 @@ const links = [
   { href: "/#okusi", label: "Okusi" },
   { href: "/proizvodi", label: "Proizvodi" },
   { href: "/gdje-kupiti", label: "Gdje kupiti" },
+  { href: "/kontakt", label: "Kontakt" },
 ];
 
 /**
@@ -51,7 +52,7 @@ export function Nav() {
   return (
     <header className="absolute inset-x-0 top-0 z-50 bg-white pt-[env(safe-area-inset-top)] md:bg-transparent">
       <div className="kp-container flex items-center justify-between py-3 md:py-6">
-        <nav aria-label="Glavna navigacija" className="hidden items-center gap-[88px] md:flex">
+        <nav aria-label="Glavna navigacija" className="hidden items-center gap-[64px] md:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="text-[16px] leading-6 text-ink transition-colors duration-[400ms] hover:text-ink/60">
               {l.label}
@@ -88,9 +89,6 @@ export function Nav() {
             {l.label}
           </Link>
         ))}
-        <Link href="/kontakt" tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="text-[32px] font-bold leading-[1.35]">
-          Kontakt
-        </Link>
       </div>
     </header>
   );

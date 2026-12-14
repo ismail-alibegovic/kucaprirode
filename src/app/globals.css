@@ -779,3 +779,22 @@ button,
     margin-bottom: 0;
   }
 }
+/* Ruled index of all lines on the home page */
+.kp-line-row {
+  transition: background-color 0.4s ease, padding 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) {
+  .kp-line-row:hover {
+    background-color: var(--row);
+    padding-inline: 16px;
+  }
+}
+.kp-line-name {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  font-size: clamp(20px, 2.4vw, 34px);
+  line-height: 1;
+}
