@@ -332,10 +332,10 @@ body {
 .kp-section-title {
   font-stretch: 125%;
   font-variation-settings: "wdth" 125;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.02em;
-  line-height: 1.04;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
   font-size: clamp(32px, 4.6vw, 64px);
 }
 .kp-section-title--xl {
@@ -726,4 +726,56 @@ button,
 }
 .kp-wm-strip {
   will-change: transform;
+}
+
+/* ——— kmbch-style text sizes for the sections after the story ——— */
+.kp-small {
+  font-size: 14px;
+  line-height: 20px;
+}
+.kp-lead {
+  font-stretch: 75%;
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+}
+.kp-caps {
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+/* Huge bottle lying across the left edge of the lime band */
+.kp-lying {
+  width: 190px;
+  aspect-ratio: 420 / 1040;
+  translate: -50% -50%;
+}
+@media (min-width: 768px) {
+  .kp-lying {
+    width: clamp(280px, 30vw, 520px);
+  }
+}
+.kp-lying-shadow {
+  filter: drop-shadow(-26px 34px 30px rgba(50, 70, 0, 0.22));
+}
+/* Closing bottle rising from the bottom edge, cropped by the section */
+.kp-rise {
+  width: min(210px, 54vw);
+  aspect-ratio: 420 / 1040;
+  margin-bottom: -22%;
+}
+@media (min-width: 768px) {
+  .kp-rise {
+    position: absolute;
+    bottom: -12%;
+    right: max(40px, calc((100vw - 1280px) / 2 + 60px));
+    width: clamp(240px, 23vw, 360px);
+    margin-bottom: 0;
+  }
 }
