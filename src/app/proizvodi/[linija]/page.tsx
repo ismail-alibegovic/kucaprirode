@@ -7,6 +7,7 @@ import { sizeOf } from "@/data/imageSizes";
 import { RevealScope } from "@/components/kp/Reveal";
 import { ProductCard } from "@/components/kp/ProductCard";
 import { Button } from "@/components/kp/Button";
+import { DetoxPrograms } from "@/components/kp/DetoxPrograms";
 import { lineTheme } from "@/lib/lineTheme";
 
 export const dynamicParams = false;
@@ -75,6 +76,8 @@ export default async function LinePage({ params }: PageProps<"/proizvodi/[linija
           ))}
         </div>
       </section>
+
+      {line.slug === "detox" && <DetoxPrograms accent={t.accent} />}
 
       <section className="kp-container grid gap-10 border-t border-black/20 py-16 md:grid-cols-2 md:py-24">
         <div data-reveal>

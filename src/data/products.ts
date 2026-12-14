@@ -3,7 +3,7 @@
  * Every name, composition, volume and price below was transcribed from
  * kucaprirode.ba (pages /premium, /domace, /horeca, /pet-premium, /detox,
  * /car-prirode, /vocni-sirupi, /ledeni-caj). Health/diet claims from the
- * original site are intentionally NOT reproduced.
+ * original site are not in this file; the detox programmes are in detoxPrograms.ts.
  */
 
 export type Fruit =
