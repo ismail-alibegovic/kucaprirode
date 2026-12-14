@@ -676,3 +676,54 @@ button,
     right: max(2vw, (100vw - 1240px) / 2 - 60px);
   }
 }
+
+/* Story: label turn. --w is the sweep position, --a its direction. At rest (no --w) the photo is fully shown. */
+.kp-turn {
+  -webkit-mask-image: linear-gradient(var(--a, 90deg), #000 calc(var(--w, 200%) - 4%), transparent calc(var(--w, 200%) + 4%));
+  mask-image: linear-gradient(var(--a, 90deg), #000 calc(var(--w, 200%) - 4%), transparent calc(var(--w, 200%) + 4%));
+}
+.kp-turn-shade {
+  background-image: linear-gradient(
+    var(--a, 90deg),
+    transparent calc(var(--w, 200%) - 14%),
+    rgba(255, 255, 255, 0.42) calc(var(--w, 200%) - 3%),
+    rgba(20, 6, 10, 0.32) calc(var(--w, 200%) + 3%),
+    transparent calc(var(--w, 200%) + 14%)
+  );
+  -webkit-mask: url("/kp/glass-aronija.webp") center / contain no-repeat;
+  mask: url("/kp/glass-aronija.webp") center / contain no-repeat;
+}
+
+/* Letter columns (Wordmark) — item size follows the column width */
+.kp-wm-col {
+  container-type: inline-size;
+}
+.kp-wm-item {
+  height: 190cqw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .kp-wm-item {
+    height: 230cqw;
+  }
+}
+.kp-wm-letter span {
+  display: block;
+  font-weight: 800;
+  font-stretch: 62%;
+  font-variation-settings: "wdth" 62;
+  font-size: 150cqw;
+  line-height: 0.74;
+  color: #141010;
+  transform: scaleY(1.5);
+}
+@media (max-width: 767px) {
+  .kp-wm-letter span {
+    transform: scaleY(1.8);
+  }
+}
+.kp-wm-strip {
+  will-change: transform;
+}

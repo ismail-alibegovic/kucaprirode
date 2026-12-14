@@ -27,12 +27,24 @@ export const STORY = {
   tilt: { wide: [-16, 15, -15] as const, narrow: [-9, 8, -8] as const },
   /** Vertical centre of the bottle (and origin of the background wipe), % of the stage height. */
   cy: { wide: 54, narrow: 44 },
+  /** Length of the label turn around the swap (units). */
+  turn: 0.3,
   /** Bottle lift / scale at the swap (gives the swing its arc). */
   swing: { lift: -5, scale: 0.94 },
   /** Durations inside a transition (units). Outgoing layers must be gone by the swap (swapAt × transition). */
   out: { name: 0.3, nameStagger: 0.014, copy: 0.28, lines: 0.26 },
   in: { name: 0.32, nameStagger: 0.022, copy: 0.26, lines: 0.28 },
   bg: ["#F1E3F5", "#FFD9D4", "#FFF4C2", "#F0E6D9"] as const,
+};
+
+/** Letter columns after the story (Wordmark.tsx): the word assembles while the columns travel. */
+export const WORDMARK = {
+  /** Extra scroll length of the section, in svh (on top of one screen). */
+  scroll: 170,
+  /** Start offset per column, in strip items; columns alternate direction. */
+  travel: [3.2, 2.4, 3.7, 2.8, 3.4, 2.2, 3.0] as const,
+  /** Share of the timeline the finished word stays still (relative to the travel of 1). */
+  hold: 0.3,
 };
 
 export const EASE = {

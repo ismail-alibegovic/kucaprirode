@@ -91,8 +91,10 @@ function SpecList({ items }: { items: readonly string[] }) {
  * the bottle, the next fruit grows out of it and the next name rises behind it.
  * The closing composition receives the travelling bottle into the four-bottle set.
  *
- * Material limit: only one frontal photo per flavour exists, so the bottle does
- * NOT turn around its own axis (no back label is shown or invented).
+ * Material limit: only one frontal photo per flavour exists, so there is no
+ * back label. The hand-over imitates the reference's turn instead: the next
+ * photo sweeps across the (identical) glass with a soft edge and a highlight
+ * band, like a label turning past the camera.
  */
 export function Story() {
   const root = useRef<HTMLElement>(null);
@@ -114,6 +116,7 @@ export function Story() {
         const photos = q("[data-photo]");
         const slot = one("[data-slot]");
         const mover = one("[data-mover]");
+        const shade = one("[data-shade]");
         const land = one("[data-land]");
         const tiles = q("[data-tile]");
         const finalCopy = one("[data-final]");
@@ -134,6 +137,7 @@ export function Story() {
         gsap.set(setList, { visibility: "hidden" });
         gsap.set(photos, { autoAlpha: 0 });
         gsap.set(photos[0], { autoAlpha: 1 });
+        gsap.set(shade, { autoAlpha: 0 });
         gsap.set(mover, { rotation: tilt[0], yPercent: 0, xPercent: 0, x: 0, y: 0, scale: 1 });
         FLAVOURS.forEach((_, i) => {
           gsap.set(strokes(i), { strokeDasharray: 1, strokeDashoffset: i ? 1 : 0 });
@@ -192,9 +196,18 @@ export function Story() {
           // bottle swing: lean → upright (fastest at the swap) → opposite lean
           tl.to(mover, { rotation: 0, yPercent: STORY.swing.lift, scale: STORY.swing.scale, duration: at, ease: "power2.in" }, s);
           tl.to(mover, { rotation: tilt[n], yPercent: 0, scale: 1, duration: T - at, ease: "power2.out" }, swap);
-          // THE swap instant — photo, background, fruit and name all belong to the next flavour from here
-          tl.set(photos[i], { autoAlpha: 0 }, swap);
-          tl.set(photos[n], { autoAlpha: 1 }, swap);
+          // label turn: the next photo sweeps across the glass with a soft edge and a moving
+          // highlight, like the label turning past the camera (same glass in every photo)
+          const dir = n % 2 ? "90deg" : "270deg";
+          const t0 = swap - STORY.turn / 2;
+          tl.set(photos[n], { autoAlpha: 1, "--a": dir, "--w": "-30%" }, t0);
+          tl.to(photos[n], { "--w": "130%", duration: STORY.turn, ease: "power1.inOut" }, t0);
+          tl.set(shade, { "--a": dir, "--w": "-30%" }, t0);
+          tl.to(shade, { "--w": "130%", duration: STORY.turn, ease: "power1.inOut" }, t0);
+          tl.to(shade, { autoAlpha: 1, duration: STORY.turn * 0.25, ease: "none" }, t0);
+          tl.to(shade, { autoAlpha: 0, duration: STORY.turn * 0.25, ease: "none" }, t0 + STORY.turn * 0.75);
+          tl.set(photos[i], { autoAlpha: 0 }, t0 + STORY.turn);
+          // from the swap instant, background, fruit and name belong to the next flavour
           tl.to(wipes[i], { clipPath: circle(150), duration: T - at, ease: "power2.out" }, swap);
           tl.to(blobs[n], { autoAlpha: 1, scale: 1, rotation: 0, duration: T - at, ease: "back.out(1.25)" }, swap);
           tl.to(chars(n), { yPercent: 0, stagger: STORY.in.nameStagger, duration: STORY.in.name, ease: "power2.out" }, swap + 0.02);
@@ -307,10 +320,11 @@ export function Story() {
                   fill
                   loading="eager"
                   sizes="(max-width: 1023px) 220px, 340px"
-                  className="object-contain"
+                  className="kp-turn object-contain"
                   style={i ? { opacity: 0, visibility: "hidden" } : undefined}
                 />
               ))}
+              <div data-shade aria-hidden className="kp-turn-shade absolute inset-0" style={{ opacity: 0, visibility: "hidden" }} />
             </div>
           </div>
         </div>
