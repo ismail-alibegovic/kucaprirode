@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MEDIA } from "@/motion/config";
 import { Button } from "./Button";
+import { SCENE, StagedScene } from "./StagedScene";
 
 /**
  * Light motion used outside the signature stage:
@@ -54,8 +55,13 @@ export function Gallery() {
             <span className="block">Zrelo i prvoklasno voće i povrće sa područja Bosne i Hercegovine.</span>
           </p>
         </div>
-        <div data-par="60" className="relative mt-12 aspect-[1920/1294] max-h-[720px] w-full overflow-hidden md:mt-16 md:aspect-[1920/900]">
-          <Image src="/kp/photo-voce.webp" alt="Voće koje koristimo: naranča, jagoda, jabuka, ananas, kruška, breskva" fill sizes="(max-width: 1280px) 100vw, 1240px" className="object-cover" />
+        <div className="mt-12 grid grid-cols-12 items-start gap-4 md:mt-16 md:gap-6">
+          <div data-par="60" className="col-span-12 md:col-span-9">
+            <StagedScene scene={SCENE.flatlay} label="Četiri staklene flašice Kuća prirode Premium na narandžastoj podlozi" sizes="(max-width: 767px) 45vw, 300px" />
+          </div>
+          <div data-par="120" className="col-span-5 col-start-8 md:col-span-3 md:col-start-auto md:mt-[12%]">
+            <StagedScene scene={SCENE.flatlayDetail} label="Flašica soka od jagode izbliza" sizes="(max-width: 767px) 50vw, 300px" />
+          </div>
         </div>
       </div>
     </section>
@@ -79,12 +85,12 @@ export function NoAdditives() {
                 Prilikom punjenja ne dodajemo vodu, šećer, arome, sladila, aditive ni konzervans. Sok odmah nakon presovanja pasterizujemo do 85 °C i punimo u parom sterilisane staklene boce.
               </span>
             </p>
-            <div data-par="70" className="relative hidden aspect-[799/600] overflow-hidden md:block">
-              <Image src="/kp/photo-vocnjak.webp" alt="Berba jabuka u korpu" fill sizes="30vw" className="object-cover" />
+            <div data-par="70" className="hidden w-[78%] md:block">
+              <StagedScene scene={SCENE.leaning} label="Tri flašice naslonjene na crveni zid" sizes="15vw" />
             </div>
           </div>
-          <div data-par="100" className="relative col-span-12 aspect-[1440/671] overflow-hidden md:col-span-8">
-            <Image src="/kp/photo-asortiman.webp" alt="Asortiman Kuća prirode: Car prirode, Premium 200 ml i Domaće" fill sizes="(max-width: 767px) 100vw, 65vw" className="object-cover" />
+          <div data-par="100" className="col-span-12 md:col-span-8">
+            <StagedScene scene={SCENE.row} label="Linija Premium: višnja, aronija, ananas i jagoda, jedna flašica položena ispred" sizes="(max-width: 767px) 22vw, 160px" />
           </div>
         </div>
       </div>
