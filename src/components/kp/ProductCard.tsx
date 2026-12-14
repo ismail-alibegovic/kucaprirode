@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Line, Product } from "@/data/products";
 import { sizeOf } from "@/data/imageSizes";
+import { routes, type Lang } from "@/i18n/lang";
 
 /** Catalogue card: flavour-tint field, real packshot, name, type and volume. Hover lifts the bottle (CSS). */
-export function ProductCard({ line, product }: { line: Line; product: Product }) {
+export function ProductCard({ line, product, lang = "bs" }: { line: Line; product: Product; lang?: Lang }) {
   const [w, h] = sizeOf(product.image);
   return (
-    <Link data-lift href={`/proizvodi/${line.slug}/${product.slug}`} className="group block">
+    <Link data-lift href={routes(lang).product(line.slug, product.slug)} className="group block">
       <div className="relative flex aspect-[4/5] items-end justify-center overflow-hidden pb-[6%] pt-[10%]" style={{ backgroundColor: product.tint }}>
         <Image
           src={product.image}

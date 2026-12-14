@@ -4,6 +4,7 @@ import "./globals.css";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { Nav } from "@/components/kp/Nav";
 import { SiteFooter } from "@/components/kp/SiteFooter";
+import { HtmlLang, SkipLink } from "@/components/kp/LangChrome";
 
 const archivo = Archivo({
   subsets: ["latin", "latin-ext"],
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     images: ["/brand/naslovna-premium.webp"],
   },
   alternates: {
-    languages: { bs: "/", en: "/en", sl: "/sl" },
+    languages: { bs: "/", en: "/en" },
   },
 };
 
@@ -47,9 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="bs" className={archivo.variable}>
       <body>
-        <a href="#sadrzaj" className="skip-link">
-          Preskoči na sadržaj
-        </a>
+        <SkipLink />
+        <HtmlLang />
         <SmoothScroll>
           <Nav />
           <main id="sadrzaj">{children}</main>

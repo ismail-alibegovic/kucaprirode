@@ -123,3 +123,121 @@ export const detoxPrograms: DetoxProgram[] = [
     ],
   },
 ];
+
+/** English version of the same three programmes, translated from the Bosnian above. */
+export const detoxProgramsEn: DetoxProgram[] = [
+  {
+    slug: "mrsavljenje",
+    name: "Weight-loss programme",
+    headline: "Lose 10% of body weight in 21 days",
+    rules: [
+      "The programme lasts 21 days. If you follow it, you lose up to 10% of your body weight.",
+      "Each day you replace two meals, breakfast and lunch, with DETOX juices (2 bottles of DETOX juice a day in total).",
+      "If you are physically active, move a lot or train, you may also drink a 3rd bottle of DETOX juice of your choice.",
+      "For dinner, follow only the meal plan made for the weight-loss programme, and stick to it 100% to see results.",
+      "Drink 2–3 l of water a day.",
+      "A 45-minute walk every day is recommended.",
+      "You do not have to drink the juices in order, but drink roughly equal amounts of all 4 DETOX juices to get all the vitamins and minerals your body needs.",
+    ],
+    blocks: [
+      {
+        title: "Meal plan during the weight-loss programme",
+        items: [
+          "Day 1: chicken (150 g), courgette, aubergine and mushrooms (200 g), green salad with a few drops of olive oil",
+          "Day 2: boiled cabbage with beef (100 g), fresh cheese (100 g), tomato, cucumber and onion salad",
+          "Day 3: trout (200 g), chard (200 g), rocket salad with a few drops of olive oil",
+          "Day 4: turkey (150 g), broccoli and cauliflower (200 g), cabbage salad with a few drops of olive oil",
+          "Day 5: veal (100 g), courgette, aubergine and mushrooms (200 g), fresh cheese (100 g), tomato, cucumber and onion salad",
+          "Day 6: salmon (200 g), avocado (50 g), chard (200 g), rocket salad with a few drops of olive oil",
+          "Day 7: chicken (150 g), broccoli and cauliflower (200 g), fresh cheese (100 g), tomato, cucumber and onion salad",
+          "Day 8: cod (200 g), avocado (50 g), chard (200 g), cabbage salad with a few drops of olive oil",
+          "Day 9: steak (100 g), courgette, aubergine and mushrooms (200 g), tomato, cucumber and onion salad",
+          "Day 10: turkey (150 g), asparagus, broccoli and cauliflower (200 g), fresh cheese (100 g), tomato, cucumber and onion salad",
+          "Day 11: any dinner made from foods already on the menu; no need to watch the amounts, eat as much as you like",
+          "After day 11, repeat the menu until you finish the programme.",
+        ],
+      },
+      {
+        title: "Foods to avoid",
+        items: ["Cut out sugar, pasta, potatoes, rice and bread.", "Cut out alcohol and other juices.", "Use as little salt as possible.", "Cut out other seasonings.", "Fruit tea is not allowed."],
+      },
+      {
+        title: "Other allowed foods",
+        items: [
+          "Vegetable soup without pasta is allowed every day.",
+          "If you feel hungry during the day, eat up to a few cucumbers.",
+          "Herbal tea without honey or sugar is allowed.",
+          "Black coffee with nothing added and no sugar is allowed.",
+          "Sugar-free chewing gum is allowed.",
+          "Sugar-free mints and sugar-free probiotics are allowed.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "klasik",
+    name: "Classic detox",
+    rules: [
+      "Between waking up and one hour before breakfast, drink one bottle of DETOX juice.",
+      "The programme has no time limit; you can follow it without a break.",
+      "For the best detox results, we recommend sticking as closely as you can to the lists of “foods to avoid” and “allowed foods”.",
+      "You do not have to drink the juices in order, but drink roughly equal amounts of all 4 DETOX juices to get all the vitamins and minerals you need.",
+    ],
+    blocks: [
+      {
+        title: "Allowed foods",
+        items: [
+          "red meat",
+          "white meat",
+          "any fish",
+          "eggs",
+          "vegetables: avocado, cauliflower, broccoli, courgette, celery, asparagus, green olives, mushrooms, peppers, spinach, chard, pulses (50 g), all kinds of salad, tomatoes",
+          "fruit: lemons, raspberries, blueberries, blackcurrants, blackberries, strawberries, sour cherries, apples, melon",
+          "cottage cheese and fresh cheese",
+          "butter",
+          "yoghurt",
+          "olive oil",
+          "chocolate with 85% cocoa or more (max. 1 row a day)",
+          "raw nuts (almonds, cashews, walnuts, hazelnuts…) (max. 1 handful a day)",
+          "herbal tea without honey or sugar",
+          "black coffee with nothing added and no sugar",
+          "sugar-free chewing gum",
+          "sugar-free mints",
+          "sugar-free probiotics",
+        ],
+      },
+      {
+        title: "Foods to avoid",
+        items: ["sugar", "bread", "potatoes", "rice", "pasta", "alcohol", "other juices", "fruit tea", "use salt and other seasonings as little as possible"],
+      },
+    ],
+  },
+  {
+    slug: "napredni",
+    name: "Advanced detox",
+    rules: [
+      "You replace all meals of the day with a full set of detox juices, that is all 4 bottles of the DETOX line.",
+      "Drink the juices 3–4 hours apart.",
+      "Sip the juices slowly.",
+      "The programme lasts 3–9 days.",
+      "If you feel hungry during the day, you may eat something besides the juices, but only foods from the “allowed foods” list.",
+      "You do not have to drink the juices in order, but drink roughly equal amounts of all 4 DETOX juices to get all the vitamins and minerals your body needs.",
+    ],
+    blocks: [
+      {
+        title: "Allowed foods",
+        items: [
+          "a handful of nuts",
+          "100 grams of fruit a day in total: raspberries, blueberries, blackcurrants, blackberries, strawberries",
+          "2–3 cucumbers a day",
+          "herbal tea without honey or sugar",
+          "black coffee with nothing added and no sugar",
+          "water",
+          "chewing gum",
+          "sugar-free mints",
+          "sugar-free probiotics",
+        ],
+      },
+    ],
+  },
+];

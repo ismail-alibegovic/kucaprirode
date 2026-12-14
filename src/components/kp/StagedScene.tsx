@@ -29,6 +29,12 @@ const NAMES: Record<string, string> = {
   ananas: "Ananas",
   visnja: "Višnja",
 };
+const NAMES_EN: Record<string, string> = {
+  aronija: "Aronia, blueberry and blackcurrant",
+  jagoda: "Strawberry",
+  ananas: "Pineapple",
+  visnja: "Sour cherry",
+};
 
 const pct = (v: number) => `${v}%`;
 
@@ -48,10 +54,13 @@ export function StagedScene({
   priority = false,
   bleed = false,
   rise = false,
+  english = false,
   className = "",
   style,
 }: {
   scene: Scene;
+  /** Alt text in English. */
+  english?: boolean;
   label?: string;
   sizes: string;
   priority?: boolean;
@@ -162,7 +171,7 @@ export function StagedScene({
               >
                 <Image
                   src={`/kp/glass-${b.k}.webp`}
-                  alt={label ? "" : `Kuća prirode Premium 200 ml — ${NAMES[b.k] ?? b.k}`}
+                  alt={label ? "" : `Kuća prirode Premium 200 ml — ${(english ? NAMES_EN : NAMES)[b.k] ?? b.k}`}
                   fill
                   sizes={sizes}
                   preload={priority}

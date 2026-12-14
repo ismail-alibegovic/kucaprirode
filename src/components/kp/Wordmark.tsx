@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MEDIA, STORY, WORDMARK } from "@/motion/config";
+import { useLang } from "@/i18n/useLang";
 
-const WORD = "PRIRODA".split("");
 const BOTTLES = ["aronija", "jagoda", "ananas", "visnja"] as const;
 
 /** Items of one column strip: letter, bottle, letter, … — letters sit on even indices. */
@@ -24,6 +24,9 @@ const TARGET = 8; // the letter that lands in the middle row and spells the word
  */
 export function Wordmark() {
   const root = useRef<HTMLElement>(null);
+  const { t } = useLang();
+  const word = t("Priroda", "Nature");
+  const WORD = word.toUpperCase().split("");
 
   useGSAP(
     () => {
@@ -60,9 +63,9 @@ export function Wordmark() {
   const style = { height: `calc(100svh + ${WORDMARK.scroll}svh)`, backgroundColor: "#ffffff" } as CSSProperties;
 
   return (
-    <section ref={root} aria-label="Priroda" className="kp-wordmark relative motion-reduce:!h-auto" style={style}>
+    <section ref={root} aria-label={word} className="kp-wordmark relative motion-reduce:!h-auto" style={style}>
       <div data-wm-stage className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:py-24">
-        <h2 className="sr-only">Priroda</h2>
+        <h2 className="sr-only">{word}</h2>
         <div aria-hidden className="kp-container relative flex h-full gap-[1.4vw] motion-reduce:h-auto">
           {WORD.map((letter, i) => (
             <div key={i} className="kp-wm-col relative h-full min-w-0 flex-1 motion-reduce:h-auto">

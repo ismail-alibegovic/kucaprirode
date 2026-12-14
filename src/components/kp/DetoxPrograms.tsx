@@ -1,11 +1,14 @@
 "use client";
 
 import { useId, useState } from "react";
-import { detoxPrograms } from "@/data/detoxPrograms";
+import { getDetoxPrograms } from "@/data/catalog";
+import { useLang } from "@/i18n/useLang";
 
 /** The three detox programmes from the current site, as tabs: rules first, then the ruled food lists. */
 export function DetoxPrograms({ accent }: { accent: string }) {
   const [active, setActive] = useState(0);
+  const { lang, t } = useLang();
+  const detoxPrograms = getDetoxPrograms(lang);
   const id = useId();
   const p = detoxPrograms[active];
   return (
@@ -13,14 +16,14 @@ export function DetoxPrograms({ accent }: { accent: string }) {
       <div className="grid gap-6 md:grid-cols-12 md:items-end">
         <h2 id={`${id}-title`} data-reveal className="kp-section-title md:col-span-7">
           <span className="block">Detox</span>
-          <span className="block">programi</span>
+          <span className="block">{t("programi", "programmes")}</span>
         </h2>
         <p data-reveal className="kp-small max-w-[34ch] md:col-span-4 md:col-start-9">
-          Tri načina korištenja DETOX sokova, kako ih Kuća prirode preporučuje.
+          {t("Tri načina korištenja DETOX sokova, kako ih Kuća prirode preporučuje.", "Three ways to use DETOX juices, as Kuća prirode recommends them.")}
         </p>
       </div>
 
-      <div role="tablist" aria-label="Detox programi" className="mt-10 flex flex-wrap gap-2 md:mt-14">
+      <div role="tablist" aria-label={t("Detox programi", "Detox programmes")} className="mt-10 flex flex-wrap gap-2 md:mt-14">
         {detoxPrograms.map((x, i) => (
           <button
             key={x.slug}

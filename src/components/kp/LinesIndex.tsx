@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MEDIA } from "@/motion/config";
-import { lines, type Line } from "@/data/products";
+import type { Line } from "@/data/products";
+import { getLines } from "@/data/catalog";
+import { useLang } from "@/i18n/useLang";
 import { sizeOf } from "@/data/imageSizes";
 import { lineTheme } from "@/lib/lineTheme";
 
@@ -21,6 +23,8 @@ function shots(line: Line) {
  */
 export function LinesIndex() {
   const root = useRef<HTMLElement>(null);
+  const { lang, t, r } = useLang();
+  const lines = getLines(lang);
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -42,11 +46,11 @@ export function LinesIndex() {
       <div className="kp-container">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <h2 id="linije-title" className="kp-section-title kp-section-title--xl md:col-span-8">
-            <span className="block">Osam</span>
-            <span className="block">linija</span>
+            <span className="block">{t("Osam", "Eight")}</span>
+            <span className="block">{t("linija", "lines")}</span>
           </h2>
           <p className="kp-small max-w-[30ch] md:col-span-3 md:col-start-10">
-            Sokovi, sirupi i ledeni čajevi iz Tarčina: u staklu, PET ambalaži i pakovanjima za ugostiteljstvo.
+            {t("Sokovi, sirupi i ledeni čajevi iz Tarčina: u staklu, PET ambalaži i pakovanjima za ugostiteljstvo.", "Juices, syrups and iced teas from Tarčin: in glass, in PET bottles and in packs for hospitality.")}
           </p>
         </div>
         <ul data-rows className="mt-12 border-t border-ink md:mt-20">
@@ -55,7 +59,7 @@ export function LinesIndex() {
             return (
               <li key={l.slug} data-row className="border-b border-ink">
                 <Link
-                  href={`/proizvodi/${l.slug}`}
+                  href={r.line(l.slug)}
                   className="kp-line-row group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-2 py-5 md:grid-cols-12 md:gap-x-6 md:py-6"
                   style={{ "--row": t.surface } as React.CSSProperties}
                 >

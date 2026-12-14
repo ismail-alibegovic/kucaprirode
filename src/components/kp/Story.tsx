@@ -7,6 +7,8 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { MEDIA, STORY } from "@/motion/config";
 import { Button } from "./Button";
 import { AnanasArt, AronijaArt, JagodaArt, type ArtPart } from "./FruitArt";
+import { useLang } from "@/i18n/useLang";
+import type { picker, routes } from "@/i18n/lang";
 
 /* Verified copy — kucaprirode.ba/horeca (Premium 200 ml glass). */
 type Flavour = {
@@ -63,6 +65,30 @@ const SET = [
 const LAND = SET.findIndex((b) => b.key === FLAVOURS[FLAVOURS.length - 1].key);
 
 const HORECA_COPY = "Cijeđeni sokovi u elegantnim staklenim flašicama od 200 ml, za hotele, restorane i kafiće.";
+const HORECA_COPY_EN = "Pressed juices in elegant 200 ml glass bottles, for hotels, restaurants and cafés.";
+
+/** English copy for the same three scenes and the closing set. */
+const FLAVOURS_EN: Record<string, Pick<Flavour, "name" | "desc" | "specs">> = {
+  aronija: {
+    name: "Aronia",
+    desc: "Fresh aronia berries, blueberries and blackcurrants, pressed with grape and apple juice.",
+    specs: ["aronia, blueberry, blackcurrant 52%", "apple and grape 48%", "pasteurised, unfiltered"],
+  },
+  jagoda: {
+    name: "Strawberry",
+    desc: "Milled fresh strawberries with pressed grape and apple juice: thick, sweet and a little tart.",
+    specs: ["milled strawberry 55%", "pressed grape and apple juice 45%", "pasteurised, unfiltered"],
+  },
+  ananas: {
+    name: "Pineapple",
+    desc: "Pineapple purée and juice, with no added sugar, sweeteners or preservatives.",
+    specs: ["pineapple 100%", "purée and juice from concentrate", "pasteurised, unfiltered"],
+  },
+};
+const SET_EN: Record<string, string> = { aronija: "Aronia", ananas: "Pineapple", jagoda: "Strawberry", visnja: "Sour cherry" };
+
+/** Long names (English) are set smaller so the giant name still fits the stage. */
+const fit = (name: string) => ({ "--fit": Math.min(1, 7 / name.length) }) as CSSProperties;
 const BOTTLE_RATIO = "420 / 1040";
 
 /** Unit timings derived from STORY — shared by the timeline and the section height. */
@@ -98,6 +124,11 @@ function SpecList({ items }: { items: readonly string[] }) {
  */
 export function Story() {
   const root = useRef<HTMLElement>(null);
+  const { lang, t, r } = useLang();
+  const en = lang === "en";
+  const local = (href: string) => r.products + href.slice("/proizvodi".length);
+  const FL = en ? FLAVOURS.map((f) => ({ ...f, ...FLAVOURS_EN[f.key] })) : FLAVOURS;
+  const ST = SET.map((b) => ({ ...b, name: en ? SET_EN[b.key] : b.name }));
 
   useGSAP(
     () => {
@@ -255,16 +286,16 @@ export function Story() {
   } as CSSProperties;
 
   return (
-    <section ref={root} id="okusi" aria-label="Okusi Premium 200 ml" className="kp-story relative z-10 motion-reduce:!h-auto" style={sectionStyle}>
+    <section ref={root} id="okusi" aria-label={t("Okusi Premium 200 ml", "Premium 200 ml flavours")} className="kp-story relative z-10 motion-reduce:!h-auto" style={sectionStyle}>
       {/* ——— animated stage ——— */}
       <div className="kp-stage sticky top-0 overflow-hidden motion-reduce:hidden">
         {/* background: one wipe per hand-over, opening from behind the bottle */}
-        {[...FLAVOURS.slice(1).map((f) => f.bg), STORY.bg[3]].map((bg, i) => (
+        {[...FL.slice(1).map((f) => f.bg), STORY.bg[3]].map((bg, i) => (
           <div key={i} data-wipe aria-hidden className="absolute inset-0" style={{ backgroundColor: bg, clipPath: "circle(0% at 50% 50%)" }} />
         ))}
 
         {/* fruit colour shapes — large, centred on the bottle */}
-        {FLAVOURS.map(({ key, Art }, i) => (
+        {FL.map(({ key, Art }, i) => (
           <div key={key} aria-hidden className="kp-art">
             <div data-ent-art={i === 0 ? "" : undefined} className="h-full w-full">
               <div data-blob-layer className="h-full w-full" style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
@@ -275,13 +306,13 @@ export function Story() {
         ))}
 
         {/* giant names — behind the bottle, crossing its neck */}
-        {FLAVOURS.map((f, i) => (
+        {FL.map((f, i) => (
           <h2
             key={f.key}
             data-name
             className={`kp-giant-name ${i % 2 ? "kp-giant-name--b" : "kp-giant-name--a"}`}
             aria-hidden={i ? true : undefined}
-            style={i ? { visibility: "hidden" } : undefined}
+            style={{ ...fit(f.name), ...(i ? { visibility: "hidden" } : {}) }}
           >
             <span className="sr-only">{f.name}</span>
             <span aria-hidden className="inline-flex">
@@ -299,7 +330,7 @@ export function Story() {
         ))}
 
         {/* fruit line drawings — between the colour shape and the name */}
-        {FLAVOURS.map(({ key, Art }) => (
+        {FL.map(({ key, Art }) => (
           <div key={key} aria-hidden className="kp-art kp-art--line">
             <div data-line-layer className="h-full w-full">
               <Art part="line" className="h-full w-full" />
@@ -311,7 +342,7 @@ export function Story() {
         <div data-slot className="kp-bottle-slot pointer-events-none" style={{ aspectRatio: BOTTLE_RATIO }}>
           <div data-ent-bottle className="h-full w-full">
             <div data-mover className="kp-bottle-shadow relative h-full w-full will-change-transform" style={{ transform: `rotate(${STORY.tilt.wide[0]}deg)` }}>
-              {FLAVOURS.map((f, i) => (
+              {FL.map((f, i) => (
                 <Image
                   key={f.key}
                   data-photo
@@ -330,12 +361,12 @@ export function Story() {
         </div>
 
         {/* copy on the edges of the composition (sides alternate per flavour) */}
-        {FLAVOURS.map((f, i) => (
+        {FL.map((f, i) => (
           <div key={f.key} data-copy className={`kp-copy ${i % 2 ? "kp-copy--b" : "kp-copy--a"}`} style={i ? { opacity: 0, visibility: "hidden" } : undefined}>
             <div className="kp-copy-desc">
               <p className="kp-body">{f.desc}</p>
-              <Link href={f.href} className="kp-press pointer-events-auto mt-5 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
-                Pogledaj proizvod
+              <Link href={local(f.href)} className="kp-press pointer-events-auto mt-5 hidden w-fit border-b border-ink pb-0.5 font-semibold transition-colors hover:text-brand lg:inline-block">
+                {t("Pogledaj proizvod", "View product")}
               </Link>
             </div>
             <div className="kp-copy-specs">
@@ -349,12 +380,12 @@ export function Story() {
 
         {/* closing composition: copy + four bottles (the travelling one lands in its slot) */}
         <div data-final className="kp-final-copy" style={{ opacity: 0, visibility: "hidden" }}>
-          <FinalCopy />
+          <FinalCopy t={t} r={r} />
         </div>
         <ul data-set className="kp-set" style={{ visibility: "hidden" }}>
-          {SET.map((b, i) => (
+          {ST.map((b, i) => (
             <li key={b.key} className="h-full min-w-0 flex-1">
-              <Link href={b.href} className="kp-press group flex h-full flex-col items-center justify-end">
+              <Link href={local(b.href)} className="kp-press group flex h-full flex-col items-center justify-end">
                 <span data-land={i === LAND ? "" : undefined} className="relative block h-[calc(100%-28px)] max-w-full" style={{ aspectRatio: BOTTLE_RATIO }}>
                   {i !== LAND && (
                     <span data-tile className="kp-bottle-shadow absolute inset-0 block" style={{ opacity: 0, visibility: "hidden" }}>
@@ -373,18 +404,18 @@ export function Story() {
 
       {/* ——— reduced motion: fully readable static compositions ——— */}
       <div className="hidden motion-reduce:block">
-        {FLAVOURS.map((f, i) => (
+        {FL.map((f, i) => (
           <article key={f.key} className="py-16 md:py-24" style={{ backgroundColor: f.bg }}>
             <div className="kp-container grid items-center gap-10 lg:grid-cols-2">
               <div className={i === 1 ? "lg:order-2" : ""}>
-                <h2 className="kp-stage-name">{f.name}</h2>
+                <h2 className="kp-stage-name" style={fit(f.name)}>{f.name}</h2>
                 <p className="kp-body mt-5 max-w-[34ch]">{f.desc}</p>
                 <p className="kp-ml mt-6">200 ml</p>
                 <div className="mt-2 max-w-[300px]">
                   <SpecList items={f.specs} />
                 </div>
-                <Link href={f.href} className="mt-6 inline-block border-b border-ink pb-0.5 font-semibold">
-                  Pogledaj proizvod
+                <Link href={local(f.href)} className="mt-6 inline-block border-b border-ink pb-0.5 font-semibold">
+                  {t("Pogledaj proizvod", "View product")}
                 </Link>
               </div>
               <div className="relative mx-auto h-[360px] md:h-[460px]" style={{ aspectRatio: BOTTLE_RATIO }}>
@@ -400,11 +431,11 @@ export function Story() {
         ))}
         <article className="py-16 md:py-24" style={{ backgroundColor: STORY.bg[3] }}>
           <div className="kp-container grid items-center gap-10 lg:grid-cols-2">
-            <FinalCopy />
+            <FinalCopy t={t} r={r} />
             <ul className="flex items-end justify-center gap-1">
-              {SET.map((b) => (
+              {ST.map((b) => (
                 <li key={b.key} className="w-1/4 max-w-[190px]">
-                  <Link href={b.href} className="flex flex-col items-center">
+                  <Link href={local(b.href)} className="flex flex-col items-center">
                     <span className="kp-bottle-shadow relative block w-full" style={{ aspectRatio: BOTTLE_RATIO }}>
                       <Image src={`/kp/glass-${b.key}.webp`} alt={`Kuća prirode Premium 200 ml — ${b.name}`} fill sizes="190px" className="object-contain" />
                     </span>
@@ -420,16 +451,16 @@ export function Story() {
   );
 }
 
-function FinalCopy() {
+function FinalCopy({ t, r }: { t: ReturnType<typeof picker>; r: ReturnType<typeof routes> }) {
   return (
     <>
       <h2 className="kp-section-title kp-section-title--stage">
         HoReCa
         <br className="hidden lg:block" /> Premium
       </h2>
-      <p className="kp-body mt-4 max-w-[34ch] lg:mt-6">{HORECA_COPY}</p>
+      <p className="kp-body mt-4 max-w-[34ch] lg:mt-6">{t(HORECA_COPY, HORECA_COPY_EN)}</p>
       <div className="mt-5 lg:mt-8">
-        <Button href="/proizvodi/horeca">Pogledaj liniju</Button>
+        <Button href={r.line("horeca")}>{t("Pogledaj liniju", "View the line")}</Button>
       </div>
     </>
   );

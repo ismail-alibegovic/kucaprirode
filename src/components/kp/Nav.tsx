@@ -5,13 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useLenis } from "@/components/providers/SmoothScroll";
-
-const links = [
-  { href: "/#okusi", label: "Okusi" },
-  { href: "/proizvodi", label: "Proizvodi" },
-  { href: "/gdje-kupiti", label: "Gdje kupiti" },
-  { href: "/kontakt", label: "Kontakt" },
-];
+import { useLang } from "@/i18n/useLang";
+import { switchPath } from "@/i18n/lang";
 
 /**
  * Reference navbar: absolutely positioned and transparent over the hero,
@@ -22,6 +17,18 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const lenis = useLenis();
+  const { lang, t, r } = useLang();
+  const links = [
+    { href: r.flavours, label: t("Okusi", "Flavours") },
+    { href: r.products, label: t("Proizvodi", "Products") },
+    { href: r.where, label: t("Gdje kupiti", "Where to buy") },
+    { href: r.contact, label: t("Kontakt", "Contact") },
+  ];
+  /** The same page in the other language. */
+  const other = lang === "en" ? "bs" : "en";
+  const switchHref = switchPath(pathname, other);
+  const switchLabel = lang === "en" ? "BS" : "EN";
+  const switchName = lang === "en" ? "Bosanski" : "English";
   const [prev, setPrev] = useState(pathname);
   if (prev !== pathname) {
     setPrev(pathname);
@@ -29,7 +36,7 @@ export function Nav() {
   }
   /** Same-page jump to #okusi: land on the very start of the story, not mid-way. */
   const goTo = (href: string) => (e: React.MouseEvent) => {
-    if (!href.includes("#") || pathname !== "/") return;
+    if (!href.includes("#") || pathname !== r.home) return;
     const el = document.querySelector(href.slice(href.indexOf("#")));
     if (!el) return;
     e.preventDefault();
@@ -52,14 +59,17 @@ export function Nav() {
   return (
     <header className="absolute inset-x-0 top-0 z-50 bg-white pt-[env(safe-area-inset-top)] md:bg-transparent">
       <div className="kp-container flex items-center justify-between py-3 md:py-6">
-        <nav aria-label="Glavna navigacija" className="hidden items-center gap-[64px] md:flex">
+        <nav aria-label={t("Glavna navigacija", "Main navigation")} className="hidden items-center gap-[64px] md:flex">
           {links.map((l) => (
             <Link key={l.href} href={l.href} onClick={goTo(l.href)} className="text-[16px] leading-6 text-ink transition-colors duration-[400ms] hover:text-ink/60">
               {l.label}
             </Link>
           ))}
+          <Link href={switchHref} hrefLang={other} lang={other} aria-label={switchName} className="-ml-6 text-[14px] font-semibold leading-6 tracking-[0.06em] text-ink/70 transition-colors duration-[400ms] hover:text-ink">
+            {switchLabel}
+          </Link>
         </nav>
-        <Link href="/" aria-label="Kuća prirode — početna" className="relative block h-12 w-[53px] transition-transform duration-300 hover:scale-110 md:h-[62px] md:w-[68px]">
+        <Link href={r.home} aria-label={t("Kuća prirode — početna", "Kuća prirode — home")} className="relative block h-12 w-[53px] transition-transform duration-300 hover:scale-110 md:h-[62px] md:w-[68px]">
           <Image src="/brand/logo.png" alt="Kuća prirode" fill sizes="68px" priority className="object-contain" />
         </Link>
         <button
@@ -69,12 +79,12 @@ export function Nav() {
           aria-controls="kp-menu"
           className="kp-press -mr-2 flex h-11 items-center gap-3 px-2 text-[15px] md:hidden"
         >
-          <span className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>Zatvori</span>
+          <span className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>{t("Zatvori", "Close")}</span>
           <span className="relative block h-3 w-6" aria-hidden>
             <span className={`absolute left-0 top-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "translate-y-[5px] rotate-45" : ""}`} />
             <span className={`absolute bottom-0 left-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
           </span>
-          <span className="sr-only">Meni</span>
+          <span className="sr-only">{t("Meni", "Menu")}</span>
         </button>
       </div>
       <div
@@ -89,6 +99,9 @@ export function Nav() {
             {l.label}
           </Link>
         ))}
+        <Link href={switchHref} hrefLang={other} lang={other} tabIndex={open ? 0 : -1} onClick={() => setOpen(false)} className="mt-6 text-[17px] font-semibold tracking-[0.06em] text-ink/70">
+          {switchName}
+        </Link>
       </div>
     </header>
   );

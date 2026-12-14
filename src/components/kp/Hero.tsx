@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { Button } from "./Button";
 import { SCENE, StagedScene } from "./StagedScene";
+import { useLang } from "@/i18n/useLang";
 
 /** Marks the scene ready once every photo is decoded; runs before hydration (inline) and after it (React). */
 const REVEAL = `(function(g){if(!g)return;var im=g.querySelectorAll("img");function c(){for(var i=0;i<im.length;i++){if(!im[i].complete||!im[i].naturalWidth)return}g.setAttribute("data-ready","")}for(var i=0;i<im.length;i++){im[i].addEventListener("load",c)}c();setTimeout(function(){g.setAttribute("data-ready","")},8000)})(document.currentScript&&document.currentScript.parentNode)`;
@@ -17,6 +18,7 @@ const S = SCENE.hero;
  */
 export function Hero() {
   const group = useRef<HTMLDivElement>(null);
+  const { lang, t, r } = useLang();
 
   // Client-side navigation does not execute the inline script — same check here.
   const check = useCallback(() => {
@@ -41,14 +43,14 @@ export function Hero() {
       <div className="kp-container relative z-10 flex flex-1 flex-col pt-[104px] md:pt-[128px] lg:pb-[88px]">
         <h1 id="hero-title" className="kp-hero-title">
           <span className="block text-[#1a1a1a]/25">Kuća prirode</span>
-          <span className="block">Priroda</span>
-          <span className="block">u svakoj</span>
-          <span className="block">kapi.</span>
+          <span className="block">{t("Priroda", "Nature")}</span>
+          <span className="block">{t("u svakoj", "in every")}</span>
+          <span className="block">{t("kapi.", "drop.")}</span>
         </h1>
         <div className="mt-6 lg:mt-auto">
-          <p className="kp-body max-w-[26ch]">Hladno cijeđeni sokovi od zrelog voća sa područja Bosne i Hercegovine.</p>
+          <p className="kp-body max-w-[26ch]">{t("Hladno cijeđeni sokovi od zrelog voća sa područja Bosne i Hercegovine.", "Cold-pressed juices from ripe fruit grown in Bosnia and Herzegovina.")}</p>
           <div className="mt-6">
-            <Button href="/proizvodi">Istraži proizvode</Button>
+            <Button href={r.products}>{t("Istraži proizvode", "Explore products")}</Button>
           </div>
         </div>
       </div>
@@ -61,7 +63,7 @@ export function Hero() {
         <noscript>
           <style>{`.kp-hero-group{visibility:visible!important}.kp-hero-group [data-rise],.kp-hero-group [data-backdrop]{opacity:1!important;transform:none!important;scale:1!important}`}</style>
         </noscript>
-        <StagedScene scene={S} bleed rise priority sizes="(max-width: 1023px) 30vw, 220px" className="h-full w-full lg:h-full lg:w-auto" />
+        <StagedScene scene={S} english={lang === "en"} bleed rise priority sizes="(max-width: 1023px) 30vw, 220px" className="h-full w-full lg:h-full lg:w-auto" />
         <script dangerouslySetInnerHTML={{ __html: REVEAL }} />
       </div>
     </section>
