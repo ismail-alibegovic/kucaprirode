@@ -16,7 +16,7 @@ export function ProductCard({ line, product, lang = "bs" }: { line: Line; produc
           width={w}
           height={h}
           sizes="(max-width: 767px) 45vw, 22vw"
-          className="kp-bottle-shadow h-full w-auto object-contain transition-transform duration-500 ease-[ease] group-hover:-translate-y-2"
+          className="kp-bottle-shadow h-full w-auto max-w-[88%] object-contain transition-transform duration-500 ease-[ease] group-hover:-translate-y-2"
         />
       </div>
       <div className="mt-3 flex items-start justify-between gap-3">

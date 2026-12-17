@@ -42,7 +42,7 @@ export function DetoxPrograms({ accent }: { accent: string }) {
 
       <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} className="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-10">
         <div className="md:col-span-5">
-          {p.headline && <p className="kp-caps max-w-[22ch]">{p.headline}</p>}
+          {p.headline && <p className="kp-caps max-w-[30ch] text-balance">{p.headline}</p>}
           <ol className={`space-y-4 ${p.headline ? "mt-6" : ""}`}>
             {p.rules.map((r, i) => (
               <li key={r} className="grid grid-cols-[2.2em_1fr] text-[15px] leading-[23px]">

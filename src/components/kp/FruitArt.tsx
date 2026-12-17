@@ -79,7 +79,7 @@ export function JagodaArt({ color = "#EE5A4E", className, part = "all" }: ArtPro
   return (
     <svg viewBox="0 0 948 720" className={className} aria-hidden>
       {show(part, "blob") && (
-        <g data-blob>
+        <g data-blob transform="translate(474 400) scale(0.88) translate(-474 -400)">
           <path
             d="M146 268c64-70 196-92 300-46 80 36 104 108 96 196-10 104-52 192-118 236-44 28-90 20-138-14C204 588 120 474 104 388c-10-52 10-88 42-120Z"
             fill={color}
@@ -88,7 +88,7 @@ export function JagodaArt({ color = "#EE5A4E", className, part = "all" }: ArtPro
         </g>
       )}
       {show(part, "line") && (
-        <g data-line>
+        <g data-line transform="translate(474 400) scale(0.88) translate(-474 -400)">
           {/* sepals + stem (line) */}
           <path {...LINE} d="M300 236c-34-32-90-42-146-26 38 32 92 42 146 26Z" />
           <path {...LINE} d="M308 232c-4-46 18-88 62-114 6 50-18 90-62 114Z" />
@@ -114,7 +114,7 @@ export function AnanasArt({ color = "#F4C531", className, part = "all" }: ArtPro
   return (
     <svg viewBox="0 0 948 720" className={className} aria-hidden>
       {show(part, "blob") && (
-        <g data-blob>
+        <g data-blob transform="translate(474 400) scale(0.8) translate(-474 -400)">
           {/* wedge */}
           <path d="M560 300c90-30 196-14 262 44 34 30 20 76-14 96L612 560c-40 22-86 6-98-38l-30-120c-12-46 22-90 76-102Z" fill={color} />
           {/* small chunk below-left */}
@@ -124,7 +124,7 @@ export function AnanasArt({ color = "#F4C531", className, part = "all" }: ArtPro
         </g>
       )}
       {show(part, "line") && (
-        <g data-line>
+        <g data-line transform="translate(474 400) scale(0.8) translate(-474 -400)">
           {/* wedge core & eyes (line) */}
           <path {...LINE} d="M600 330c-10 70 10 150 40 206" />
           {[

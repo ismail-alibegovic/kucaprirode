@@ -58,7 +58,7 @@ export function Hero() {
       <div
         ref={group}
         suppressHydrationWarning
-        className="kp-hero-group kp-hero-stage relative mt-6 w-full lg:absolute lg:bottom-0 lg:mt-0 lg:w-auto"
+        className="kp-hero-group kp-hero-stage relative mt-6 w-full lg:absolute lg:bottom-0 lg:mt-0"
       >
         <noscript>
           <style>{`.kp-hero-group{visibility:visible!important}.kp-hero-group [data-rise],.kp-hero-group [data-backdrop]{opacity:1!important;transform:none!important;scale:1!important}`}</style>

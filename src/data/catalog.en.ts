@@ -223,6 +223,7 @@ export const catalogEn: Record<string, string> = {
   "crna ribizla 1,4%, cvekla 1%, limun 1%, đumbir 0,5%": "blackcurrant 1.4%, beetroot 1%, lemon 1%, ginger 0.5%",
   "Detox set": "Detox set",
   "4 × 500 ml": "4 × 500 ml",
+  "Set od četiri soka": "Set of four juices",
   "Sve četiri vrste Detox sokova u jednom setu.": "All four Detox juices in one set.",
   "4 flaše od 500 ml": "4 bottles of 500 ml",
   "Ledeni čajevi": "Iced teas",

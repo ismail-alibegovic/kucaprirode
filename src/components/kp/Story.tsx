@@ -330,8 +330,8 @@ export function Story() {
         ))}
 
         {/* fruit line drawings — between the colour shape and the name */}
-        {FL.map(({ key, Art }) => (
-          <div key={key} aria-hidden className="kp-art kp-art--line">
+        {FL.map(({ key, Art, name }) => (
+          <div key={key} aria-hidden className="kp-art kp-art--line" style={fit(name)}>
             <div data-line-layer className="h-full w-full">
               <Art part="line" className="h-full w-full" />
             </div>

@@ -77,14 +77,14 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="kp-menu"
+          aria-label={open ? t("Zatvori meni", "Close menu") : t("Otvori meni", "Open menu")}
           className="kp-press -mr-2 flex h-11 items-center gap-3 px-2 text-[15px] md:hidden"
         >
-          <span className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>{t("Zatvori", "Close")}</span>
+          <span aria-hidden className={`transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`}>{t("Zatvori", "Close")}</span>
           <span className="relative block h-3 w-6" aria-hidden>
             <span className={`absolute left-0 top-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "translate-y-[5px] rotate-45" : ""}`} />
             <span className={`absolute bottom-0 left-0 h-[2px] w-full bg-ink transition-transform duration-500 ${open ? "-translate-y-[5px] -rotate-45" : ""}`} />
           </span>
-          <span className="sr-only">{t("Meni", "Menu")}</span>
         </button>
       </div>
       <div

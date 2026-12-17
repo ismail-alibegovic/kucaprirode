@@ -64,7 +64,7 @@ export function Wordmark() {
 
   return (
     <section ref={root} aria-label={word} className="kp-wordmark relative motion-reduce:!h-auto" style={style}>
-      <div data-wm-stage className="sticky top-0 h-[100svh] overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:py-24">
+      <div data-wm-stage className="kp-wm-stage sticky top-0 h-[100svh] overflow-hidden motion-reduce:static motion-reduce:h-auto motion-reduce:py-24">
         <h2 className="sr-only">{word}</h2>
         <div aria-hidden className="kp-container relative flex h-full gap-[1.4vw] motion-reduce:h-auto">
           {WORD.map((letter, i) => (

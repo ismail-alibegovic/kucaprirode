@@ -964,7 +964,7 @@ export const lines: Line[] = [
       {
         slug: "detox-set",
         name: "Detox set",
-        kind: "4 × 500 ml",
+        kind: "Set od četiri soka",
         description: "Sve četiri vrste Detox sokova u jednom setu.",
         composition: ["Detox 1", "Detox 2", "Detox 3", "Detox 4"],
         volume: "4 × 500 ml",

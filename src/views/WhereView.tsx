@@ -13,7 +13,7 @@ export function WhereView({ lang }: { lang: Lang }) {
   return (
     <RevealScope>
       <section className="bg-[#F6E3B4]">
-        <div className="kp-container grid items-end gap-10 pb-0 pt-32 md:grid-cols-12 md:pt-44">
+        <div className="kp-container grid items-end gap-10 pb-8 pt-32 md:grid-cols-12 md:pb-10 md:pt-44">
           <div data-reveal className="pb-12 md:col-span-7 md:pb-20">
             <h1 className="kp-page-title">{t("Gdje kupiti", "Where to buy")}</h1>
             <p className="kp-body mt-5 max-w-[48ch]">

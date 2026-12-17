@@ -231,8 +231,20 @@ body {
   }
 }
 @media (min-width: 1024px) {
+  /* The title column is whatever the stage leaves on the left: the widest main line
+     ("U SVAKOJ", 3.74em) must fit it, and the faint "Kuća prirode" line is set to the
+     same width, so the copy never runs into the bottles. */
+  .kp-hero {
+    --hs-right: max(2vw, (100vw - 1240px) / 2 - 60px);
+    --hs-left: max(40px, (100vw - 1280px) / 2);
+    --hs-w: min(92svh * 1.15, 64vw, 1035px, 100vw - var(--hs-right) - var(--hs-left) - 420px);
+    --hs-avail: calc(100vw - var(--hs-right) - var(--hs-w) - var(--hs-left) - 28px);
+  }
   .kp-hero-title {
-    font-size: clamp(88px, 8.2vw, 124px);
+    font-size: clamp(64px, min(8.2vw, var(--hs-avail) / 3.9), 124px);
+  }
+  .kp-hero-title > span:first-child {
+    font-size: 0.72em;
   }
 }
 /* Flavour name inside the story stage */
@@ -451,6 +463,18 @@ body {
 }
 .kp-art--line {
   z-index: 15;
+  /* Hide the line drawing in the band where the giant name sits, so strokes never
+     show between the letters; they read as passing behind the name. --nc is the
+     name's centre from the top of this box; font-size matches the name (1em). */
+  --nc: calc(var(--bh) * var(--art) * 0.7595 / 2 - var(--bh) * 0.3);
+  font-size: calc(clamp(60px, 19vw, 120px) * var(--fit, 1));
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--nc) - 0.62em), transparent calc(var(--nc) - 0.5em), transparent calc(var(--nc) + 0.5em), #000 calc(var(--nc) + 0.62em));
+  mask-image: linear-gradient(to bottom, #000 calc(var(--nc) - 0.62em), transparent calc(var(--nc) - 0.5em), transparent calc(var(--nc) + 0.5em), #000 calc(var(--nc) + 0.62em));
+}
+@media (min-width: 1024px) {
+  .kp-art--line {
+    font-size: calc(clamp(110px, min(15vw, 27svh), 250px) * var(--fit, 1));
+  }
 }
 /* Giant flavour name: crosses the bottle at its neck (narrowest part), so the
    overlap is controlled — at most about one letter is covered. */
@@ -671,9 +695,9 @@ button,
   .kp-hero-stage {
     max-width: none;
     margin-inline: 0;
-    height: min(92svh, 64vw / 1.15, 900px);
-    aspect-ratio: 1.15 / 1;
-    right: max(2vw, (100vw - 1240px) / 2 - 60px);
+    width: var(--hs-w);
+    height: calc(var(--hs-w) / 1.15);
+    right: var(--hs-right);
   }
 }
 
@@ -726,6 +750,14 @@ button,
 }
 .kp-wm-strip {
   will-change: transform;
+}
+/* Soft top and bottom edges, so the travelling bottles fade out instead of being cut
+   mid-label where the stage ends. */
+@media (prefers-reduced-motion: no-preference) {
+  .kp-wm-stage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  }
 }
 
 /* ——— kmbch-style text sizes for the sections after the story ——— */
