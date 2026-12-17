@@ -418,6 +418,7 @@ body {
   --cy: var(--cy-narrow, 44%);
   --bh: min(49svh, 440px);
   --art: 1.6;
+  --aw: calc(var(--bh) * var(--art));
   --g: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --safe-b: env(safe-area-inset-bottom, 0px);
   /* dvh, not svh: the sticky stage must track the visible area as the mobile URL bar
@@ -441,6 +442,9 @@ body {
     --bh: min(76svh, 760px);
     --art: 1.9;
     --g: max(40px, calc((100vw - 1360px) / 2));
+    /* Keep the fruit shapes between the two copy columns on narrower desktops:
+       the shapes fill about 62% of the art box around the bottle. */
+    --aw: min(calc(var(--bh) * var(--art)), calc((100vw - 2 * (var(--g) + min(300px, 24vw)) - 24px) / 0.62));
   }
 }
 .kp-bottle-slot {
@@ -455,7 +459,7 @@ body {
   position: absolute;
   left: 50%;
   top: var(--cy);
-  width: calc(var(--bh) * var(--art));
+  width: var(--aw);
   aspect-ratio: 948 / 720;
   translate: -50% -50%;
   z-index: 10;
@@ -466,7 +470,7 @@ body {
   /* Hide the line drawing in the band where the giant name sits, so strokes never
      show between the letters; they read as passing behind the name. --nc is the
      name's centre from the top of this box; font-size matches the name (1em). */
-  --nc: calc(var(--bh) * var(--art) * 0.7595 / 2 - var(--bh) * 0.3);
+  --nc: calc(var(--aw) * 0.7595 / 2 - var(--bh) * 0.3);
   font-size: calc(clamp(60px, 19vw, 120px) * var(--fit, 1));
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--nc) - 0.62em), transparent calc(var(--nc) - 0.5em), transparent calc(var(--nc) + 0.5em), #000 calc(var(--nc) + 0.62em));
   mask-image: linear-gradient(to bottom, #000 calc(var(--nc) - 0.62em), transparent calc(var(--nc) - 0.5em), transparent calc(var(--nc) + 0.5em), #000 calc(var(--nc) + 0.62em));
